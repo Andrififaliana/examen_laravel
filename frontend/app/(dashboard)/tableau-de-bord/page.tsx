@@ -176,7 +176,7 @@ export default function TableauDeBordPage() {
             />
             <div className="space-y-1">
               {competences.slice(0, 4).map((c) => (
-                <div key={c.id} className="flex items-center justify-between gap-3 p-3 rounded-xl hover:bg-soft transition-colors">
+                <div key={c.id} className="flex items-center justify-between gap-3 p-3 rounded-xl">
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-text truncate">{c.nom}</p>
                     <p className="text-xs text-muted">{TYPE_COMPETENCE_LABELS[c.type]}</p>

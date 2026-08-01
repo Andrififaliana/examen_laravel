@@ -11,7 +11,7 @@ interface StatCardProps {
 
 export function StatCard({ icon: Icon, label, value, sub, className }: StatCardProps) {
   return (
-    <div className={cn("flex flex-col gap-1 p-0", className)}>
+    <div className={cn("flex flex-col gap-1", className)}>
       <div className="flex items-center gap-2 text-muted">
         <Icon className="size-4" />
         <span className="text-xs font-medium uppercase tracking-wide">{label}</span>
