@@ -10,9 +10,9 @@ import {
   Heart,
   LayoutDashboard,
   MessageSquare,
-  Settings,
   Target,
   UserRound,
+  type LucideIcon,
 } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
@@ -30,7 +30,6 @@ const LIENS_PRINCIPAUX = [
 const LIENS_COMPTE = [
   { href: "/profil", label: "Mon profil", icon: UserRound },
   { href: "/admin", label: "Administration", icon: BarChart3 },
-  { href: "/parametres", label: "Paramètres", icon: Settings },
 ];
 
 interface SidebarProps {
@@ -44,11 +43,15 @@ export function Sidebar({ open, onClose }: SidebarProps) {
   const renderLink = (
     href: string,
     label: string,
-    icon: React.ComponentType<{ className?: string }>,
+    icon: LucideIcon,
     badge?: number
   ) => {
+    const Icon = icon;
     const actif =
-      pathname === href || (href !== "/tableau-de-bord" && pathname.startsWith(href));
+      pathname === href ||
+      (href !== "/tableau-de-bord" &&
+        href !== "/profil" &&
+        pathname.startsWith(href));
     return (
       <Link
         key={href}
@@ -56,10 +59,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         onClick={onClose}
         className={cn(actif ? "sidebar-link-active" : "sidebar-link")}
       >
-        {(() => {
-          const Icon = icon;
-          return <Icon className="size-5 shrink-0" />;
-        })()}
+        <Icon className="size-5 shrink-0" />
         <span className="flex-1">{label}</span>
         {badge && (
           <span className="size-5 rounded-full bg-accent text-white text-[10px] font-bold flex items-center justify-center">

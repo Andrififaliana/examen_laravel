@@ -25,6 +25,8 @@ export function Topbar({ onMenuClick }: TopbarProps) {
       }
     }
     getNotifications()
+      // En mode démo, le mock renvoie toutes les notifications du jeu de données ;
+      // avec Laravel, la route /notifications ne renverra que celles de l'utilisateur connecté.
       .then((n) => setNonLues(n.filter((x) => !x.lu).length))
       .catch(() => {});
   }, []);
