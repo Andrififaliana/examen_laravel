@@ -17,15 +17,15 @@ class ReviewController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'auteurId' => 'required|exists:users,id',
             'echangeId' => 'required|exists:exchanges,id',
             'note' => 'required|integer|between:1,5',
             'commentaire' => 'nullable|string',
         ]);
 
+        // L'auteur de l'avis est toujours l'utilisateur connecté.
         $review = Review::create([
             'exchange_id' => $request->echangeId,
-            'auteur_id' => $request->auteurId,
+            'auteur_id' => $request->user()->id,
             'note' => $request->note,
             'commentaire' => $request->commentaire,
         ]);

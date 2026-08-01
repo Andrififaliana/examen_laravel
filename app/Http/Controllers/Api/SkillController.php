@@ -30,7 +30,6 @@ class SkillController extends Controller
             'nom' => 'required|string|max:100',
             'niveau' => 'required|in:Débutant,Intermédiaire,Expert,DEBUTANT,INTERMEDIAIRE,EXPERT',
             'type' => 'required|in:offre,demande,OFFRE,DEMANDE',
-            'userId' => 'required|exists:users,id',
             'categorieId' => 'required|exists:categories,id',
         ]);
 
@@ -47,7 +46,7 @@ class SkillController extends Controller
             'nom' => $request->nom,
             'niveau' => $niveau,
             'type' => $type,
-            'user_id' => $request->userId,
+            'user_id' => $request->user()->id,
             'category_id' => $request->categorieId,
         ]);
 

@@ -24,10 +24,15 @@ class UserController extends Controller
         return new UserProfilResource($user);
     }
 
-    /** Modification d'un utilisateur. */
+    /** Modification d'un utilisateur (profil ou admin). */
     public function update(Request $request, $id)
     {
         $user = User::findOrFail($id);
+
+        // Seul l'utilisateur concerné (ou un admin) peut modifier un profil.
+        if ($request->user()->id !== (int) $id && $request->user()->role !== 'ADMIN') {
+            return response()->json(['message' => 'Accès interdit'], 403);
+        }
 
         $request->validate([
             'nom' => 'sometimes|string|max:100',
@@ -42,9 +47,13 @@ class UserController extends Controller
         return new UserResource($user);
     }
 
-    /** Suppression d'un utilisateur. */
-    public function destroy($id)
+    /** Suppression d'un utilisateur (admin uniquement). */
+    public function destroy(Request $request, $id)
     {
+        if ($request->user()->role !== 'ADMIN') {
+            return response()->json(['message' => 'Accès interdit'], 403);
+        }
+
         $user = User::findOrFail($id);
         $user->delete();
 

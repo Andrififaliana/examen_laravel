@@ -16,6 +16,10 @@ class CategoryController extends Controller
 
     public function store(Request $request)
     {
+        if ($request->user()->role !== 'ADMIN') {
+            return response()->json(['message' => 'Accès interdit'], 403);
+        }
+
         $request->validate([
             'nom' => 'required|string|max:100',
             'description' => 'nullable|string',
@@ -38,6 +42,10 @@ class CategoryController extends Controller
 
     public function update(Request $request, $id)
     {
+        if ($request->user()->role !== 'ADMIN') {
+            return response()->json(['message' => 'Accès interdit'], 403);
+        }
+
         $category = Category::findOrFail($id);
 
         $request->validate([
@@ -53,8 +61,12 @@ class CategoryController extends Controller
         ]);
     }
 
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
+        if ($request->user()->role !== 'ADMIN') {
+            return response()->json(['message' => 'Accès interdit'], 403);
+        }
+
         $category = Category::findOrFail($id);
 
         $category->delete();

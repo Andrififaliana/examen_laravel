@@ -47,10 +47,15 @@ class ExchangeController extends Controller
         return new EchangeResource($exchange);
     }
 
-    /** Mise à jour du statut (PATCH /echanges/{id}). */
+    /** Mise à jour du statut (PATCH /echanges/{id}) — réservée aux participants. */
     public function update(Request $request, $id)
     {
         $exchange = Exchange::findOrFail($id);
+
+        $userId = $request->user()->id;
+        if ($exchange->requester_id !== $userId && $exchange->expert_id !== $userId) {
+            return response()->json(['message' => 'Accès interdit'], 403);
+        }
 
         $request->validate([
             'statut' => 'required|in:en_attente,accepte,planifie,en_cours,termine,annule,EN_ATTENTE,ACCEPTE,TERMINE,REFUSE',
@@ -62,9 +67,15 @@ class ExchangeController extends Controller
         return new EchangeResource($exchange);
     }
 
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
         $exchange = Exchange::findOrFail($id);
+
+        $userId = $request->user()->id;
+        if ($exchange->requester_id !== $userId && $exchange->expert_id !== $userId && $request->user()->role !== 'ADMIN') {
+            return response()->json(['message' => 'Accès interdit'], 403);
+        }
+
         $exchange->delete();
 
         return response()->json([
