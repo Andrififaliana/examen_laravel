@@ -108,6 +108,23 @@ export async function creerCategorie(
   });
 }
 
+export async function modifierCategorie(
+  id: number,
+  data: Omit<Categorie, "id">
+): Promise<Categorie> {
+  if (MODE_MOCK) {
+    const { categoriesMock } = await import("./mock-data");
+    const index = categoriesMock.findIndex((c) => c.id === id);
+    if (index < 0) throw new Error("Catégorie introuvable");
+    categoriesMock[index] = { ...categoriesMock[index], ...data };
+    return mock(categoriesMock[index]);
+  }
+  return apiRequest<Categorie>(`/categories/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+  });
+}
+
 export async function supprimerCategorie(id: number): Promise<void> {
   if (MODE_MOCK) {
     const { categoriesMock } = await import("./mock-data");
