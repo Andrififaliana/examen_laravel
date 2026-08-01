@@ -171,7 +171,7 @@ export async function getDemandes(): Promise<DemandeEchange[]> {
 }
 
 export async function envoyerDemande(
-  data: Omit<DemandeEchange, "id" | "creeLe" | "statut">
+  data: Omit<DemandeEchange, "id" | "creeLe" | "statut" | "demandeurId">
 ): Promise<DemandeEchange> {
   if (MODE_MOCK) {
     const { demandesMock, UTILISATEUR_DEMO_ID } = await import("./mock-data");
