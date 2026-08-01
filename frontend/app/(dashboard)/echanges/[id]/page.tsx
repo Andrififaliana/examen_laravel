@@ -16,9 +16,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Rating } from "@/components/ui/rating";
+import { Textarea } from "@/components/ui/input";
+import { Rating, RatingInput } from "@/components/ui/rating";
 import {
   changerStatutEchange,
+  creerAvis,
+  getAvis,
   getEchange,
   getMessages,
   getPublicationsGalerie,
@@ -41,17 +44,51 @@ export default function EchangeDetailPage() {
   const [galerie, setGalerie] = useState<PublicationGalerie[]>([]);
   const [nbMessages, setNbMessages] = useState(0);
   const [chargement, setChargement] = useState(true);
+  const [introuvable, setIntrouvable] = useState(false);
   const [action, setAction] = useState(false);
+  // État du formulaire d'avis (spec §12)
+  const [avisNote, setAvisNote] = useState(0);
+  const [avisCommentaire, setAvisCommentaire] = useState("");
+  const [avisEnvoye, setAvisEnvoye] = useState(false);
+  const [envoiAvis, setEnvoiAvis] = useState(false);
 
   useEffect(() => {
-    Promise.all([getEchange(id), getMessages(id), getPublicationsGalerie(id)])
-      .then(([e, m, g]) => {
+    // NB : en mode démo le mock ne peut pas échouer ; si un des 4 appels
+    // échouait sur le backend réel, l'échange serait considéré introuvable
+    // (comportement acceptable pour la démo).
+    Promise.all([
+      getEchange(id),
+      getMessages(id),
+      getPublicationsGalerie(id),
+      getAvis(),
+    ])
+      .then(([e, m, g, avis]) => {
         setEchange(e);
         setNbMessages(m.length);
         setGalerie(g);
+        // Un avis existe déjà pour cet échange par l'utilisateur connecté ?
+        setAvisEnvoye(
+          avis.some(
+            (a) => a.echangeId === id && a.auteurId === UTILISATEUR_DEMO_ID
+          )
+        );
       })
+      .catch(() => setIntrouvable(true))
       .finally(() => setChargement(false));
   }, [id]);
+
+  // Ajustement d'état pendant le rendu : réinitialise les états dérivés de
+  // l'id quand la navigation client change d'échange (motif recommandé React).
+  // NB : Object.is (et non !==) pour que NaN (id non numérique) ne boucle pas.
+  const [idPrecedent, setIdPrecedent] = useState(id);
+  if (!Object.is(id, idPrecedent)) {
+    setIdPrecedent(id);
+    setChargement(true);
+    setIntrouvable(false);
+    setAvisEnvoye(false);
+    setAvisNote(0);
+    setAvisCommentaire("");
+  }
 
   const changerStatut = useCallback(
     async (statut: Echange["statut"]) => {
@@ -66,10 +103,29 @@ export default function EchangeDetailPage() {
     [id]
   );
 
-  if (chargement || !echange) {
+  if (chargement) {
     return (
       <div className="flex items-center justify-center py-32">
         <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+      </div>
+    );
+  }
+
+  // Garde-fou : échange inexistant (ex : lien direct vers un mauvais id)
+  if (introuvable || !echange) {
+    return (
+      <div className="max-w-4xl mx-auto py-16">
+        <EmptyState
+          icon={CalendarX2}
+          title="Échange introuvable"
+          description="Cet échange n'existe pas ou a été supprimé."
+        />
+        <div className="flex justify-center mt-4">
+          <Link href="/echanges" className="btn-primary inline-flex items-center gap-2">
+            <MessageSquare className="size-4" />
+            Retour à mes échanges
+          </Link>
+        </div>
       </div>
     );
   }
@@ -80,6 +136,23 @@ export default function EchangeDetailPage() {
         u.id !== UTILISATEUR_DEMO_ID &&
         (u.id === echange.expertId || u.id === echange.demandeurId)
     ) ?? usersMock[0];
+
+  const soumettreAvis = async () => {
+    if (avisNote < 1 || !echange) return;
+    setEnvoiAvis(true);
+    try {
+      await creerAvis({
+        auteurId: UTILISATEUR_DEMO_ID,
+        utilisateurNoteId: autre.id,
+        echangeId: echange.id,
+        note: avisNote,
+        commentaire: avisCommentaire.trim(),
+      });
+      setAvisEnvoye(true);
+    } finally {
+      setEnvoiAvis(false);
+    }
+  };
 
   const ModeIcone = MODES_ICONES[echange.mode];
   const indexStatut = CYCLE_ECHANGE.indexOf(echange.statut);
@@ -214,6 +287,51 @@ export default function EchangeDetailPage() {
               </div>
             )}
           </Card>
+
+          {/* Avis post-échange (spec §12) */}
+          {termine && (
+            <Card>
+              <CardHeader
+                title="Laisser un avis"
+                subtitle="Partagez votre expérience avec votre partenaire d'échange."
+              />
+              {avisEnvoye ? (
+                <div className="flex flex-col items-center gap-2 py-6 text-center">
+                  <CheckCircle2 className="size-8 text-primary" />
+                  <p className="font-semibold text-text">Merci pour votre avis !</p>
+                  <p className="text-sm text-muted max-w-sm">
+                    Votre retour aide la communauté à choisir ses futurs partenaires.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  <div>
+                    <p className="text-sm font-semibold text-text mb-2">Votre note</p>
+                    <RatingInput value={avisNote} onChange={setAvisNote} />
+                  </div>
+                  <Textarea
+                    value={avisCommentaire}
+                    onChange={(e) => setAvisCommentaire(e.target.value)}
+                    placeholder="Décrivez votre expérience… (ex : Jean explique Laravel avec beaucoup de pédagogie.)"
+                    maxLength={500}
+                    rows={4}
+                    aria-label="Commentaire de l'avis"
+                  />
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs text-muted">{avisCommentaire.length} / 500</p>
+                    <Button
+                      variant="accent"
+                      loading={envoiAvis}
+                      disabled={avisNote < 1}
+                      onClick={soumettreAvis}
+                    >
+                      Publier l'avis
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </Card>
+          )}
         </div>
 
         {/* Colonne latérale */}

@@ -11,7 +11,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { Modal } from "@/components/ui/modal";
 import { Rating } from "@/components/ui/rating";
-import { getUtilisateurs } from "@/lib/api";
+import { getUtilisateurs, modifierUtilisateur, supprimerUtilisateur } from "@/lib/api";
 import type { User } from "@/lib/types";
 import { formatDate, nomComplet } from "@/lib/utils";
 
@@ -21,6 +21,7 @@ export default function AdminUtilisateursPage() {
   const [suspendu, setSuspendu] = useState<User | null>(null);
   const [aSupprimer, setASupprimer] = useState<User | null>(null);
   const [chargement, setChargement] = useState(true);
+  const [enCours, setEnCours] = useState(false);
 
   useEffect(() => {
     getUtilisateurs()
@@ -169,13 +170,20 @@ export default function AdminUtilisateursPage() {
               </Button>
               <Button
                 variant="danger"
-                onClick={() => {
-                  setUsers((prev) =>
-                    prev.map((x) =>
-                      x.id === suspendu.id ? { ...x, disponible: !x.disponible } : x
-                    )
-                  );
-                  setSuspendu(null);
+                loading={enCours}
+                onClick={async () => {
+                  setEnCours(true);
+                  try {
+                    const maj = await modifierUtilisateur(suspendu.id, {
+                      disponible: !suspendu.disponible,
+                    });
+                    setUsers((prev) =>
+                      prev.map((x) => (x.id === maj.id ? maj : x))
+                    );
+                  } finally {
+                    setEnCours(false);
+                    setSuspendu(null);
+                  }
                 }}
               >
                 {suspendu.disponible ? "Suspendre" : "Réactiver"}
@@ -196,9 +204,18 @@ export default function AdminUtilisateursPage() {
               </Button>
               <Button
                 variant="danger"
-                onClick={() => {
-                  setUsers((prev) => prev.filter((x) => x.id !== aSupprimer.id));
-                  setASupprimer(null);
+                loading={enCours}
+                onClick={async () => {
+                  setEnCours(true);
+                  try {
+                    await supprimerUtilisateur(aSupprimer.id);
+                    setUsers((prev) =>
+                      prev.filter((x) => x.id !== aSupprimer.id)
+                    );
+                  } finally {
+                    setEnCours(false);
+                    setASupprimer(null);
+                  }
                 }}
               >
                 Supprimer définitivement

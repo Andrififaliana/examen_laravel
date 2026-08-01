@@ -42,11 +42,6 @@ export function initiales(nom: string, prenom: string): string {
   return `${prenom.charAt(0)}${nom.charAt(0)}`.toUpperCase();
 }
 
-/** Première lettre d'un texte en majuscule */
-export function capitaliser(texte: string): string {
-  return texte.charAt(0).toUpperCase() + texte.slice(1);
-}
-
 /** Couleur de fond (dégradé) déterministe à partir d'un identifiant */
 export function couleurAvatar(id: number): string {
   const palettes = [

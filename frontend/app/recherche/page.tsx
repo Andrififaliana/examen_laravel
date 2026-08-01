@@ -15,6 +15,7 @@ import type { Categorie, Competence, TypeCompetence, User } from "@/lib/types";
 function RechercheContent() {
   const searchParams = useSearchParams();
   const q = searchParams.get("q") ?? "";
+  const categorieSlug = searchParams.get("categorie") ?? "";
 
   const [competences, setCompetences] = useState<Competence[]>([]);
   const [users, setUsers] = useState<User[]>([]);
@@ -40,9 +41,17 @@ function RechercheContent() {
         setCompetences(c);
         setUsers(u);
         setCategories(cat);
+        // Applique le filtre de catégorie passé dans l'URL (ex : depuis le pied
+        // de page : /recherche?categorie=informatique) en recherchant par nom.
+        if (categorieSlug) {
+          const cible = cat.find(
+            (x) => x.nom.toLowerCase() === categorieSlug.toLowerCase()
+          );
+          if (cible) setCategorie(String(cible.id));
+        }
       })
       .finally(() => setChargement(false));
-  }, []);
+  }, [categorieSlug]);
 
   const expertDe = (userId: number) =>
     users.find((u) => u.id === userId) ?? users[0];
@@ -61,7 +70,7 @@ function RechercheContent() {
       });
   }, [competences, users, motCle, categorie, niveau, type]);
 
-  const filtresActifs = (motCle || categorie || niveau || type) ? true : false;
+  const filtresActifs = Boolean(motCle || categorie || niveau || type);
 
   return (
     <div className="min-h-screen flex flex-col">

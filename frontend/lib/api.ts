@@ -175,6 +175,33 @@ export async function getProfilPublic(userId: number): Promise<UserProfil> {
   return apiRequest<UserProfil>(`/users/${userId}`);
 }
 
+export async function modifierUtilisateur(
+  id: number,
+  data: Partial<Omit<User, "id" | "creeLe">>
+): Promise<User> {
+  if (MODE_MOCK) {
+    const { usersMock } = await import("./mock-data");
+    const index = usersMock.findIndex((u) => u.id === id);
+    if (index < 0) throw new Error("Utilisateur introuvable");
+    usersMock[index] = { ...usersMock[index], ...data };
+    return mock(usersMock[index]);
+  }
+  return apiRequest<User>(`/users/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(data),
+  });
+}
+
+export async function supprimerUtilisateur(id: number): Promise<void> {
+  if (MODE_MOCK) {
+    const { usersMock } = await import("./mock-data");
+    const index = usersMock.findIndex((u) => u.id === id);
+    if (index >= 0) usersMock.splice(index, 1);
+    return mock(undefined);
+  }
+  return apiRequest(`/users/${id}`, { method: "DELETE" });
+}
+
 /* ------------------------------------------------------------------ */
 /* Demandes d'échange                                                  */
 /* ------------------------------------------------------------------ */
@@ -223,7 +250,9 @@ export async function getEchanges(): Promise<Echange[]> {
 export async function getEchange(id: number): Promise<Echange> {
   if (MODE_MOCK) {
     const { echangesMock } = await import("./mock-data");
-    return mock(echangesMock.find((e) => e.id === id) ?? echangesMock[0]);
+    const echange = echangesMock.find((e) => e.id === id);
+    if (!echange) throw new Error("Échange introuvable");
+    return mock(echange);
   }
   return apiRequest<Echange>(`/echanges/${id}`);
 }
@@ -311,6 +340,26 @@ export async function getAvis(): Promise<Avis[]> {
     return mock(avisMock);
   }
   return apiRequest<Avis[]>("/avis");
+}
+
+export async function creerAvis(
+  data: Omit<Avis, "id" | "creeLe" | "type">
+): Promise<Avis> {
+  if (MODE_MOCK) {
+    const { avisMock } = await import("./mock-data");
+    const nouveau: Avis = {
+      ...data,
+      id: Date.now(),
+      type: data.note >= 4 ? "positif" : data.note === 3 ? "neutre" : "negatif",
+      creeLe: new Date().toISOString(),
+    };
+    avisMock.push(nouveau);
+    return mock(nouveau);
+  }
+  return apiRequest<Avis>("/avis", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
 }
 
 /* ------------------------------------------------------------------ */

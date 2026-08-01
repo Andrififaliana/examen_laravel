@@ -57,12 +57,6 @@ export async function mock<T>(data: T): Promise<T> {
   return structuredClone(data);
 }
 
-/** Route « ping » de santé (utile pour vérifier la connexion au backend). */
-export function ping(): Promise<{ message: string }> {
-  if (MODE_MOCK) return mock({ message: "Mode démo actif" });
-  return apiRequest("/ping");
-}
-
 /* ------------------------------------------------------------------ */
 /* Authentification — tables `users` / routes Laravel                  */
 /* ------------------------------------------------------------------ */
