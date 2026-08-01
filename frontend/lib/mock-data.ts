@@ -124,7 +124,7 @@ export const usersMock: User[] = [
     id: 7,
     nom: "Admin",
     prenom: "Alex",
-    email: "admin@skillswap.fr",
+    email: "admin@zarao.fr",
     photo: null,
     biographie: "Administrateur de la plateforme.",
     localisation: null,

@@ -82,7 +82,7 @@ const TEMOIGNAGES = [
     prenom: "Jean",
     id: 1,
     texte:
-      "Grâce à SkillSwap, j'ai trouvé un expert Docker qui m'a accompagné de zéro jusqu'au déploiement de mon application. Expérience incroyable !",
+      "Grâce à Zarao, j'ai trouvé un expert Docker qui m'a accompagné de zéro jusqu'au déploiement de mon application. Expérience incroyable !",
     note: 5,
     role: "Développeur — a appris Docker",
   },
@@ -133,7 +133,7 @@ export default function Home() {
           </h1>
 
           <p className="mt-6 max-w-2xl mx-auto text-lg text-muted animate-fade-in animation-delay-200">
-            SkillSwap met en relation des personnes qui veulent partager leurs
+            Zarao met en relation des personnes qui veulent partager leurs
             compétences avec celles qui souhaitent les apprendre. Des échanges
             simples, humains et gratuits.
           </p>

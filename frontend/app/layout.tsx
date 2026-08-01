@@ -3,8 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "SkillSwap — Partage de compétences",
-    template: "%s | SkillSwap",
+    default: "Zarao — Partage de compétences",
+    template: "%s | Zarao",
   },
   description:
     "Plateforme collaborative d'échange de compétences : enseignez, apprenez et échangez vos connaissances.",

@@ -62,7 +62,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-custom py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} SkillSwap — Tous droits réservés.</p>
+          <p>© {new Date().getFullYear()} Zarao — Tous droits réservés.</p>
           <p>Fait avec ❤️ pour le partage de compétences.</p>
         </div>
       </div>

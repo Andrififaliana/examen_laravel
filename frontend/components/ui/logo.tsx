@@ -1,4 +1,4 @@
-import { GraduationCap } from "lucide-react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -8,32 +8,30 @@ interface LogoProps {
   className?: string;
 }
 
-const sizes = {
-  sm: "text-lg",
-  md: "text-xl",
-  lg: "text-2xl",
+/** Hauteur d'affichage du logo (image 2:1) */
+const heights = {
+  sm: 22,
+  md: 30,
+  lg: 40,
 };
 
 export function Logo({ size = "md", variant = "light", className }: LogoProps) {
   const dark = variant === "dark";
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-2 font-display font-extrabold",
-        dark ? "text-white" : "text-primary",
-        sizes[size],
-        className
-      )}
-    >
-      <span
+    <span className={cn("inline-flex items-center shrink-0", className)}>
+      <Image
+        src="/logos/zarao_logo.png"
+        alt="Zarao"
+        width={1774}
+        height={887}
+        style={{ height: heights[size] }}
         className={cn(
-          "size-8 rounded-xl flex items-center justify-center shrink-0",
-          dark ? "bg-accent" : "bg-primary"
+          "h-auto w-auto object-contain rounded-lg",
+          // Sur fond clair, on pose le logo (fond navy) dans une pastille
+          // légèrement arrondie pour un rendu net et assumé.
+          !dark && "ring-1 ring-border/50"
         )}
-      >
-        <GraduationCap className="size-5 text-white" />
-      </span>
-      Skill<span className="text-accent">Swap</span>
+      />
     </span>
   );
 }

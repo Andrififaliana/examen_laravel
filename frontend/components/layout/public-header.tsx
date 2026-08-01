@@ -18,7 +18,7 @@ export function PublicHeader() {
   return (
     <header className="sticky top-0 z-40 bg-bg-light/85 backdrop-blur-md border-b border-border/60">
       <div className="container-custom flex items-center justify-between h-16">
-        <Link href="/" aria-label="Accueil SkillSwap">
+        <Link href="/" aria-label="Accueil Zarao">
           <Logo size="md" />
         </Link>
 

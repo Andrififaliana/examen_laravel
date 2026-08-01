@@ -90,7 +90,7 @@ export default function TableauDeBordPage() {
             Bonjour {user.prenom} 👋
           </h1>
           <p className="text-muted mt-1">
-            Voici un aperçu de votre activité sur SkillSwap.
+            Voici un aperçu de votre activité sur Zarao.
           </p>
         </div>
         <Link href="/competences/nouvelle" className="btn-accent inline-flex items-center gap-2">
