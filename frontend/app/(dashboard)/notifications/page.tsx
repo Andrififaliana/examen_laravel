@@ -104,7 +104,10 @@ export default function NotificationsPage() {
                 role="button"
                 tabIndex={0}
                 onClick={() => !n.lu && marquerLue(n.id)}
-                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && !n.lu && marquerLue(n.id)}
+                onKeyDown={(e) => {
+                  if (e.key === " " && !n.lu) e.preventDefault();
+                  if ((e.key === "Enter" || e.key === " ") && !n.lu) marquerLue(n.id);
+                }}
                 className={cn(
                   "w-full text-left card p-4 flex items-start gap-4 transition-all cursor-pointer",
                   !n.lu && "border-accent/30 bg-accent/5 hover:bg-accent/10",

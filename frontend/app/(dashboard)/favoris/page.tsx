@@ -1,0 +1,113 @@
+"use client";
+
+import Link from "next/link";
+import { Heart, MapPin, Star } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Avatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Rating } from "@/components/ui/rating";
+import { getFavoris, getUtilisateurs } from "@/lib/api";
+import type { Favori, User } from "@/lib/types";
+import { formatNote, nomComplet } from "@/lib/utils";
+
+export default function FavorisPage() {
+  const [favoris, setFavoris] = useState<Favori[]>([]);
+  const [users, setUsers] = useState<User[]>([]);
+  const [chargement, setChargement] = useState(true);
+
+  useEffect(() => {
+    Promise.all([getFavoris(), getUtilisateurs()])
+      .then(([f, u]) => {
+        setFavoris(f);
+        setUsers(u);
+      })
+      .finally(() => setChargement(false));
+  }, []);
+
+  if (chargement) {
+    return (
+      <div className="flex items-center justify-center py-32">
+        <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+      </div>
+    );
+  }
+
+  const experts = favoris
+    .map((f) => users.find((u) => u.id === f.expertId))
+    .filter((u): u is User => Boolean(u));
+
+  return (
+    <div className="space-y-6 animate-fade-in">
+      <div>
+        <h1 className="page-title">Mes favoris</h1>
+        <p className="text-muted mt-1">
+          Les experts que vous avez enregistrés pour les retrouver facilement.
+        </p>
+      </div>
+
+      {experts.length === 0 ? (
+        <Card>
+          <EmptyState
+            icon={Heart}
+            title="Aucun favori"
+            description="Enregistrez des experts ou des compétences pour les retrouver facilement."
+            action={
+              <Link href="/recherche">
+                <Button variant="outline">Explorer les compétences</Button>
+              </Link>
+            }
+          />
+        </Card>
+      ) : (
+        <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          {experts.map((expert) => (
+            <Card key={expert.id} hover className="flex flex-col gap-3">
+              <div className="flex items-center gap-3">
+                <Avatar nom={expert.nom} prenom={expert.prenom} id={expert.id} photo={expert.photo} size="lg" />
+                <div className="min-w-0 flex-1">
+                  <p className="font-display font-bold text-text truncate">
+                    {nomComplet(expert)}
+                  </p>
+                  <div className="flex items-center gap-1 text-xs text-muted mt-0.5">
+                    {expert.localisation ? (
+                      <>
+                        <MapPin className="size-3" />
+                        {expert.localisation}
+                      </>
+                    ) : (
+                      <span>Localisation inconnue</span>
+                    )}
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1 text-sm font-semibold text-text">
+                  <Star className="size-4 text-amber-500 fill-current" />
+                  {formatNote(expert.noteMoyenne)}
+                </span>
+              </div>
+              <p className="text-sm text-muted leading-relaxed line-clamp-2">
+                {expert.biographie || "Aucune biographie renseignée."}
+              </p>
+              <Rating note={expert.noteMoyenne} nbAvis={expert.nbAvis} size="sm" />
+              <div className="flex gap-2 mt-auto">
+                <Link
+                  href={`/profil/${expert.id}`}
+                  className="btn-outline flex-1 justify-center inline-flex items-center text-sm"
+                >
+                  Voir le profil
+                </Link>
+                <Link
+                  href={`/echanges/nouveau?expert=${expert.id}`}
+                  className="btn-primary flex-1 justify-center inline-flex items-center text-sm"
+                >
+                  Demander un échange
+                </Link>
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
