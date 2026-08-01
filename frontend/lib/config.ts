@@ -10,8 +10,12 @@
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api";
 
-/** Si `true`, l'application utilise les données de démonstration (mode mock). */
-export const MODE_MOCK = process.env.NEXT_PUBLIC_MOCK === "true";
+/**
+ * Si `true`, l'application utilise les données de démonstration (mode mock).
+ * Par défaut : true — le frontend fonctionne seul, sans backend.
+ * Pour brancher Laravel, passer NEXT_PUBLIC_MOCK=false dans `.env.local`.
+ */
+export const MODE_MOCK = process.env.NEXT_PUBLIC_MOCK !== "false";
 
 /** Délai simulé des appels mock (ms) pour imiter le réseau. */
 export const LATENCE_MOCK = 400;

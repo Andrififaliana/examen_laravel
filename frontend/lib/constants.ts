@@ -59,18 +59,6 @@ export const TYPE_COMPETENCE_LABELS: Record<TypeCompetence, string> = {
   demande: "Je souhaite apprendre",
 };
 
-/** Catégories par défaut (gérées côté admin) */
-export const CATEGORIES_DEFAUT = [
-  { id: 1, nom: "Informatique", description: "Développement, réseaux, data, IA", icone: "💻" },
-  { id: 2, nom: "Design", description: "Graphisme, UI/UX, illustration", icone: "🎨" },
-  { id: 3, nom: "Langues", description: "Anglais, espagnol, allemand…", icone: "🗣️" },
-  { id: 4, nom: "Cuisine", description: "Cuisine du monde, pâtisserie", icone: "🍳" },
-  { id: 5, nom: "Musique", description: "Instruments, théorie, MAO", icone: "🎵" },
-  { id: 6, nom: "Marketing", description: "Stratégie, réseaux sociaux, SEO", icone: "📈" },
-  { id: 7, nom: "Bureautique", description: "Excel, Word, gestion de projet", icone: "📊" },
-  { id: 8, nom: "Sport", description: "Coaching, nutrition, disciplines", icone: "🏃" },
-] as const;
-
 /** Jours de la semaine pour les disponibilités */
 export const JOURS_SEMAINE = [
   "Lundi",

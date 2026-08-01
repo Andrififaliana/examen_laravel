@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { ChevronDown } from "lucide-react";
 import {
   forwardRef,
   type InputHTMLAttributes,
@@ -31,9 +32,19 @@ export const Select = forwardRef<
   HTMLSelectElement,
   SelectHTMLAttributes<HTMLSelectElement>
 >(({ className, children, ...props }, ref) => (
-  <select ref={ref} className={cn("input-base cursor-pointer appearance-none", className)} {...props}>
-    {children}
-  </select>
+  <div className="relative">
+    <select
+      ref={ref}
+      className={cn("input-base cursor-pointer appearance-none pr-10", className)}
+      {...props}
+    >
+      {children}
+    </select>
+    <ChevronDown
+      className="size-4 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-muted"
+      aria-hidden
+    />
+  </div>
 ));
 Select.displayName = "Select";
 

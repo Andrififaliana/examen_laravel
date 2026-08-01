@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cn, couleurAvatar, initiales } from "@/lib/utils";
 
 interface AvatarProps {
@@ -19,9 +20,12 @@ const sizes = {
 export function Avatar({ nom, prenom, id = 0, photo, size = "md", className }: AvatarProps) {
   if (photo) {
     return (
-      <img
+      <Image
         src={photo}
         alt={`${prenom} ${nom}`}
+        width={80}
+        height={80}
+        unoptimized
         className={cn("rounded-full object-cover shrink-0", sizes[size], className)}
       />
     );
