@@ -23,7 +23,7 @@ export const usersMock: User[] = [
     nom: "Dupont",
     prenom: "Jean",
     email: "jean.dupont@email.com",
-    photo: null,
+    photo: "https://i.pravatar.cc/150?img=11",
     biographie:
       "Développeur Laravel depuis 8 ans, passionné par l'enseignement. J'aide les débutants à construire des API robustes et sécurisées.",
     localisation: "Lyon",
@@ -40,7 +40,7 @@ export const usersMock: User[] = [
     nom: "Lambert",
     prenom: "Marie",
     email: "marie.lambert@email.com",
-    photo: null,
+    photo: "https://i.pravatar.cc/150?img=5",
     biographie:
       "Graphiste freelance. Je maîtrise Photoshop et Illustrator, et j'apprends actuellement le développement web pour élargir mes compétences.",
     localisation: "Paris",
@@ -57,7 +57,7 @@ export const usersMock: User[] = [
     nom: "Bernard",
     prenom: "Thomas",
     email: "thomas.bernard@email.com",
-    photo: null,
+    photo: "https://i.pravatar.cc/150?img=33",
     biographie:
       "Professeur d'anglais certifié. J'organise des sessions de conversation pour tous les niveaux, du débutant à l'avancé.",
     localisation: "Bordeaux",
@@ -74,7 +74,7 @@ export const usersMock: User[] = [
     nom: "Moreau",
     prenom: "Sophie",
     email: "sophie.moreau@email.com",
-    photo: null,
+    photo: "https://i.pravatar.cc/150?img=25",
     biographie:
       "Cheffe cuisinière. Je partage les secrets de la pâtisserie française et de la cuisine du monde.",
     localisation: "Nantes",
@@ -91,7 +91,7 @@ export const usersMock: User[] = [
     nom: "Petit",
     prenom: "Lucas",
     email: "lucas.petit@email.com",
-    photo: null,
+    photo: "https://i.pravatar.cc/150?img=53",
     biographie:
       "Musicien multi-instrumentiste (guitare, piano). Je propose des cours adaptés au niveau et aux goûts de chacun.",
     localisation: "Toulouse",
@@ -108,7 +108,7 @@ export const usersMock: User[] = [
     nom: "Garcia",
     prenom: "Camille",
     email: "camille.garcia@email.com",
-    photo: null,
+    photo: "https://i.pravatar.cc/150?img=45",
     biographie:
       "Marketing digital : réseaux sociaux, SEO et stratégie de contenu pour les petites entreprises.",
     localisation: "Marseille",
@@ -125,7 +125,7 @@ export const usersMock: User[] = [
     nom: "Admin",
     prenom: "Alex",
     email: "admin@zarao.fr",
-    photo: null,
+    photo: "https://i.pravatar.cc/150?img=68",
     biographie: "Administrateur de la plateforme.",
     localisation: null,
     centresInteret: ["Gestion", "Communauté"],

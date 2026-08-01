@@ -116,7 +116,7 @@ export default function AdminUtilisateursPage() {
                       {u.role !== "admin" && (
                         <button
                           onClick={() => setSuspendu(u)}
-                          className="p-2 rounded-lg text-muted hover:text-accent hover:bg-accent/10 transition-colors cursor-pointer"
+                          className="p-2 rounded-lg text-muted hover:text-accent hover:bg-accent/10 transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                           title={u.disponible ? "Suspendre" : "Réactiver"}
                           aria-label={u.disponible ? `Suspendre ${nomComplet(u)}` : `Réactiver ${nomComplet(u)}`}
                         >
@@ -126,7 +126,7 @@ export default function AdminUtilisateursPage() {
                       {u.role !== "admin" && (
                         <button
                           onClick={() => setASupprimer(u)}
-                          className="p-2 rounded-lg text-muted hover:text-accent hover:bg-accent/10 transition-colors cursor-pointer"
+                          className="p-2 rounded-lg text-muted hover:text-accent hover:bg-accent/10 transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                           title="Supprimer"
                           aria-label={`Supprimer ${nomComplet(u)}`}
                         >
