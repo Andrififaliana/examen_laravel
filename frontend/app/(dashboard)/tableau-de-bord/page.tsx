@@ -14,7 +14,6 @@ import {
 import { useEffect, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Rating } from "@/components/ui/rating";
 import { StatCard } from "@/components/ui/stat-card";
@@ -124,7 +123,7 @@ export default function TableauDeBordPage() {
           icon={TrendingUp}
           label="Échanges terminés"
           value={user.nbEchanges}
-          sub="Membre depuis " + new Date(user.creeLe).getFullYear()
+          sub={`Membre depuis ${new Date(user.creeLe).getFullYear()}`}
         />
       </div>
 
@@ -276,10 +275,11 @@ export default function TableauDeBordPage() {
                 <p className="text-xs text-muted mt-1 leading-relaxed">
                   Créez un besoin et trouvez l'expert qui vous fera progresser.
                 </p>
-                <Link href="/besoins">
-                  <Button variant="outline" size="sm" className="mt-3">
-                    Créer un besoin
-                  </Button>
+                <Link
+                  href="/besoins"
+                  className="btn-outline mt-3 inline-flex items-center gap-2 px-3.5 py-2 text-sm rounded-lg font-semibold"
+                >
+                  Créer un besoin
                 </Link>
               </div>
             </div>
