@@ -99,7 +99,7 @@ function ConnexionForm() {
             <input type="checkbox" className="size-4 rounded accent-primary" />
             Se souvenir de moi
           </label>
-          <Link href="/mot-de-passe-oublie" className="font-semibold text-primary hover:text-accent transition-colors">
+          <Link href="/mot-de-passe-oublie" className="font-semibold text-accent hover:text-accent transition-colors">
             Mot de passe oublié ?
           </Link>
         </div>
@@ -111,7 +111,7 @@ function ConnexionForm() {
 
       <p className="mt-6 text-center text-sm text-muted">
         Pas encore de compte ?{" "}
-        <Link href="/inscription" className="font-semibold text-primary hover:text-accent transition-colors">
+        <Link href="/inscription" className="font-semibold text-accent hover:text-accent transition-colors">
           Créer un compte
         </Link>
       </p>

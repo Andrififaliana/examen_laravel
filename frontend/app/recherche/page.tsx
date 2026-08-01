@@ -76,16 +76,16 @@ function RechercheContent() {
     <div className="min-h-screen flex flex-col">
       <PublicHeader />
 
-      <section className="bg-primary text-white py-10">
+      <section className="bg-card text-text py-10">
         <div className="container-custom">
           <h1 className="text-2xl sm:text-3xl font-bold">Explorer les compétences</h1>
-          <p className="mt-2 text-slate-300 text-sm sm:text-base">
+          <p className="mt-2 text-muted text-sm sm:text-base">
             Trouvez l'expert idéal pour apprendre ce qui vous passionne.
           </p>
 
           <form
             action="/recherche"
-            className="mt-6 flex items-center gap-2 bg-white rounded-input p-2 max-w-2xl"
+            className="mt-6 flex items-center gap-2               bg-card rounded-input p-2 max-w-2xl"
           >
             <Search className="size-5 text-muted ml-3 shrink-0" />
             <input
@@ -158,7 +158,7 @@ function RechercheContent() {
         {/* Résultats */}
         {chargement ? (
           <div className="flex items-center justify-center py-32">
-            <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+            <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
           </div>
         ) : resultats.length === 0 ? (
           <EmptyState
@@ -198,7 +198,7 @@ export default function RecherchePage() {
         <div className="min-h-screen flex flex-col">
           <PublicHeader />
           <div className="flex-1 flex items-center justify-center">
-            <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+            <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
           </div>
           <Footer />
         </div>

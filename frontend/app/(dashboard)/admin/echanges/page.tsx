@@ -48,7 +48,7 @@ export default function AdminEchangesPage() {
   if (chargement) {
     return (
       <div className="flex items-center justify-center py-32">
-        <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
   }
@@ -120,7 +120,7 @@ export default function AdminEchangesPage() {
                   <Badge tone={toneStatut[e.statut]}>{STATUT_ECHANGE_LABELS[e.statut]}</Badge>
                   <Link
                     href={`/echanges/${e.id}`}
-                    className="text-xs font-semibold text-primary hover:text-accent transition-colors"
+                    className="text-xs font-semibold text-accent hover:text-accent transition-colors"
                   >
                     Détails →
                   </Link>

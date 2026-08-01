@@ -20,9 +20,9 @@ import { formatNote } from "@/lib/utils";
 
 const toneBar: Record<StatutEchange, string> = {
   en_attente: "bg-accent",
-  accepte: "bg-primary/60",
-  planifie: "bg-primary",
-  en_cours: "bg-primary/40",
+  accepte: "bg-card/60",
+  planifie: "bg-card",
+  en_cours: "bg-card/40",
   termine: "bg-success",
   annule: "bg-danger",
 };
@@ -40,7 +40,7 @@ export default function AdminPage() {
   if (chargement || !stats) {
     return (
       <div className="flex items-center justify-center py-32">
-        <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
   }
@@ -132,7 +132,7 @@ export default function AdminPage() {
           </div>
         </Card>
         <Card className="flex items-center gap-4">
-          <div className="size-12 rounded-xl bg-primary/5 text-primary flex items-center justify-center shrink-0">
+          <div className="size-12 rounded-xl bg-soft text-text flex items-center justify-center shrink-0">
             <BookOpen className="size-6" />
           </div>
           <div>

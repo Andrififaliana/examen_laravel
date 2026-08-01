@@ -24,7 +24,7 @@ export function Rating({ note, nbAvis, size = "md", showValue = true, className 
           if (i < full || (i === full && halfUp)) return <Star key={i} className={cn("fill-current", sizes[size])} />;
           if (i === full && hasHalf)
             return <StarHalf key={i} className={cn("fill-current", sizes[size])} />;
-          return <Star key={i} className={cn("text-slate-300", sizes[size])} />;
+          return <Star key={i} className={cn("text-muted", sizes[size])} />;
         })}
       </span>
       {showValue && (
@@ -54,7 +54,7 @@ export function RatingInput({ value, onChange, size = "md" }: RatingInputProps) 
           onClick={() => onChange(n)}
           className={cn(
             "transition-transform hover:scale-110 active:scale-95 cursor-pointer",
-            n <= value ? "text-amber-500" : "text-slate-300"
+            n <= value ? "text-amber-500" : "text-muted"
           )}
           aria-label={`${n} étoile${n > 1 ? "s" : ""}`}
         >

@@ -106,7 +106,7 @@ export default function EchangeDetailPage() {
   if (chargement) {
     return (
       <div className="flex items-center justify-center py-32">
-        <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
   }
@@ -165,7 +165,7 @@ export default function EchangeDetailPage() {
         <div>
           <Link
             href="/echanges"
-            className="text-sm text-muted hover:text-primary transition-colors"
+            className="text-sm text-muted hover:text-accent transition-colors"
           >
             ← Retour à mes échanges
           </Link>
@@ -211,7 +211,7 @@ export default function EchangeDetailPage() {
                         <span
                           className={cn(
                             "absolute left-[13px] top-7 bottom-0 w-0.5",
-                            i < indexStatut ? "bg-primary/30" : "bg-border"
+                            i < indexStatut ? "bg-card/30" : "bg-border"
                           )}
                         />
                       )}
@@ -219,7 +219,7 @@ export default function EchangeDetailPage() {
                         className={cn(
                           "relative z-10 size-7 rounded-full border-2 flex items-center justify-center shrink-0",
                           atteint
-                            ? "border-primary bg-primary text-white"
+                             ? "border-border bg-card text-text"
                             : "border-border bg-bg-light text-muted"
                         )}
                       >
@@ -233,7 +233,7 @@ export default function EchangeDetailPage() {
                         <p
                           className={cn(
                             "text-sm font-semibold",
-                            courant ? "text-primary" : atteint ? "text-text" : "text-muted"
+                            courant ? "text-accent" : atteint ? "text-text" : "text-muted"
                           )}
                         >
                           {STATUT_ECHANGE_LABELS[statut]}
@@ -297,7 +297,7 @@ export default function EchangeDetailPage() {
               />
               {avisEnvoye ? (
                 <div className="flex flex-col items-center gap-2 py-6 text-center">
-                  <CheckCircle2 className="size-8 text-primary" />
+                  <CheckCircle2 className="size-8 text-accent" />
                   <p className="font-semibold text-text">Merci pour votre avis !</p>
                   <p className="text-sm text-muted max-w-sm">
                     Votre retour aide la communauté à choisir ses futurs partenaires.
@@ -341,7 +341,7 @@ export default function EchangeDetailPage() {
             <CardHeader title="Informations" />
             <div className="space-y-3 text-sm">
               <div className="flex items-center gap-3">
-                <div className="size-9 rounded-lg bg-primary/5 text-primary flex items-center justify-center shrink-0">
+                <div className="size-9 rounded-lg bg-soft text-text flex items-center justify-center shrink-0">
                   <CalendarCheck className="size-4" />
                 </div>
                 <div>
@@ -350,7 +350,7 @@ export default function EchangeDetailPage() {
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <div className="size-9 rounded-lg bg-primary/5 text-primary flex items-center justify-center shrink-0">
+                <div className="size-9 rounded-lg bg-soft text-text flex items-center justify-center shrink-0">
                   <Clock className="size-4" />
                 </div>
                 <div>
@@ -359,7 +359,7 @@ export default function EchangeDetailPage() {
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <div className="size-9 rounded-lg bg-primary/5 text-primary flex items-center justify-center shrink-0">
+                <div className="size-9 rounded-lg bg-soft text-text flex items-center justify-center shrink-0">
                   <ModeIcone className="size-4" />
                 </div>
                 <div>
@@ -389,7 +389,7 @@ export default function EchangeDetailPage() {
               <Link href={`/messages?echange=${echange.id}`} className="btn-primary w-full justify-center inline-flex items-center gap-2">
                 <MessageSquare className="size-4" />
                 Ouvrir la messagerie
-                <span className="size-5 rounded-full bg-white/20 text-[10px] font-bold flex items-center justify-center">
+                <span className="size-5 rounded-full bg-soft text-[10px] font-bold flex items-center justify-center">
                   {nbMessages}
                 </span>
               </Link>

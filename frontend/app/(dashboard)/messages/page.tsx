@@ -90,7 +90,7 @@ function MessagesContent() {
   if (chargement) {
     return (
       <div className="flex items-center justify-center py-32">
-        <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
   }
@@ -123,7 +123,7 @@ function MessagesContent() {
                     onClick={() => setEchangeActif(e.id)}
                     className={cn(
                       "w-full flex items-center gap-3 p-3 rounded-xl transition-colors text-left cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60",
-                      echangeActif === e.id ? "bg-primary/10" : "hover:bg-soft"
+                      echangeActif === e.id ? "bg-soft" : "hover:bg-soft"
                     )}
                   >
                     <Avatar
@@ -176,7 +176,7 @@ function MessagesContent() {
                 </div>
                 <Link
                   href={`/echanges/${echangeCourant.id}`}
-                  className="ml-auto text-xs font-semibold text-primary hover:text-accent transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent/60 rounded-lg"
+                  className="ml-auto text-xs font-semibold text-accent hover:text-accent transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent/60 rounded-lg"
                 >
                   Voir l'échange →
                 </Link>
@@ -199,7 +199,7 @@ function MessagesContent() {
                         className={cn(
                           "max-w-[75%] rounded-2xl px-4 py-2.5 text-sm",
                           moi
-                            ? "bg-primary text-white rounded-br-md"
+                             ? "bg-card text-text rounded-br-md"
                             : "bg-soft text-text rounded-bl-md"
                         )}
                       >
@@ -226,7 +226,7 @@ function MessagesContent() {
                     onChange={(e) => setContenu(e.target.value)}
                     placeholder="Écrivez votre message…"
                     aria-label="Message"
-                    className="flex-1 bg-white border border-border rounded-input px-4 py-2.5 text-sm outline-none focus:border-primary/40 focus:ring-2 focus:ring-primary/10 transition-all"
+                    className="flex-1 bg-card border border-border rounded-input px-4 py-2.5 text-sm outline-none focus:border-primary/40 focus:ring-2 focus:ring-primary/10 transition-all"
                   />
                   <button
                     type="submit"
@@ -251,7 +251,7 @@ export default function MessagesPage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center py-32">
-          <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+          <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
         </div>
       }
     >

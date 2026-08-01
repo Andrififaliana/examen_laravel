@@ -41,7 +41,7 @@ export default function BesoinsPage() {
   if (chargement) {
     return (
       <div className="flex items-center justify-center py-32">
-        <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
   }
@@ -55,7 +55,7 @@ export default function BesoinsPage() {
             Suivez vos objectifs et le niveau que vous visez.
           </p>
         </div>
-        <Link href="/recherche" className="btn-accent inline-flex items-center gap-2">
+        <Link href="/explorer" className="btn-accent inline-flex items-center gap-2">
           <Plus className="size-4" />
           Trouver un expert
         </Link>
@@ -68,7 +68,7 @@ export default function BesoinsPage() {
             title="Aucun besoin"
             description="Créez un besoin d'apprentissage pour définir vos objectifs et trouver l'expert idéal."
             action={
-              <Link href="/recherche" className="btn-primary inline-flex items-center gap-2">
+              <Link href="/explorer" className="btn-primary inline-flex items-center gap-2">
                 Explorer les compétences <ArrowRight className="size-4" />
               </Link>
             }
@@ -96,8 +96,8 @@ export default function BesoinsPage() {
               {b.statut === "en_attente" && (
                 <div className="mt-4 pt-4 border-t border-border/60">
                   <Link
-                    href="/recherche"
-                    className="text-sm font-semibold text-primary hover:text-accent inline-flex items-center gap-1 transition-colors"
+                    href="/explorer"
+                    className="text-sm font-semibold text-accent hover:text-accent inline-flex items-center gap-1 transition-colors"
                   >
                     Trouver un expert pour ce besoin <ArrowRight className="size-4" />
                   </Link>

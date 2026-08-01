@@ -62,7 +62,7 @@ export default function AdminCategoriesPage() {
   if (chargement) {
     return (
       <div className="flex items-center justify-center py-32">
-        <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
   }
@@ -97,11 +97,11 @@ export default function AdminCategoriesPage() {
           {categories.map((c) => (
             <Card key={c.id} hover className="flex flex-col">
               <div className="flex items-start justify-between gap-2">
-                <CategorieIcone nom={c.icone} className="size-8 text-primary" />
+                <CategorieIcone nom={c.icone} className="size-8 text-accent" />
                 <div className="flex gap-1">
                   <button
                     onClick={() => ouvrirEdition(c)}
-                    className="p-2 rounded-lg text-muted hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer"
+                    className="p-2 rounded-lg text-muted hover:text-text hover:bg-soft transition-colors cursor-pointer"
                     aria-label={`Modifier ${c.nom}`}
                   >
                     <Pencil className="size-4" />
@@ -132,7 +132,7 @@ export default function AdminCategoriesPage() {
           <div className="grid grid-cols-[72px_1fr] gap-4">
             <Field label="Icône">
               <div className="flex items-center gap-2">
-                <CategorieIcone nom={form.icone} className="size-6 text-primary shrink-0" />
+                <CategorieIcone nom={form.icone} className="size-6 text-accent shrink-0" />
                 <Select
                   value={form.icone}
                   onChange={(e) => setForm({ ...form, icone: e.target.value })}

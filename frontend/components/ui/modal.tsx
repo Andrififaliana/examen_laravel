@@ -33,7 +33,7 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
       aria-modal="true"
     >
       <button
-        className="absolute inset-0 bg-primary/50 backdrop-blur-sm cursor-pointer"
+        className="absolute inset-0 bg-black/50 backdrop-blur-sm cursor-pointer"
         onClick={onClose}
         aria-label="Fermer"
       />

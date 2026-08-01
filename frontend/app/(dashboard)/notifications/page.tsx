@@ -34,7 +34,7 @@ const toneType: Record<TypeNotification, string> = {
   nouvelle_demande: "bg-accent/10 text-accent",
   demande_acceptee: "bg-success/10 text-success",
   demande_refusee: "bg-danger/10 text-danger",
-  nouveau_message: "bg-primary/10 text-primary",
+  nouveau_message: "bg-soft text-text",
   rappel_echange: "bg-accent/10 text-accent",
   nouvel_avis: "bg-success/10 text-success",
 };
@@ -64,7 +64,7 @@ export default function NotificationsPage() {
   if (chargement) {
     return (
       <div className="flex items-center justify-center py-32">
-        <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
   }
@@ -129,7 +129,7 @@ export default function NotificationsPage() {
                 <Link
                   href="/echanges"
                   onClick={(e) => e.stopPropagation()}
-                  className="text-xs font-semibold text-primary hover:text-accent transition-colors mt-1 shrink-0"
+                  className="text-xs font-semibold text-accent hover:text-accent transition-colors mt-1 shrink-0"
                 >
                   Voir →
                 </Link>

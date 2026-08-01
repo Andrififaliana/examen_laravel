@@ -76,7 +76,7 @@ export default function NouvelleCompetencePage() {
       <div>
         <Link
           href="/competences"
-          className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-primary transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors"
         >
           <ArrowLeft className="size-4" /> Retour à mes compétences
         </Link>

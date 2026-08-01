@@ -155,7 +155,7 @@ export default function Home() {
           <div className="mt-12 max-w-2xl mx-auto">
             <form
               action="/recherche"
-              className="flex items-center gap-2 bg-white rounded-input shadow-card border border-border/70 p-2 animate-slide-up animation-delay-400"
+              className="flex items-center gap-2                 bg-card rounded-input shadow-card border border-border/70 p-2 animate-slide-up animation-delay-400"
             >
               <Search className="size-5 text-muted ml-3 shrink-0" />
               <input
@@ -179,7 +179,7 @@ export default function Home() {
               { valeur: "15 200", label: "Échanges réalisés" },
             ].map((s) => (
               <div key={s.label} className="text-center">
-                <p className="font-display text-2xl sm:text-3xl font-bold text-primary">
+                <p className="font-display text-2xl sm:text-3xl font-bold text-accent">
                   {s.valeur}
                 </p>
                 <p className="text-xs sm:text-sm text-muted mt-1">{s.label}</p>
@@ -208,7 +208,7 @@ export default function Home() {
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {FONCTIONNALITES.map((f) => (
               <div key={f.titre} className="card-hover p-6 group">
-                <div className="size-12 rounded-xl bg-primary/5 text-primary flex items-center justify-center mb-4 transition-colors group-hover:bg-accent group-hover:text-white">
+                <div className="size-12 rounded-xl bg-soft text-text flex items-center justify-center mb-4 transition-colors group-hover:bg-accent group-hover:text-white">
                   <f.icon className="size-6" />
                 </div>
                 <h3 className="font-display text-lg font-bold">{f.titre}</h3>
@@ -246,7 +246,7 @@ export default function Home() {
       </section>
 
       {/* ---------------------------- TÉMOIGNAGES ---------------------------- */}
-      <section id="temoignages" className="py-20 bg-primary text-white">
+      <section id="temoignages" className="py-20 bg-card text-text">
         <div className="container-custom">
           <div className="text-center max-w-2xl mx-auto">
             <span className="text-accent font-semibold text-sm uppercase tracking-widest">
@@ -259,13 +259,13 @@ export default function Home() {
 
           <div className="mt-12 grid md:grid-cols-3 gap-5">
             {TEMOIGNAGES.map((t) => (
-              <figure key={t.prenom} className="rounded-card bg-white/5 border border-white/10 p-6">
+              <figure key={t.prenom} className="rounded-card bg-soft border border-border/60 p-6">
                 <div className="flex gap-1 text-amber-400 mb-4">
                   {Array.from({ length: t.note }).map((_, i) => (
                     <Star key={i} className="size-4 fill-current" />
                   ))}
                 </div>
-                <blockquote className="text-sm text-slate-300 leading-relaxed">
+                <blockquote className="text-sm text-muted leading-relaxed">
                   « {t.texte} »
                 </blockquote>
                 <figcaption className="mt-5 flex items-center gap-3">
@@ -274,7 +274,7 @@ export default function Home() {
                     <p className="text-sm font-semibold">
                       {t.prenom} {t.nom}
                     </p>
-                    <p className="text-xs text-slate-400">{t.role}</p>
+                    <p className="text-xs text-muted">{t.role}</p>
                   </div>
                 </figcaption>
               </figure>

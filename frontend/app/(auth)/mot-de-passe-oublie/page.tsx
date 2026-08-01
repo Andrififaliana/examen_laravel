@@ -77,7 +77,7 @@ export default function MotDePasseOubliePage() {
       </form>
 
       <p className="mt-6 text-center text-sm text-muted">
-        <Link href="/connexion" className="font-semibold text-primary hover:text-accent transition-colors">
+        <Link href="/connexion" className="font-semibold text-accent hover:text-accent transition-colors">
           ← Retour à la connexion
         </Link>
       </p>

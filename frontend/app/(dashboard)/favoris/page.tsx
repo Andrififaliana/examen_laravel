@@ -29,7 +29,7 @@ export default function FavorisPage() {
   if (chargement) {
     return (
       <div className="flex items-center justify-center py-32">
-        <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
   }
@@ -54,7 +54,7 @@ export default function FavorisPage() {
             title="Aucun favori"
             description="Enregistrez des experts ou des compétences pour les retrouver facilement."
             action={
-              <Link href="/recherche">
+              <Link href="/explorer">
                 <Button variant="outline">Explorer les compétences</Button>
               </Link>
             }

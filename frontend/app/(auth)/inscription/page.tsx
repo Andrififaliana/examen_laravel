@@ -162,7 +162,7 @@ export default function InscriptionPage() {
 
       <p className="mt-6 text-center text-sm text-muted">
         Déjà un compte ?{" "}
-        <Link href="/connexion" className="font-semibold text-primary hover:text-accent transition-colors">
+        <Link href="/connexion" className="font-semibold text-accent hover:text-accent transition-colors">
           Se connecter
         </Link>
       </p>

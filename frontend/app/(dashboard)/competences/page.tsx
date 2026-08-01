@@ -60,7 +60,7 @@ export default function CompetencesPage() {
   if (chargement) {
     return (
       <div className="flex items-center justify-center py-32">
-        <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
   }
@@ -121,7 +121,7 @@ export default function CompetencesPage() {
                 {c.description}
               </p>
               {c.disponibilite && (
-                <p className="text-xs text-primary/70 bg-primary/5 rounded-lg px-3 py-1.5 inline-flex items-center gap-1">
+                <p className="text-xs text-muted bg-soft rounded-lg px-3 py-1.5 inline-flex items-center gap-1">
                   <CalendarClock className="size-3.5" /> {c.disponibilite}
                 </p>
               )}

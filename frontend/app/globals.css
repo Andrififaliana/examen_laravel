@@ -7,28 +7,28 @@
   --font-display: "Outfit", sans-serif;
   --font-mono: "Outfit", ui-monospace, monospace;
 
-  /* Couleurs — palette Zarao */
+  /* Couleurs — palette Zarao dark */
   --color-primary: #0F172A;
   --color-primary-hover: #1E293B;
   --color-secondary: #1E293B;
-  --color-accent: #E27022;
-  --color-accent-hover: #D35400;
+  --color-accent: #C08B5C;
+  --color-accent-hover: #A67A4E;
   --color-cta-secondary: #0F172A;
 
-  --color-bg-light: #FBFDFF;
-  --color-background: #FBFDFF;
-  --color-card: #FFFFFF;
-  --color-surface: #f1f5f9;
-  --color-soft: #f1f5f9;
-  --color-border: #E5E7EB;
-  --color-text-dark: #0f172a;
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-muted: #64748b;
+  --color-bg-light: #0F172A;
+  --color-background: #0F172A;
+  --color-card: #1E293B;
+  --color-surface: #1e293b;
+  --color-soft: #283548;
+  --color-border: #334155;
+  --color-text-dark: #F8FAFC;
+  --color-text: #F8FAFC;
+  --color-text-muted: #94A3B8;
+  --color-muted: #94A3B8;
 
-  --color-danger: #DC2626;
-  --color-success: #16A34A;
-  --color-warning: #E27022;
+  --color-danger: #F87171;
+  --color-success: #4ADE80;
+  --color-warning: #FB923C;
 
   /* Rayons — échelle Zarao */
   --radius-btn: 16px;
@@ -40,10 +40,10 @@
   --radius-2xl: 20px;
   --radius-3xl: 32px;
 
-  /* Ombres — discrètes, sans flou lourd */
-  --shadow-card: 0 1px 2px 0 rgba(15,23,42,0.04), 0 4px 16px 0 rgba(15,23,42,0.06);
-  --shadow-card-hover: 0 2px 4px 0 rgba(15,23,42,0.05), 0 12px 32px -8px rgba(15,23,42,0.12);
-  --shadow-primary: 0 2px 6px 0 rgba(15,23,42,0.2), 0 8px 24px -4px rgba(15,23,42,0.25);
+  /* Ombres — subtiles sur fond sombre */
+  --shadow-card: 0 1px 2px 0 rgba(0,0,0,0.3), 0 4px 16px 0 rgba(0,0,0,0.2);
+  --shadow-card-hover: 0 2px 4px 0 rgba(0,0,0,0.3), 0 12px 32px -8px rgba(0,0,0,0.4);
+  --shadow-primary: 0 2px 6px 0 rgba(0,0,0,0.4), 0 8px 24px -4px rgba(0,0,0,0.4);
 
   --animate-bounce-slow: bounce-slow 3s infinite;
   --animate-fade-in: fade-in 0.4s ease both;
@@ -103,8 +103,8 @@
 
   /* Boutons — rayons 16px + focus clavier systématique */
   .btn-primary {
-    @apply bg-primary text-white font-semibold px-5 py-2.5 rounded-btn
-           hover:bg-primary-hover
+    @apply bg-accent text-white font-semibold px-5 py-2.5 rounded-btn
+           hover:bg-accent-hover
            transition-all duration-200
            outline-none focus-visible:ring-2 focus-visible:ring-accent/60
            disabled:opacity-50 disabled:cursor-not-allowed;
@@ -119,8 +119,8 @@
   }
 
   .btn-outline {
-    @apply border border-primary text-primary font-semibold px-5 py-2.5 rounded-btn
-           hover:bg-primary/10 active:bg-primary/15
+    @apply border border-border text-text font-semibold px-5 py-2.5 rounded-btn
+           hover:bg-soft active:bg-surface
            transition-all duration-200
            outline-none focus-visible:ring-2 focus-visible:ring-accent/60
            disabled:opacity-50 disabled:cursor-not-allowed;
@@ -135,7 +135,7 @@
 
   /* Champs de saisie — rayons 18px */
   .input-base {
-    @apply w-full bg-white border border-border rounded-input px-4 py-2.5
+    @apply w-full bg-card border border-border rounded-input px-4 py-2.5
            text-text placeholder-muted/60 font-sans text-sm
            outline-none ring-0
            focus:border-primary/50 focus:ring-2 focus:ring-primary/15
@@ -167,13 +167,13 @@
 
   .sidebar-link {
     @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-muted font-medium text-sm
-           hover:bg-primary/10 hover:text-primary transition-all duration-200 cursor-pointer
+           hover:bg-soft hover:text-text transition-all duration-200 cursor-pointer
            outline-none focus-visible:ring-2 focus-visible:ring-accent/60;
   }
 
   .sidebar-link-active {
     @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-muted font-medium text-sm
-           bg-primary/10 text-primary transition-all duration-200 cursor-pointer
+           bg-soft text-text transition-all duration-200 cursor-pointer
            outline-none focus-visible:ring-2 focus-visible:ring-accent/60;
   }
 

@@ -32,18 +32,18 @@ const COLONNES = [
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-white mt-auto">
+    <footer className="bg-card text-text mt-auto border-t border-border/60">
       <div className="container-custom py-12 grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <Logo size="md" variant="dark" />
-          <p className="mt-3 text-sm text-slate-400 max-w-xs">
+          <p className="mt-3 text-sm text-muted max-w-xs">
             La plateforme collaborative qui permet d'enseigner, d'apprendre et
             d'échanger des compétences dans tous les domaines.
           </p>
         </div>
         {COLONNES.map((col) => (
           <div key={col.titre}>
-            <h4 className="font-display text-sm font-bold text-white uppercase tracking-wide mb-3">
+            <h4 className="font-display text-sm font-bold text-text uppercase tracking-wide mb-3">
               {col.titre}
             </h4>
             <ul className="space-y-2">
@@ -51,7 +51,7 @@ export function Footer() {
                 <li key={lien.label}>
                   <Link
                     href={lien.href}
-                    className="text-sm text-slate-400 hover:text-white transition-colors"
+                    className="text-sm text-muted hover:text-text transition-colors"
                   >
                     {lien.label}
                   </Link>
@@ -61,8 +61,8 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className="border-t border-white/10">
-        <div className="container-custom py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <div className="border-t border-border/60">
+        <div className="container-custom py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
           <p>© {new Date().getFullYear()} Zarao — Tous droits réservés.</p>
           <p>Fait avec <Heart className="size-3.5 inline text-accent fill-accent" /> pour le partage de compétences.</p>
         </div>

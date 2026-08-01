@@ -73,8 +73,8 @@ function NouveauEchangeContent() {
     <div className="max-w-2xl mx-auto space-y-6 animate-fade-in">
       <div>
         <Link
-          href={expert ? `/profil/${expert.id}` : "/recherche"}
-          className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-primary transition-colors"
+          href={expert ? `/profil/${expert.id}` : "/explorer"}
+          className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors"
         >
           <ArrowLeft className="size-4" /> Retour
         </Link>
@@ -87,7 +87,7 @@ function NouveauEchangeContent() {
 
       {chargement ? (
         <div className="flex items-center justify-center py-24">
-          <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+          <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
         </div>
       ) : expert ? (
         <>
@@ -100,7 +100,7 @@ function NouveauEchangeContent() {
             </div>
             <Link
               href={`/profil/${expert.id}`}
-              className="text-xs font-semibold text-primary hover:text-accent transition-colors"
+              className="text-xs font-semibold text-accent hover:text-accent transition-colors"
             >
               Voir le profil
             </Link>
@@ -164,7 +164,7 @@ function NouveauEchangeContent() {
         <Card>
           <p className="text-sm text-muted py-8 text-center">
             Aucun expert sélectionné.{" "}
-            <Link href="/recherche" className="font-semibold text-primary hover:text-accent">
+            <Link href="/explorer" className="font-semibold text-accent hover:text-accent">
               Rechercher un expert
             </Link>
             .
@@ -180,7 +180,7 @@ export default function NouveauEchangePage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center py-32">
-          <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+          <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
         </div>
       }
     >

@@ -27,7 +27,7 @@ export default async function ProfilPublicPage({ params }: PageProps) {
     <div className="min-h-screen flex flex-col">
       <PublicHeader />
 
-      <section className="bg-primary text-white">
+      <section className="bg-card text-text">
         <div className="container-custom py-10">
           <div className="flex flex-col sm:flex-row sm:items-center gap-6">
             <Avatar nom={profil.nom} prenom={profil.prenom} id={profil.id} photo={profil.photo} size="xl" />
@@ -41,7 +41,7 @@ export default async function ProfilPublicPage({ params }: PageProps) {
                   </span>
                 )}
               </h1>
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-300">
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
                 {profil.localisation && (
                   <span className="inline-flex items-center gap-1">
                     <MapPin className="size-4" />
@@ -97,7 +97,7 @@ export default async function ProfilPublicPage({ params }: PageProps) {
                           {c.description}
                         </p>
                         {c.disponibilite && (
-                          <p className="text-xs text-primary/70 mt-2 inline-flex items-center gap-1"><CalendarClock className="size-3.5" /> {c.disponibilite}</p>
+                          <p className="text-xs text-accent/70 mt-2 inline-flex items-center gap-1"><CalendarClock className="size-3.5" /> {c.disponibilite}</p>
                         )}
                       </div>
                     ))}
@@ -152,7 +152,7 @@ export default async function ProfilPublicPage({ params }: PageProps) {
 
           {/* Colonne latérale */}
           <div className="space-y-6">
-            <Card className="bg-primary text-white border-0">
+            <Card className="bg-soft text-text border-0">
               <CardHeader title="Réputation" />
               <div className="flex items-center justify-between">
                 <Rating note={profil.noteMoyenne} size="lg" />
@@ -167,10 +167,7 @@ export default async function ProfilPublicPage({ params }: PageProps) {
                   { icon: CalendarCheck, label: "Échanges terminés", valeur: String(profil.nbEchanges) },
                 ].map((s) => (
                   <div key={s.label} className="flex items-center justify-between text-sm">
-                    <span className="inline-flex items-center gap-2 text-slate-300">
-                      <s.icon className="size-4 text-accent" />
-                      {s.label}
-                    </span>
+                <span>· {profil.nbAvis} avis</span>
                     <span className="font-bold">{s.valeur}</span>
                   </div>
                 ))}

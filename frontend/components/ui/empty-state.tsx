@@ -18,8 +18,8 @@ export function EmptyState({ icon: Icon, title, description, action, className }
         className
       )}
     >
-      <div className="size-16 rounded-2xl bg-primary/5 border border-primary/10 flex items-center justify-center mb-4">
-        <Icon className="size-8 text-primary/40" />
+      <div className="size-16 rounded-2xl bg-soft border border-border/60 flex items-center justify-center mb-4">
+        <Icon className="size-8 text-accent/40" />
       </div>
       <h3 className="font-display text-lg font-bold text-text">{title}</h3>
       {description && <p className="text-sm text-muted mt-1.5 max-w-sm">{description}</p>}

@@ -93,7 +93,7 @@ export default function ProfilPage() {
   if (chargement || !user) {
     return (
       <div className="flex items-center justify-center py-32">
-        <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
   }
@@ -201,7 +201,7 @@ export default function ProfilPage() {
                   className={cn(
                     "px-3.5 py-1.5 rounded-full text-sm font-medium transition-all cursor-pointer",
                     actif
-                      ? "bg-primary text-white shadow-primary"
+                       ? "bg-card text-text shadow-card"
                       : "bg-soft text-muted hover:bg-surface hover:text-text"
                   )}
                 >
@@ -229,8 +229,8 @@ export default function ProfilPage() {
                   className={cn(
                     "px-3 py-2.5 rounded-xl text-sm font-semibold transition-all border cursor-pointer",
                     actif
-                      ? "bg-primary text-white border-primary"
-                      : "border-border text-muted hover:border-primary/40 hover:text-text"
+                       ? "bg-card text-text border-border"
+                      : "border-border text-muted hover:border-accent/40 hover:text-text"
                   )}
                 >
                   {actif && <Check className="size-3.5 inline mr-1" />}

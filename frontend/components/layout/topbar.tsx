@@ -48,7 +48,7 @@ export function Topbar({ onMenuClick, menuOuvert = false }: TopbarProps) {
         </button>
 
         {/* Recherche rapide */}
-        <form action="/recherche" className="hidden sm:flex flex-1 max-w-md">
+        <form action="/explorer" className="hidden sm:flex flex-1 max-w-md">
           <div className="relative w-full">
             <Search className="size-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
             <input
@@ -56,7 +56,7 @@ export function Topbar({ onMenuClick, menuOuvert = false }: TopbarProps) {
               type="text"
               aria-label="Rechercher une compétence"
               placeholder="Rechercher une compétence, un expert…"
-              className="w-full bg-soft border border-transparent rounded-input pl-10 pr-4 py-2.5 text-sm text-text placeholder-muted/60 outline-none focus:border-primary/40 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all"
+              className="w-full bg-soft border border-transparent rounded-input pl-10 pr-4 py-2.5 text-sm text-text placeholder-muted/60 outline-none focus:border-primary/40 focus:bg-card focus:ring-2 focus:ring-primary/10 transition-all"
             />
           </div>
         </form>

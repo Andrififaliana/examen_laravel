@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 type BadgeTone = "neutral" | "accent" | "primary" | "success" | "danger" | "muted";
 
 const tones: Record<BadgeTone, string> = {
-  neutral: "bg-primary/10 text-primary",
+  neutral: "bg-soft text-text",
   accent: "bg-accent/15 text-accent",
-  primary: "bg-primary/15 text-primary",
+  primary: "bg-soft text-text",
   success: "bg-success/15 text-success",
   danger: "bg-danger/10 text-danger",
   muted: "bg-surface text-muted",

@@ -6,12 +6,12 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="min-h-screen flex">
       {/* Panneau de marque */}
-      <aside className="hidden lg:flex w-[45%] bg-primary text-white flex-col justify-between p-10 relative overflow-hidden">
+      <aside className="hidden lg:flex w-[45%] bg-card text-text flex-col justify-between p-10 relative overflow-hidden">
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(60% 50% at 80% 10%, rgba(226,112,34,0.25) 0%, transparent 60%), radial-gradient(50% 40% at 10% 90%, rgba(226,112,34,0.12) 0%, transparent 60%)",
+              "radial-gradient(60% 50% at 80% 10%, rgba(192,139,92,0.25) 0%, transparent 60%), radial-gradient(50% 40% at 10% 90%, rgba(192,139,92,0.12) 0%, transparent 60%)",
           }}
         />
         <div className="relative">
@@ -28,7 +28,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             </span>
             <div>
               <p className="text-sm font-semibold">Marie Lambert</p>
-              <p className="text-xs text-slate-400">Graphiste — a appris le développement web</p>
+              <p className="text-xs text-muted">Graphiste — a appris le développement web</p>
             </div>
           </div>
           <div className="mt-10 flex gap-8">
@@ -39,12 +39,12 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             ].map((s) => (
               <div key={s.label}>
                 <p className="font-display text-2xl font-bold">{s.valeur}</p>
-                <p className="text-xs text-slate-400 mt-1">{s.label}</p>
+                <p className="text-xs text-muted mt-1">{s.label}</p>
               </div>
             ))}
           </div>
         </div>
-        <div className="relative flex items-center gap-2 text-slate-400 text-sm">
+        <div className="relative flex items-center gap-2 text-muted text-sm">
           <GraduationCap className="size-4 text-accent" />
           Le savoir se partage
         </div>
@@ -60,7 +60,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </div>
           {children}
           <p className="mt-8 text-center text-sm text-muted">
-            <Link href="/" className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
+            <Link href="/" className="inline-flex items-center gap-1.5 hover:text-accent transition-colors">
               <ArrowLeft className="size-4" />
               Retour à l'accueil
             </Link>

@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 
 const LIENS_PRINCIPAUX = [
   { href: "/tableau-de-bord", label: "Tableau de bord", icon: LayoutDashboard },
-  { href: "/recherche", label: "Explorer", icon: Compass },
+  { href: "/explorer", label: "Explorer", icon: Compass },
   { href: "/competences", label: "Mes compétences", icon: FolderKanban },
   { href: "/besoins", label: "Mes besoins", icon: Target },
   { href: "/echanges", label: "Mes échanges", icon: CalendarCheck },
@@ -76,7 +76,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
       {/* Overlay mobile */}
       {open && (
         <button
-          className="fixed inset-0 z-30 bg-primary/40 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-30 bg-black/40 backdrop-blur-sm lg:hidden"
           onClick={onClose}
           aria-label="Fermer le menu"
         />

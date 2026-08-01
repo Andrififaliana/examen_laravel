@@ -26,7 +26,7 @@ export function AdminNav() {
             className={cn(
               "inline-flex items-center gap-2 px-4 py-2 rounded-btn text-sm font-semibold whitespace-nowrap transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
               actif
-                ? "bg-primary text-white shadow-primary"
+                ? "bg-card text-text shadow-card"
                 : "text-muted bg-soft hover:bg-surface hover:text-text"
             )}
           >

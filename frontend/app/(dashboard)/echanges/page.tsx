@@ -53,7 +53,7 @@ export default function EchangesPage() {
   if (chargement) {
     return (
       <div className="flex items-center justify-center py-32">
-        <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
   }
@@ -76,7 +76,7 @@ export default function EchangesPage() {
             className={cn(
               "px-4 py-2 rounded-btn text-sm font-semibold transition-all whitespace-nowrap cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
               onglet === o.valeur
-                ? "bg-primary text-white shadow-primary"
+                ? "bg-card text-text shadow-card"
                 : "text-muted bg-soft hover:bg-surface hover:text-text"
             )}
           >
@@ -101,7 +101,7 @@ export default function EchangesPage() {
                 : "Aucun échange dans cette catégorie pour le moment."
             }
             action={
-              <Link href="/recherche" className="btn-primary">
+              <Link href="/explorer" className="btn-primary">
                 Explorer les compétences
               </Link>
             }
@@ -132,7 +132,7 @@ export default function EchangesPage() {
                         <ModeIcone className="size-3.5" />
                         {MODES_ECHANGE.find((m) => m.value === e.mode)?.label}
                       </span>
-                      <span className="text-xs text-primary font-semibold">
+                      <span className="text-xs text-accent font-semibold">
                         #{e.id}
                       </span>
                     </div>
