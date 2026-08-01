@@ -62,26 +62,4 @@ class MessageController extends Controller
             'message_data' => new MessageResource($message),
         ], 201);
     }
-
-    public function index()
-    {
-        return MessageResource::collection(Message::with(['sender', 'receiver'])->get());
-    }
-
-    public function show($id)
-    {
-        $message = Message::with(['sender', 'receiver'])->findOrFail($id);
-
-        return new MessageResource($message);
-    }
-
-    public function destroy($id)
-    {
-        $message = Message::findOrFail($id);
-        $message->delete();
-
-        return response()->json([
-            'message' => 'Message supprimé',
-        ]);
-    }
 }

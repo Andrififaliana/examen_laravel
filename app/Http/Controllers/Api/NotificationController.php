@@ -35,41 +35,4 @@ class NotificationController extends Controller
 
         return new NotificationResource($notification);
     }
-
-    public function store(Request $request)
-    {
-        $request->validate([
-            'userId' => 'required|exists:users,id',
-            'message' => 'required|string',
-            'lu' => 'boolean',
-        ]);
-
-        $notification = Notification::create([
-            'user_id' => $request->userId,
-            'message' => $request->message,
-            'lu' => $request->lu ?? false,
-        ]);
-
-        return response()->json([
-            'message' => 'Notification créée',
-            'notification' => new NotificationResource($notification),
-        ], 201);
-    }
-
-    public function show($id)
-    {
-        $notification = Notification::with(['user'])->findOrFail($id);
-
-        return new NotificationResource($notification);
-    }
-
-    public function destroy($id)
-    {
-        $notification = Notification::findOrFail($id);
-        $notification->delete();
-
-        return response()->json([
-            'message' => 'Notification supprimée',
-        ]);
-    }
 }

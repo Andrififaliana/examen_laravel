@@ -35,21 +35,4 @@ class ReviewController extends Controller
             'review' => new AvisResource($review),
         ], 201);
     }
-
-    public function show($id)
-    {
-        $review = Review::with(['exchange', 'author'])->findOrFail($id);
-
-        return new AvisResource($review);
-    }
-
-    public function destroy($id)
-    {
-        $review = Review::findOrFail($id);
-        $review->delete();
-
-        return response()->json([
-            'message' => 'Avis supprimé',
-        ]);
-    }
 }

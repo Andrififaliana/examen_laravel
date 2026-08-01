@@ -10,9 +10,9 @@ interface LogoProps {
 
 /** Hauteur d'affichage du logo (image 2:1) */
 const heights = {
-  sm: 22,
-  md: 30,
-  lg: 40,
+  sm: 36,
+  md: 48,
+  lg: 64,
 };
 
 export function Logo({ size = "md", variant = "light", className }: LogoProps) {
