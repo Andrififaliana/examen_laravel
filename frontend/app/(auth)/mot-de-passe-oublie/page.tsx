@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { CheckCircle2, Mail } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
 
 export default function MotDePasseOubliePage() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [envoye, setEnvoye] = useState(false);
   const [chargement, setChargement] = useState(false);
@@ -35,7 +37,7 @@ export default function MotDePasseOubliePage() {
         <Button
           variant="outline"
           className="mt-7 w-full"
-          onClick={() => (window.location.href = "/connexion")}
+          onClick={() => router.push("/connexion")}
         >
           Retour à la connexion
         </Button>

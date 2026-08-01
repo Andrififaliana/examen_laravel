@@ -33,6 +33,10 @@ export default function InscriptionPage() {
       setErreur("Le mot de passe doit contenir au moins 8 caractères.");
       return;
     }
+    if (!/[A-Z]/.test(form.password) || !/[0-9]/.test(form.password)) {
+      setErreur("Le mot de passe doit contenir au moins une majuscule et un chiffre.");
+      return;
+    }
     if (form.password !== form.passwordConfirmation) {
       setErreur("Les mots de passe ne correspondent pas.");
       return;
@@ -77,14 +81,17 @@ export default function InscriptionPage() {
             </div>
           </Field>
           <Field label="Nom">
-            <Input
-              required
-              value={form.nom}
-              onChange={(e) => set("nom", e.target.value)}
-              placeholder="Lambert"
-              className="pl-4"
-              autoComplete="family-name"
-            />
+            <div className="relative">
+              <User className="size-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+              <Input
+                required
+                value={form.nom}
+                onChange={(e) => set("nom", e.target.value)}
+                placeholder="Lambert"
+                className="pl-10"
+                autoComplete="family-name"
+              />
+            </div>
           </Field>
         </div>
 
