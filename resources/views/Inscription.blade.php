@@ -13,17 +13,17 @@
     @if(session('error'))
         <p>{{session('error')}}</p>
     @endif
-    <form action="/loginuser" method="POST">
+<form action="/loginuser" method="POST">
         @csrf
         <div>
-         <label for="">mail</label>
-        <input type="text" name="mail">
+         <label for="">email</label>
+        <input type="text" name="email">
        </div>
         <div>
          <label for="">password</label>
-        <input type="text" name="motdepasse">
+        <input type="password" name="password">
        </div>
        <button type='submit'>Log in</button>
-    </form>
+   </form>
 </body>
 </html>
