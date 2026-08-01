@@ -14,13 +14,13 @@ import { MODES_ECHANGE, MODES_ICONES, STATUT_ECHANGE_LABELS } from "@/lib/consta
 import type { Echange, StatutEchange, User } from "@/lib/types";
 import { formatDate, nomComplet } from "@/lib/utils";
 
-const toneStatut: Record<StatutEchange, "primary" | "success" | "danger" | "accent"> = {
+const toneStatut: Record<StatutEchange, "primary" | "muted" | "accent"> = {
   en_attente: "accent",
   accepte: "primary",
   planifie: "primary",
-  en_cours: "success",
-  termine: "success",
-  annule: "danger",
+  en_cours: "primary",
+  termine: "primary",
+  annule: "muted",
 };
 
 export default function AdminEchangesPage() {

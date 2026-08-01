@@ -82,7 +82,7 @@ export default function FavorisPage() {
                   </div>
                 </div>
                 <span className="inline-flex items-center gap-1 text-sm font-semibold text-text">
-                  <Star className="size-4 text-amber-500 fill-current" />
+                  <Star className="size-4 text-accent fill-current" />
                   {formatNote(expert.noteMoyenne)}
                 </span>
               </div>

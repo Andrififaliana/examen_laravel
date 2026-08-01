@@ -19,7 +19,7 @@ export function Rating({ note, nbAvis, size = "md", showValue = true, className 
 
   return (
     <span className={cn("inline-flex items-center gap-1", className)}>
-      <span className="flex items-center gap-0.5 text-amber-500">
+      <span className="flex items-center gap-0.5 text-accent">
         {Array.from({ length: 5 }).map((_, i) => {
           if (i < full || (i === full && halfUp)) return <Star key={i} className={cn("fill-current", sizes[size])} />;
           if (i === full && hasHalf)
@@ -54,7 +54,7 @@ export function RatingInput({ value, onChange, size = "md" }: RatingInputProps) 
           onClick={() => onChange(n)}
           className={cn(
             "transition-transform hover:scale-110 active:scale-95 cursor-pointer",
-            n <= value ? "text-amber-500" : "text-muted"
+            n <= value ? "text-accent" : "text-muted"
           )}
           aria-label={`${n} étoile${n > 1 ? "s" : ""}`}
         >

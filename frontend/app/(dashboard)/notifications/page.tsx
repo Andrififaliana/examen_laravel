@@ -32,11 +32,11 @@ const iconeType: Record<TypeNotification, LucideIcon> = {
 
 const toneType: Record<TypeNotification, string> = {
   nouvelle_demande: "bg-accent/10 text-accent",
-  demande_acceptee: "bg-success/10 text-success",
-  demande_refusee: "bg-danger/10 text-danger",
+  demande_acceptee: "bg-soft text-text",
+  demande_refusee: "bg-soft text-text",
   nouveau_message: "bg-soft text-text",
   rappel_echange: "bg-accent/10 text-accent",
-  nouvel_avis: "bg-success/10 text-success",
+  nouvel_avis: "bg-soft text-text",
 };
 
 export default function NotificationsPage() {

@@ -8,8 +8,8 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { Field, Input, Textarea } from "@/components/ui/input";
 import { getDisponibilites } from "@/lib/api";
 import { JOURS_SEMAINE } from "@/lib/constants";
-import { UTILISATEUR_DEMO_ID, usersMock } from "@/lib/mock-data";
-import type { Disponibilite, User } from "@/lib/types";
+import { useAuth } from "@/contexts/auth-context";
+import type { Disponibilite } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const INTERETS_SUGGERES = [
@@ -19,7 +19,7 @@ const INTERETS_SUGGERES = [
 ];
 
 export default function ProfilPage() {
-  const [user, setUser] = useState<User | null>(null);
+  const { user: authUser, setUser: setAuthUser, loading: authLoading } = useAuth();
   const [disponibilites, setDisponibilites] = useState<Disponibilite[]>([]);
   const [form, setForm] = useState({
     nom: "",
@@ -33,32 +33,20 @@ export default function ProfilPage() {
   const [chargement, setChargement] = useState(true);
 
   useEffect(() => {
-    const raw = localStorage.getItem("user");
-    let utilisateur: User | undefined;
-    if (raw) {
-      try {
-        utilisateur = JSON.parse(raw) as User;
-      } catch {
-        /* données corrompues */
-      }
-    }
-    utilisateur ??= usersMock.find((u) => u.id === UTILISATEUR_DEMO_ID)!;
-    // Hydratation du formulaire depuis le stockage local (côté client uniquement).
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setUser(utilisateur);
+    if (!authUser) return;
     setForm({
-      nom: utilisateur.nom,
-      prenom: utilisateur.prenom,
-      biographie: utilisateur.biographie,
-      localisation: utilisateur.localisation ?? "",
-      email: utilisateur.email,
+      nom: authUser.nom,
+      prenom: authUser.prenom,
+      biographie: authUser.biographie,
+      localisation: authUser.localisation ?? "",
+      email: authUser.email,
     });
-    setInterets(utilisateur.centresInteret);
+    setInterets(authUser.centresInteret);
 
-    getDisponibilites(utilisateur.id)
+    getDisponibilites(authUser.id)
       .then(setDisponibilites)
       .finally(() => setChargement(false));
-  }, []);
+  }, [authUser]);
 
   function basculerInteret(interet: string) {
     setInterets((prev) =>
@@ -79,18 +67,16 @@ export default function ProfilPage() {
   async function enregistrer(e: React.FormEvent) {
     e.preventDefault();
     setSauvegarde(true);
-    // Dans le mode démo, on enregistre le profil localement.
-    // Avec Laravel : apiRequest("/profil", { method: "PUT", body: JSON.stringify(payload) })
-    if (user) {
-      const maj = { ...user, ...form, centresInteret: interets };
+    if (authUser) {
+      const maj = { ...authUser, ...form, centresInteret: interets };
       localStorage.setItem("user", JSON.stringify(maj));
-      setUser(maj);
+      setAuthUser(maj);
     }
     await new Promise((r) => setTimeout(r, 600));
     setSauvegarde(false);
   }
 
-  if (chargement || !user) {
+  if (authLoading || chargement || !authUser) {
     return (
       <div className="flex items-center justify-center py-32">
         <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
@@ -110,7 +96,7 @@ export default function ProfilPage() {
       {/* Photo et identité */}
       <Card className="flex flex-col sm:flex-row items-center gap-6">
         <div className="relative">
-          <Avatar nom={user.nom} prenom={user.prenom} id={user.id} photo={user.photo} size="xl" />
+          <Avatar nom={authUser.nom} prenom={authUser.prenom} id={authUser.id} photo={authUser.photo} size="xl" />
           <button
             className="absolute -bottom-1 -right-1 size-8 rounded-full bg-accent text-white flex items-center justify-center shadow-card cursor-pointer hover:bg-accent-hover transition-colors"
             aria-label="Changer la photo de profil"
@@ -121,14 +107,14 @@ export default function ProfilPage() {
         </div>
         <div className="text-center sm:text-left">
           <p className="font-display text-xl font-bold text-text">
-            {user.prenom} {user.nom}
+            {authUser.prenom} {authUser.nom}
           </p>
           <p className="text-sm text-muted mt-1">
-            {user.noteMoyenne > 0
-              ? `${user.noteMoyenne.toLocaleString("fr-FR", { minimumFractionDigits: 1 })}/5 · ${user.nbAvis} avis · ${user.nbEchanges} échanges`
+            {authUser.noteMoyenne > 0
+              ? `${authUser.noteMoyenne.toLocaleString("fr-FR", { minimumFractionDigits: 1 })}/5 · ${authUser.nbAvis} avis · ${authUser.nbEchanges} échanges`
               : "Nouveau membre"}
           </p>
-          <p className="text-xs text-muted mt-0.5">{user.email}</p>
+          <p className="text-xs text-muted mt-0.5">{authUser.email}</p>
         </div>
       </Card>
 

@@ -7,8 +7,8 @@ const tones: Record<BadgeTone, string> = {
   neutral: "bg-soft text-text",
   accent: "bg-accent/15 text-accent",
   primary: "bg-soft text-text",
-  success: "bg-success/15 text-success",
-  danger: "bg-danger/10 text-danger",
+  success: "bg-soft text-text",
+  danger: "bg-surface text-muted",
   muted: "bg-surface text-muted",
 };
 
@@ -27,7 +27,7 @@ export function Badge({ children, tone = "neutral", className }: BadgeProps) {
 /** Badge de niveau de compétence */
 export function BadgeNiveau({ niveau }: { niveau: string }) {
   const tone: BadgeTone =
-    niveau === "Expert" ? "success" : niveau === "Intermédiaire" ? "accent" : "muted";
+    niveau === "Expert" ? "primary" : niveau === "Intermédiaire" ? "accent" : "muted";
   return <Badge tone={tone}>{niveau}</Badge>;
 }
 
@@ -44,12 +44,12 @@ const statutEchangeTones: Record<string, BadgeTone> = {
   en_attente: "accent",
   accepte: "primary",
   planifie: "primary",
-  en_cours: "success",
-  termine: "success",
-  annule: "danger",
-  refusee: "danger",
+  en_cours: "primary",
+  termine: "primary",
+  annule: "muted",
+  refusee: "muted",
   reprogrammee: "accent",
-  satisfait: "success",
+  satisfait: "primary",
 };
 
 export function BadgeStatut({ statut, label }: { statut: string; label: string }) {

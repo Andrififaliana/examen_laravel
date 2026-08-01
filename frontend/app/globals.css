@@ -26,19 +26,20 @@
   --color-text-muted: #94A3B8;
   --color-muted: #94A3B8;
 
-  --color-danger: #F87171;
-  --color-success: #4ADE80;
-  --color-warning: #FB923C;
+  /* Sémantique neutralisée — palette monochrome (gris + orange) */
+  --color-danger: #94A3B8;
+  --color-success: #94A3B8;
+  --color-warning: #94A3B8;
 
   /* Rayons — échelle Zarao */
-  --radius-btn: 16px;
-  --radius-input: 18px;
-  --radius-card: 24px;
-  --radius-dialog: 24px;
-  --radius-dropdown: 20px;
-  --radius-xl: 12px;
-  --radius-2xl: 20px;
-  --radius-3xl: 32px;
+  --radius-btn: 4px;
+  --radius-input: 6px;
+  --radius-card: 12px;
+  --radius-dialog: 12px;
+  --radius-dropdown: 8px;
+  --radius-xl: 0px;
+  --radius-2xl: 8px;
+  --radius-3xl: 20px;
 
   /* Ombres — subtiles sur fond sombre */
   --shadow-card: 0 1px 2px 0 rgba(0,0,0,0.3), 0 4px 16px 0 rgba(0,0,0,0.2);

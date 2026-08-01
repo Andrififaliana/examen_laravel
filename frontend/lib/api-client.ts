@@ -36,6 +36,15 @@ export async function apiRequest<T>(
     cache: "no-store",
   });
 
+  if (res.status === 401) {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      window.location.href = "/connexion";
+    }
+    throw new Error("Session expirée");
+  }
+
   if (!res.ok) {
     let message = "Une erreur est survenue";
     try {
@@ -78,7 +87,7 @@ export async function connexion(
       usersMock.find((u) => u.email === payload.email) ?? usersMock[0];
     return mock({ token: "jeton-demo", user });
   }
-  return apiRequest("/connexion", {
+  return apiRequest("/login", {
     method: "POST",
     body: JSON.stringify(payload),
   });
@@ -99,8 +108,21 @@ export async function inscription(
       },
     });
   }
-  return apiRequest("/inscription", {
+  return apiRequest("/register", {
     method: "POST",
     body: JSON.stringify(payload),
   });
+}
+
+export async function deconnexion(): Promise<void> {
+  if (!MODE_MOCK) {
+    try {
+      await apiRequest("/logout", { method: "POST" });
+    } catch {
+      /* best effort */
+    }
+  }
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+  document.cookie = "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
 }

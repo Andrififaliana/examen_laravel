@@ -2,47 +2,35 @@
 
 import Link from "next/link";
 import { CalendarClock, Plus, Trash2 } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { useAuth } from "@/contexts/auth-context";
 import { BadgeNiveau, BadgeType } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getCategories, getCompetencesUtilisateur, supprimerCompetence } from "@/lib/api";
-import { UTILISATEUR_DEMO_ID } from "@/lib/mock-data";
-import type { Categorie, Competence, User } from "@/lib/types";
+import type { Categorie, Competence } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 
 export default function CompetencesPage() {
+  const { user, loading: authLoading } = useAuth();
   const [competences, setCompetences] = useState<Competence[]>([]);
   const [categories, setCategories] = useState<Categorie[]>([]);
   const [chargement, setChargement] = useState(true);
   const [suppression, setSuppression] = useState<number | null>(null);
 
-  const charger = useCallback(async (userId: number) => {
-    const [c, cats] = await Promise.all([
-      getCompetencesUtilisateur(userId),
-      getCategories(),
-    ]);
-    setCompetences(c);
-    setCategories(cats);
-    setChargement(false);
-  }, []);
-
   useEffect(() => {
-    const raw = localStorage.getItem("user");
-    let utilisateur: User | undefined;
-    if (raw) {
-      try {
-        utilisateur = JSON.parse(raw) as User;
-      } catch {
-        /* données corrompues */
-      }
-    }
-    const id = utilisateur?.id ?? UTILISATEUR_DEMO_ID;
-    // Chargement asynchrone : les setState ont lieu après les appels API.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    charger(id);
-  }, [charger]);
+    if (!user) return;
+    Promise.all([
+      getCompetencesUtilisateur(user.id),
+      getCategories(),
+    ])
+      .then(([c, cats]) => {
+        setCompetences(c);
+        setCategories(cats);
+      })
+      .finally(() => setChargement(false));
+  }, [user]);
 
   async function supprimer(id: number) {
     setSuppression(id);
@@ -57,7 +45,7 @@ export default function CompetencesPage() {
   const nomCategorie = (id: number) =>
     categories.find((c) => c.id === id)?.nom ?? "—";
 
-  if (chargement) {
+  if (authLoading || chargement || !user) {
     return (
       <div className="flex items-center justify-center py-32">
         <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />

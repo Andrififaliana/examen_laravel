@@ -8,6 +8,11 @@ import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
 import { inscription } from "@/lib/api-client";
 
+function setCookie(name: string, value: string, days: number) {
+  const expires = new Date(Date.now() + days * 864e5).toUTCString();
+  document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+}
+
 export default function InscriptionPage() {
   const router = useRouter();
   const [form, setForm] = useState({
@@ -47,6 +52,7 @@ export default function InscriptionPage() {
       const resultat = await inscription(form);
       localStorage.setItem("token", resultat.token);
       localStorage.setItem("user", JSON.stringify(resultat.user));
+      setCookie("token", resultat.token, 7);
       router.push("/tableau-de-bord");
       router.refresh();
     } catch (err) {

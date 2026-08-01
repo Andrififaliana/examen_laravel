@@ -260,7 +260,7 @@ export default function Home() {
           <div className="mt-12 grid md:grid-cols-3 gap-5">
             {TEMOIGNAGES.map((t) => (
               <figure key={t.prenom} className="rounded-card bg-soft border border-border/60 p-6">
-                <div className="flex gap-1 text-amber-400 mb-4">
+                <div className="flex gap-1 text-accent mb-4">
                   {Array.from({ length: t.note }).map((_, i) => (
                     <Star key={i} className="size-4 fill-current" />
                   ))}

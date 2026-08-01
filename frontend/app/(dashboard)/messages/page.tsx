@@ -8,11 +8,12 @@ import { Avatar } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getEchanges, getMessages, envoyerMessage } from "@/lib/api";
-import { UTILISATEUR_DEMO_ID, usersMock } from "@/lib/mock-data";
+import { useAuth } from "@/contexts/auth-context";
 import type { Echange, Message } from "@/lib/types";
-import { cn, formatDate, formatDateHeure, nomComplet } from "@/lib/utils";
+import { cn, formatDate, formatDateHeure } from "@/lib/utils";
 
 function MessagesContent() {
+  const { user } = useAuth();
   const searchParams = useSearchParams();
   const echangeParam = searchParams.get("echange");
 
@@ -27,10 +28,11 @@ function MessagesContent() {
   const finListeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!user) return;
     getEchanges()
       .then((e) => {
         const miens = e.filter(
-          (x) => x.demandeurId === UTILISATEUR_DEMO_ID || x.expertId === UTILISATEUR_DEMO_ID
+          (x) => x.demandeurId === user.id || x.expertId === user.id
         );
         setEchanges(miens);
         // Valide l'échange actif (issu du paramètre d'URL) par rapport aux
@@ -40,7 +42,7 @@ function MessagesContent() {
         );
       })
       .finally(() => setChargement(false));
-  }, []);
+  }, [user]);
 
   // Synchronise la conversation active quand le paramètre d'URL change
   // (navigation client entre /messages?echange=1 et /messages?echange=2).
@@ -65,12 +67,12 @@ function MessagesContent() {
     finListeRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages.length, echangeActif]);
 
-  const autre = (e: Echange) =>
-    usersMock.find(
-      (u) =>
-        u.id !== UTILISATEUR_DEMO_ID &&
-        (u.id === e.expertId || u.id === e.demandeurId)
-    ) ?? usersMock[0];
+  const autre = (e: Echange) => ({
+    id: e.demandeurId === user?.id ? e.expertId : e.demandeurId,
+    nom: "Utilisateur",
+    prenom: "",
+    photo: null,
+  });
 
   const echangeCourant = echanges.find((e) => e.id === echangeActif);
 
@@ -189,7 +191,7 @@ function MessagesContent() {
                   </p>
                 )}
                 {messages.map((m) => {
-                  const moi = m.expediteurId === UTILISATEUR_DEMO_ID;
+                  const moi = m.expediteurId === user?.id;
                   return (
                     <div
                       key={m.id}

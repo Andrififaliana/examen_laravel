@@ -9,6 +9,11 @@ import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
 import { connexion } from "@/lib/api-client";
 
+function setCookie(name: string, value: string, days: number) {
+  const expires = new Date(Date.now() + days * 864e5).toUTCString();
+  document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+}
+
 function ConnexionForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -27,6 +32,7 @@ function ConnexionForm() {
       const resultat = await connexion({ email, password });
       localStorage.setItem("token", resultat.token);
       localStorage.setItem("user", JSON.stringify(resultat.user));
+      setCookie("token", resultat.token, 7);
       const redirection =
         next && /^\/(?!\/|\\)/.test(next) && next !== "/connexion"
           ? next
@@ -114,9 +120,6 @@ function ConnexionForm() {
         <Link href="/inscription" className="font-semibold text-accent hover:text-accent transition-colors">
           Créer un compte
         </Link>
-      </p>
-      <p className="mt-3 text-center text-xs text-muted/80 bg-soft rounded-xl py-2 px-3">
-        Démo : connectez-vous avec n'importe quel email / mot de passe.
       </p>
     </>
   );

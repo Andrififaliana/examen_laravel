@@ -23,8 +23,8 @@ const toneBar: Record<StatutEchange, string> = {
   accepte: "bg-card/60",
   planifie: "bg-card",
   en_cours: "bg-card/40",
-  termine: "bg-success",
-  annule: "bg-danger",
+  termine: "bg-card",
+  annule: "bg-border",
 };
 
 export default function AdminPage() {
@@ -141,7 +141,7 @@ export default function AdminPage() {
           </div>
         </Card>
         <Card className="flex items-center gap-4">
-          <div className="size-12 rounded-xl bg-success/10 text-success flex items-center justify-center shrink-0">
+          <div className="size-12 rounded-xl bg-soft text-text flex items-center justify-center shrink-0">
             <Award className="size-6" />
           </div>
           <div>

@@ -26,8 +26,8 @@ export default function MotDePasseOubliePage() {
   if (envoye) {
     return (
       <div className="text-center animate-fade-in">
-        <div className="mx-auto size-16 rounded-2xl bg-success/10 flex items-center justify-center mb-5">
-          <CheckCircle2 className="size-8 text-success" />
+        <div className="mx-auto size-16 rounded-2xl bg-soft flex items-center justify-center mb-5">
+          <CheckCircle2 className="size-8 text-accent" />
         </div>
         <h1 className="font-display text-2xl font-bold text-text">Email envoyé !</h1>
         <p className="mt-3 text-sm text-muted leading-relaxed">

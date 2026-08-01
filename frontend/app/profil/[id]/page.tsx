@@ -35,8 +35,8 @@ export default async function ProfilPublicPage({ params }: PageProps) {
               <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-3 flex-wrap">
                 {nomComplet(profil)}
                 {profil.disponible && (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-400/10 rounded-full px-3 py-1">
-                    <span className="size-1.5 rounded-full bg-emerald-300 animate-pulse" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent bg-accent/10 rounded-full px-3 py-1">
+                    <span className="size-1.5 rounded-full bg-accent animate-pulse" />
                     Disponible
                   </span>
                 )}
@@ -49,7 +49,7 @@ export default async function ProfilPublicPage({ params }: PageProps) {
                   </span>
                 )}
                 <span className="inline-flex items-center gap-1">
-                  <Star className="size-4 text-amber-400" />
+                  <Star className="size-4 text-accent" />
                   {profil.noteMoyenne.toLocaleString("fr-FR", { minimumFractionDigits: 1 })}/5
                 </span>
                 <span>· {profil.nbAvis} avis</span>

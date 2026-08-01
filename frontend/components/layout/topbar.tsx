@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Bell, Menu, Search } from "lucide-react";
+import { Bell, LogOut, Menu, Search } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useAuth } from "@/contexts/auth-context";
 import { Avatar } from "@/components/ui/avatar";
+import { deconnexion } from "@/lib/api-client";
 import { getNotifications } from "@/lib/api";
-import type { User } from "@/lib/types";
+import { useRouter } from "next/navigation";
 
 interface TopbarProps {
   onMenuClick: () => void;
@@ -13,26 +15,21 @@ interface TopbarProps {
 }
 
 export function Topbar({ onMenuClick, menuOuvert = false }: TopbarProps) {
-  const [user, setUser] = useState<User | null>(null);
+  const { user, setUser } = useAuth();
+  const router = useRouter();
   const [nonLues, setNonLues] = useState(0);
 
   useEffect(() => {
-    const raw = localStorage.getItem("user");
-    if (raw) {
-      try {
-        // Hydratation depuis le stockage local : lecture uniquement côté client.
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setUser(JSON.parse(raw));
-      } catch {
-        /* données corrompues */
-      }
-    }
     getNotifications()
-      // En mode démo, le mock renvoie toutes les notifications du jeu de données ;
-      // avec Laravel, la route /notifications ne renverra que celles de l'utilisateur connecté.
       .then((n) => setNonLues(n.filter((x) => !x.lu).length))
       .catch(() => {});
   }, []);
+
+  async function handleLogout() {
+    await deconnexion();
+    setUser(null);
+    router.push("/connexion");
+  }
 
   return (
     <header className="sticky top-0 z-20 bg-bg-light/85 backdrop-blur-md border-b border-border/60">
@@ -48,7 +45,7 @@ export function Topbar({ onMenuClick, menuOuvert = false }: TopbarProps) {
         </button>
 
         {/* Recherche rapide */}
-        <form action="/explorer" className="hidden sm:flex flex-1 max-w-md">
+        <form action="/recherche" className="hidden sm:flex flex-1 max-w-md">
           <div className="relative w-full">
             <Search className="size-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
             <input
@@ -78,15 +75,24 @@ export function Topbar({ onMenuClick, menuOuvert = false }: TopbarProps) {
           </Link>
 
           {user ? (
-            <Link
-              href="/profil"
-              className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-btn hover:bg-soft transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-            >
-              <Avatar nom={user.nom} prenom={user.prenom} id={user.id} photo={user.photo} size="sm" />
-              <span className="hidden md:block text-sm font-semibold text-text">
-                {user.prenom}
-              </span>
-            </Link>
+            <>
+              <Link
+                href="/profil"
+                className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-btn hover:bg-soft transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              >
+                <Avatar nom={user.nom} prenom={user.prenom} id={user.id} photo={user.photo} size="sm" />
+                <span className="hidden md:block text-sm font-semibold text-text">
+                  {user.prenom}
+                </span>
+              </Link>
+              <button
+                onClick={handleLogout}
+                className="p-2.5 rounded-btn text-muted hover:bg-soft hover:text-text transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                aria-label="Déconnexion"
+              >
+                <LogOut className="size-5" />
+              </button>
+            </>
           ) : (
             <Link href="/connexion" className="btn-primary text-sm">
               Connexion

@@ -32,11 +32,12 @@ import {
   MODES_ICONES,
   STATUT_ECHANGE_LABELS,
 } from "@/lib/constants";
-import { UTILISATEUR_DEMO_ID, usersMock } from "@/lib/mock-data";
+import { useAuth } from "@/contexts/auth-context";
 import type { Echange, PublicationGalerie } from "@/lib/types";
-import { cn, formatDate, nomComplet, tempsRelatif } from "@/lib/utils";
+import { cn, formatDate, tempsRelatif } from "@/lib/utils";
 
 export default function EchangeDetailPage() {
+  const { user } = useAuth();
   const params = useParams<{ id: string }>();
   const id = Number(params.id);
 
@@ -69,13 +70,13 @@ export default function EchangeDetailPage() {
         // Un avis existe déjà pour cet échange par l'utilisateur connecté ?
         setAvisEnvoye(
           avis.some(
-            (a) => a.echangeId === id && a.auteurId === UTILISATEUR_DEMO_ID
+            (a) => a.echangeId === id && a.auteurId === user?.id
           )
         );
       })
       .catch(() => setIntrouvable(true))
       .finally(() => setChargement(false));
-  }, [id]);
+  }, [id, user]);
 
   // Ajustement d'état pendant le rendu : réinitialise les états dérivés de
   // l'id quand la navigation client change d'échange (motif recommandé React).
@@ -130,19 +131,20 @@ export default function EchangeDetailPage() {
     );
   }
 
-  const autre =
-    usersMock.find(
-      (u) =>
-        u.id !== UTILISATEUR_DEMO_ID &&
-        (u.id === echange.expertId || u.id === echange.demandeurId)
-    ) ?? usersMock[0];
+  const autre = {
+    id: echange.demandeurId === user?.id ? echange.expertId : echange.demandeurId,
+    nom: "Utilisateur",
+    prenom: "",
+    photo: null,
+    noteMoyenne: 0,
+  };
 
   const soumettreAvis = async () => {
-    if (avisNote < 1 || !echange) return;
+    if (avisNote < 1 || !echange || !user) return;
     setEnvoiAvis(true);
     try {
       await creerAvis({
-        auteurId: UTILISATEUR_DEMO_ID,
+        auteurId: user.id,
         utilisateurNoteId: autre.id,
         echangeId: echange.id,
         note: avisNote,
@@ -176,9 +178,9 @@ export default function EchangeDetailPage() {
         <Badge
           tone={
             echange.statut === "termine" || echange.statut === "en_cours"
-              ? "success"
+              ? "primary"
               : echange.statut === "annule"
-                ? "danger"
+                ? "muted"
                 : "primary"
           }
           className="text-sm px-3.5 py-1"
@@ -374,7 +376,7 @@ export default function EchangeDetailPage() {
                 <div className="min-w-0">
                   <p className="text-xs text-muted">Partenaire</p>
                   <Link href={`/profil/${autre.id}`} className="font-semibold text-text hover:text-accent transition-colors block truncate">
-                    {nomComplet(autre)}
+                    {autre.nom} {autre.prenom}
                   </Link>
                   <Rating note={autre.noteMoyenne} size="sm" showValue={false} />
                 </div>

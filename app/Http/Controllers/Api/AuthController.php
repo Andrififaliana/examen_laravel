@@ -58,4 +58,18 @@ class AuthController extends Controller
             'user' => $user,
         ]);
     }
+
+    public function me(Request $request)
+    {
+        return $request->user();
+    }
+
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json([
+            'message' => 'Déconnecté',
+        ]);
+    }
 }

@@ -9,11 +9,12 @@ import { Card } from "@/components/ui/card";
 import { Field, Input, Select, Textarea } from "@/components/ui/input";
 import { creerCompetence, getCategories } from "@/lib/api";
 import { NIVEAUX } from "@/lib/constants";
-import { UTILISATEUR_DEMO_ID } from "@/lib/mock-data";
+import { useAuth } from "@/contexts/auth-context";
 import type { Categorie, Niveau, TypeCompetence } from "@/lib/types";
 
 export default function NouvelleCompetencePage() {
   const router = useRouter();
+  const { user } = useAuth();
   const [categories, setCategories] = useState<Categorie[]>([]);
   const [form, setForm] = useState({
     nom: "",
@@ -45,17 +46,8 @@ export default function NouvelleCompetencePage() {
 
     setChargement(true);
     try {
-      const raw = localStorage.getItem("user");
-      let utilisateur: { id: number } | null = null;
-      if (raw) {
-        try {
-          utilisateur = JSON.parse(raw) as { id: number };
-        } catch {
-          /* données corrompues */
-        }
-      }
       await creerCompetence({
-        userId: utilisateur?.id ?? UTILISATEUR_DEMO_ID,
+        userId: user?.id ?? 0,
         categorieId: Number(form.categorieId),
         nom: form.nom.trim(),
         niveau: form.niveau,

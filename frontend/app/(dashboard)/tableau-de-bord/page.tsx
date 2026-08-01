@@ -11,61 +11,43 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useAuth } from "@/contexts/auth-context";
 import { Avatar } from "@/components/ui/avatar";
 import { BadgeNiveau, BadgeStatut } from "@/components/ui/badge";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Rating } from "@/components/ui/rating";
 import { StatCard } from "@/components/ui/stat-card";
 import { getCompetencesUtilisateur, getEchanges, getNotifications } from "@/lib/api";
-import {
-  STATUT_ECHANGE_LABELS,
+import { STATUT_ECHANGE_LABELS,
   TYPE_COMPETENCE_LABELS,
 } from "@/lib/constants";
-import {
-  UTILISATEUR_DEMO_ID,
-  usersMock,
-} from "@/lib/mock-data";
-import type { Competence, Echange, Notification, User } from "@/lib/types";
+import type { Competence, Echange, Notification } from "@/lib/types";
 import { formatDate, formatNote, nomComplet, tempsRelatif } from "@/lib/utils";
 
 export default function TableauDeBordPage() {
-  const [user, setUser] = useState<User | null>(null);
+  const { user, loading: authLoading } = useAuth();
   const [competences, setCompetences] = useState<Competence[]>([]);
   const [echanges, setEchanges] = useState<Echange[]>([]);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [chargement, setChargement] = useState(true);
 
   useEffect(() => {
-    const raw = localStorage.getItem("user");
-    let utilisateur: User | undefined;
-    if (raw) {
-      try {
-        utilisateur = JSON.parse(raw) as User;
-      } catch {
-        /* données corrompues : on retombe sur l'utilisateur démo */
-      }
-    }
-    utilisateur ??= usersMock.find((u) => u.id === UTILISATEUR_DEMO_ID)!;
-    // Hydratation depuis le stockage local : lecture uniquement côté client.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setUser(utilisateur);
+    if (!user) return;
 
     Promise.all([
-      getCompetencesUtilisateur(utilisateur.id),
+      getCompetencesUtilisateur(user.id),
       getEchanges(),
       getNotifications(),
     ])
       .then(([c, e, n]) => {
-        // En mode démo, on filtre les échanges de l'utilisateur connecté ;
-        // avec Laravel, la route /echanges ne renverra que les siens.
-        setEchanges(e.filter((x) => x.demandeurId === utilisateur.id || x.expertId === utilisateur.id));
+        setEchanges(e.filter((x) => x.demandeurId === user.id || x.expertId === user.id));
         setCompetences(c);
         setNotifications(n);
       })
       .finally(() => setChargement(false));
-  }, []);
+  }, [user]);
 
-  if (chargement || !user) {
+  if (authLoading || chargement || !user) {
     return (
       <div className="flex items-center justify-center py-32">
         <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
@@ -139,18 +121,15 @@ export default function TableauDeBordPage() {
                   Aucun échange planifié.
                 </p>
               ) : (
-                echangesAVenir.map((e) => {
-                  const expert = usersMock.find((u) => u.id === e.expertId)!;
-                  return (
+                echangesAVenir.map((e) => (
                     <Link
                       key={e.id}
                       href={`/echanges/${e.id}`}
                       className="flex items-center gap-3 p-3 rounded-xl hover:bg-soft transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                     >
-                      <Avatar nom={expert.nom} prenom={expert.prenom} id={expert.id} size="md" />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold text-text truncate">
-                          {nomComplet(expert)}
+                          Échange avec {e.expertId === user.id ? "un demandeur" : "un expert"}
                         </p>
                         <p className="text-xs text-muted truncate">
                           {formatDate(e.date)} · {e.heure}
@@ -158,8 +137,7 @@ export default function TableauDeBordPage() {
                       </div>
                       <BadgeStatut statut={e.statut} label={STATUT_ECHANGE_LABELS[e.statut]} />
                     </Link>
-                  );
-                })
+                  ))
               )}
             </div>
           </Card>

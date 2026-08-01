@@ -9,9 +9,9 @@ import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getEchanges } from "@/lib/api";
 import { MODES_ECHANGE, MODES_ICONES, STATUT_ECHANGE_LABELS } from "@/lib/constants";
-import { UTILISATEUR_DEMO_ID, usersMock } from "@/lib/mock-data";
+import { useAuth } from "@/contexts/auth-context";
 import type { Echange, StatutEchange } from "@/lib/types";
-import { cn, formatDate, nomComplet } from "@/lib/utils";
+import { cn, formatDate } from "@/lib/utils";
 
 type Onglet = "tous" | StatutEchange;
 
@@ -25,32 +25,37 @@ const ONGLETS: { valeur: Onglet; label: string }[] = [
 ];
 
 export default function EchangesPage() {
+  const { user, loading: authLoading } = useAuth();
   const [echanges, setEchanges] = useState<Echange[]>([]);
   const [onglet, setOnglet] = useState<Onglet>("tous");
   const [chargement, setChargement] = useState(true);
 
   useEffect(() => {
+    if (!user) return;
     getEchanges()
       .then((e) =>
         setEchanges(
           e.filter(
-            (x) => x.demandeurId === UTILISATEUR_DEMO_ID || x.expertId === UTILISATEUR_DEMO_ID
+            (x) => x.demandeurId === user.id || x.expertId === user.id
           )
         )
       )
       .finally(() => setChargement(false));
-  }, []);
+  }, [user]);
 
   const filtres = useMemo(
     () => (onglet === "tous" ? echanges : echanges.filter((e) => e.statut === onglet)),
     [echanges, onglet]
   );
 
-  const autreParticipant = (e: Echange) =>
-    usersMock.find((u) => u.id !== UTILISATEUR_DEMO_ID && (u.id === e.expertId || u.id === e.demandeurId)) ??
-    usersMock[0];
+  const autreParticipant = (e: Echange) => ({
+    id: e.demandeurId === user?.id ? e.expertId : e.demandeurId,
+    nom: "Utilisateur",
+    prenom: "",
+    photo: null,
+  });
 
-  if (chargement) {
+  if (authLoading || chargement) {
     return (
       <div className="flex items-center justify-center py-32">
         <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
@@ -122,7 +127,7 @@ export default function EchangesPage() {
                   <Avatar nom={autre.nom} prenom={autre.prenom} id={autre.id} photo={autre.photo} size="lg" />
                   <div className="min-w-0">
                     <p className="font-display font-bold text-text truncate">
-                      {nomComplet(autre)}
+                      {autre.nom} {autre.prenom}
                     </p>
                     <p className="text-xs text-muted mt-0.5 truncate">
                       {formatDate(e.date)} · {e.heure}
@@ -138,7 +143,7 @@ export default function EchangesPage() {
                     </div>
                   </div>
                 </div>
-                <Badge tone={e.statut === "termine" || e.statut === "en_cours" ? "success" : e.statut === "annule" ? "danger" : "primary"}>
+                <Badge tone={e.statut === "termine" || e.statut === "en_cours" ? "primary" : e.statut === "annule" ? "muted" : "primary"}>
                   {STATUT_ECHANGE_LABELS[e.statut]}
                 </Badge>
               </Link>

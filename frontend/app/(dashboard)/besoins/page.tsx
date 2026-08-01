@@ -8,37 +8,37 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getBesoins, getCompetences } from "@/lib/api";
 import { STATUT_BESOIN_LABELS } from "@/lib/constants";
-import { UTILISATEUR_DEMO_ID } from "@/lib/mock-data";
+import { useAuth } from "@/contexts/auth-context";
 import type { Besoin, Competence } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 
-const toneStatut: Record<Besoin["statut"], "accent" | "primary" | "success" | "danger"> = {
+const toneStatut: Record<Besoin["statut"], "accent" | "primary" | "muted"> = {
   en_attente: "accent",
   en_cours: "primary",
-  satisfait: "success",
-  annule: "danger",
+  satisfait: "primary",
+  annule: "muted",
 };
 
 export default function BesoinsPage() {
+  const { user, loading: authLoading } = useAuth();
   const [besoins, setBesoins] = useState<Besoin[]>([]);
   const [competences, setCompetences] = useState<Competence[]>([]);
   const [chargement, setChargement] = useState(true);
 
   useEffect(() => {
+    if (!user) return;
     Promise.all([getBesoins(), getCompetences()])
       .then(([b, c]) => {
-        // En mode démo, on filtre les besoins de l'utilisateur connecté ;
-        // avec Laravel, la route /besoins ne renverra que les siens.
-        setBesoins(b.filter((x) => x.userId === UTILISATEUR_DEMO_ID));
+        setBesoins(b.filter((x) => x.userId === user.id));
         setCompetences(c);
       })
       .finally(() => setChargement(false));
-  }, []);
+  }, [user]);
 
   const nomCompetence = (id: number) =>
     competences.find((c) => c.id === id)?.nom ?? "Compétence";
 
-  if (chargement) {
+  if (authLoading || chargement) {
     return (
       <div className="flex items-center justify-center py-32">
         <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
