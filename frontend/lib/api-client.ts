@@ -91,4 +91,5 @@ export async function deconnexion(): Promise<void> {
   localStorage.removeItem("token");
   localStorage.removeItem("user");
   document.cookie = "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+  document.cookie = "role=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
 }

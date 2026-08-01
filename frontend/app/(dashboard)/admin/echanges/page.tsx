@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { CalendarCheck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { AdminGuard } from "@/components/admin/admin-guard";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -54,8 +55,9 @@ export default function AdminEchangesPage() {
   }
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div>
+    <AdminGuard>
+      <div className="space-y-6 animate-fade-in">
+        <div>
         <h1 className="page-title">Suivi des échanges</h1>
         <p className="text-muted mt-1">
           Supervisez l'ensemble des échanges de la plateforme.
@@ -130,6 +132,7 @@ export default function AdminEchangesPage() {
           })}
         </div>
       )}
-    </div>
+      </div>
+    </AdminGuard>
   );
 }

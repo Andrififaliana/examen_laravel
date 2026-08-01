@@ -2,6 +2,7 @@
 
 import { Star, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { AdminGuard } from "@/components/admin/admin-guard";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -40,8 +41,9 @@ export default function AdminAvisPage() {
   }
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div>
+    <AdminGuard>
+      <div className="space-y-6 animate-fade-in">
+        <div>
         <h1 className="page-title">Modération des avis</h1>
         <p className="text-muted mt-1">
           {avis.length} avis publiés · La note moyenne de la plateforme est basée sur ces avis.
@@ -122,6 +124,6 @@ export default function AdminAvisPage() {
           </div>
         )}
       </Modal>
-    </div>
+    </AdminGuard>
   );
 }

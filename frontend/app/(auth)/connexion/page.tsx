@@ -33,6 +33,7 @@ function ConnexionForm() {
       localStorage.setItem("token", resultat.token);
       localStorage.setItem("user", JSON.stringify(resultat.user));
       setCookie("token", resultat.token, 7);
+      setCookie("role", resultat.user.role, 7);
       const redirection =
         next && /^\/(?!\/|\\)/.test(next) && next !== "/connexion"
           ? next

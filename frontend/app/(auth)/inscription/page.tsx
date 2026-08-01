@@ -53,6 +53,7 @@ export default function InscriptionPage() {
       localStorage.setItem("token", resultat.token);
       localStorage.setItem("user", JSON.stringify(resultat.user));
       setCookie("token", resultat.token, 7);
+      setCookie("role", resultat.user.role, 7);
       router.push("/tableau-de-bord");
       router.refresh();
     } catch (err) {

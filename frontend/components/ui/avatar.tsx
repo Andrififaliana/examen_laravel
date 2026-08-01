@@ -17,12 +17,13 @@ const sizes = {
   xl: "size-20 text-xl",
 };
 
-export function Avatar({ nom, prenom, id = 0, photo, size = "md", className }: AvatarProps) {
+export function Avatar({ nom = "", prenom = "", id = 0, photo, size = "md", className }: AvatarProps) {
+  const displayName = `${prenom} ${nom}`.trim() || "Utilisateur";
   if (photo) {
     return (
       <Image
         src={photo}
-        alt={`${prenom} ${nom}`}
+        alt={displayName}
         width={80}
         height={80}
         unoptimized
@@ -39,7 +40,7 @@ export function Avatar({ nom, prenom, id = 0, photo, size = "md", className }: A
         sizes[size],
         className
       )}
-      aria-label={`${prenom} ${nom}`}
+      aria-label={displayName}
     >
       {initiales(nom, prenom)}
     </span>

@@ -2,6 +2,7 @@
 
 import { FolderKanban, Pencil, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { AdminGuard } from "@/components/admin/admin-guard";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -68,8 +69,9 @@ export default function AdminCategoriesPage() {
   }
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <AdminGuard>
+      <div className="space-y-6 animate-fade-in">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="page-title">Gestion des catégories</h1>
           <p className="text-muted mt-1">
@@ -201,6 +203,7 @@ export default function AdminCategoriesPage() {
           </div>
         )}
       </Modal>
-    </div>
+      </div>
+    </AdminGuard>
   );
 }

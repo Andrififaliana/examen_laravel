@@ -39,7 +39,9 @@ export function tempsRelatif(iso: string): string {
 
 /** Initiales d'un utilisateur, ex : « JD » pour Jean Dupont */
 export function initiales(nom: string, prenom: string): string {
-  return `${prenom.charAt(0)}${nom.charAt(0)}`.toUpperCase();
+  const p = prenom?.charAt(0) ?? "";
+  const n = nom?.charAt(0) ?? "";
+  return (p + n).toUpperCase() || "?";
 }
 
 /** Couleur de fond (dégradé) déterministe à partir d'un identifiant */
@@ -56,13 +58,14 @@ export function couleurAvatar(id: number): string {
 }
 
 /** Affiche une note sur 5 avec une décimale, ex : 4,9 */
-export function formatNote(note: number): string {
-  return note.toLocaleString("fr-FR", { minimumFractionDigits: 1 });
+export function formatNote(note: number | null | undefined): string {
+  const n = typeof note === "number" && Number.isFinite(note) ? note : 0;
+  return n.toLocaleString("fr-FR", { minimumFractionDigits: 1 });
 }
 
 /** Nom complet prénom + nom */
-export function nomComplet(user: { nom: string; prenom: string }): string {
-  return `${user.prenom} ${user.nom}`;
+export function nomComplet(user: { nom?: string; prenom?: string }): string {
+  return `${user.prenom ?? ""} ${user.nom ?? ""}`.trim() || "Utilisateur";
 }
 
 /** Génère une date ISO décalée de `jours` par rapport à maintenant */

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/contexts/auth-context";
 
 const LIENS_PRINCIPAUX = [
   { href: "/tableau-de-bord", label: "Tableau de bord", icon: LayoutDashboard },
@@ -29,8 +30,9 @@ const LIENS_PRINCIPAUX = [
 
 const LIENS_COMPTE = [
   { href: "/profil", label: "Mon profil", icon: UserRound },
-  { href: "/admin", label: "Administration", icon: BarChart3 },
 ];
+
+const LIENS_ADMIN = { href: "/admin", label: "Administration", icon: BarChart3 };
 
 interface SidebarProps {
   open: boolean;
@@ -39,6 +41,7 @@ interface SidebarProps {
 
 export function Sidebar({ open, onClose }: SidebarProps) {
   const pathname = usePathname();
+  const { user } = useAuth();
 
   const renderLink = (
     href: string,
@@ -106,6 +109,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
             Compte
           </p>
           {LIENS_COMPTE.map((l) => renderLink(l.href, l.label, l.icon))}
+          {user?.role === "admin" && renderLink(LIENS_ADMIN.href, LIENS_ADMIN.label, LIENS_ADMIN.icon)}
         </nav>
 
       </aside>

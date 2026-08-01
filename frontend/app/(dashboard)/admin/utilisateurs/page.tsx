@@ -2,6 +2,7 @@
 
 import { Ban, CheckCircle2, Search, ShieldCheck, Trash2, UserRound } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { AdminGuard } from "@/components/admin/admin-guard";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -49,8 +50,9 @@ export default function AdminUtilisateursPage() {
   }
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div>
+    <AdminGuard>
+      <div className="space-y-6 animate-fade-in">
+        <div>
         <h1 className="page-title">Gestion des utilisateurs</h1>
         <p className="text-muted mt-1">
           {users.length} membres inscrits sur la plateforme.
@@ -224,6 +226,7 @@ export default function AdminUtilisateursPage() {
           </div>
         )}
       </Modal>
-    </div>
+      </div>
+    </AdminGuard>
   );
 }

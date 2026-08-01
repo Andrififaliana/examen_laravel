@@ -6,6 +6,7 @@ const PUBLIC_PAGES = ["/", "/recherche"];
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get("token")?.value;
+  const role = request.cookies.get("role")?.value;
 
   // Pages publiques toujours accessibles
   if (PUBLIC_PAGES.includes(pathname)) {
@@ -17,15 +18,17 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/tableau-de-bord", request.url));
   }
 
-  // Si pas de token, rediriger vers connexion (les pages protégées)
-  if (!token) {
+  // Si pas de token, rediriger vers connexion (les pages protégées uniquement)
+  if (!token && !AUTH_PAGES.includes(pathname)) {
     const url = new URL("/connexion", request.url);
     url.searchParams.set("next", pathname);
     return NextResponse.redirect(url);
   }
 
-  // Les routes admin sont protégées côté client par le rôle de l'utilisateur
-  // Le backend vérifie aussi avec le middleware admin
+  // Routes admin : réservées aux administrateurs
+  if (pathname.startsWith("/admin") && role !== "admin") {
+    return NextResponse.redirect(new URL("/tableau-de-bord", request.url));
+  }
 
   return NextResponse.next();
 }
@@ -44,5 +47,6 @@ export const config = {
     "/explorer/:path*",
     "/connexion",
     "/inscription",
+    "/mot-de-passe-oublie",
   ],
 };
