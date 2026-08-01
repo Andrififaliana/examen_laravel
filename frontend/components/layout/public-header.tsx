@@ -1,0 +1,85 @@
+"use client";
+
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
+import { Logo } from "@/components/ui/logo";
+import { cn } from "@/lib/utils";
+
+const NAV_LINKS = [
+  { href: "/#fonctionnalites", label: "Fonctionnalités" },
+  { href: "/#comment-ca-marche", label: "Comment ça marche" },
+  { href: "/#temoignages", label: "Témoignages" },
+];
+
+export function PublicHeader() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-40 bg-bg-light/85 backdrop-blur-md border-b border-border/60">
+      <div className="container-custom flex items-center justify-between h-16">
+        <Link href="/" aria-label="Accueil SkillSwap">
+          <Logo size="md" />
+        </Link>
+
+        <nav className="hidden md:flex items-center gap-1">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="px-4 py-2 rounded-xl text-sm font-medium text-muted hover:text-text hover:bg-soft transition-all duration-200"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden md:flex items-center gap-2">
+          <Link href="/connexion" className="btn-ghost">
+            Connexion
+          </Link>
+          <Link href="/inscription" className="btn-primary">
+            Créer un compte
+          </Link>
+        </div>
+
+        <button
+          className="md:hidden p-2 rounded-lg text-text hover:bg-soft transition-colors cursor-pointer"
+          onClick={() => setOpen(!open)}
+          aria-label="Ouvrir le menu"
+        >
+          {open ? <X className="size-6" /> : <Menu className="size-6" />}
+        </button>
+      </div>
+
+      {/* Menu mobile */}
+      <div
+        className={cn(
+          "md:hidden overflow-hidden transition-all duration-300 bg-bg-light border-b border-border/60",
+          open ? "max-h-[24rem]" : "max-h-0 border-b-0"
+        )}
+      >
+        <nav className="container-custom flex flex-col gap-1 py-4">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setOpen(false)}
+              className="px-3 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-text hover:bg-soft transition-colors"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <div className="flex flex-col gap-2 mt-3">
+            <Link href="/connexion" className="btn-outline text-center">
+              Connexion
+            </Link>
+            <Link href="/inscription" className="btn-primary text-center">
+              Créer un compte
+            </Link>
+          </div>
+        </nav>
+      </div>
+    </header>
+  );
+}
