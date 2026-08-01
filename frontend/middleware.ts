@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 const AUTH_PAGES = ["/connexion", "/inscription", "/mot-de-passe-oublie"];
-const PUBLIC_PAGES = ["/", "/recherche"];
+const PUBLIC_PAGES = ["/", "/recherche", "/explorer"];
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -10,6 +10,13 @@ export function middleware(request: NextRequest) {
 
   // Pages publiques toujours accessibles
   if (PUBLIC_PAGES.includes(pathname)) {
+    // Utilisateur déjà connecté : on le renvoie vers la version tableau de bord
+    // de la recherche (/explorer) au lieu de la page publique.
+    if (pathname === "/recherche" && token) {
+      const url = new URL("/explorer", request.url);
+      url.search = request.nextUrl.search;
+      return NextResponse.redirect(url);
+    }
     return NextResponse.next();
   }
 
@@ -45,6 +52,7 @@ export const config = {
     "/profil",
     "/admin/:path*",
     "/explorer/:path*",
+    "/recherche",
     "/connexion",
     "/inscription",
     "/mot-de-passe-oublie",

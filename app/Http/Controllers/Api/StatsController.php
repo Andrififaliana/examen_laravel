@@ -34,9 +34,11 @@ class StatsController extends Controller
         $echangesParStatut = collect($statuts)->map(function ($statut) use ($echanges) {
             $bd = match ($statut) {
                 'en_attente' => 'EN_ATTENTE',
-                'accepte', 'planifie', 'en_cours' => 'ACCEPTE',
+                'accepte' => 'ACCEPTE',
+                'planifie' => 'PLANIFIE',
+                'en_cours' => 'EN_COURS',
                 'termine' => 'TERMINE',
-                'annule' => 'REFUSE',
+                'annule' => 'ANNULE',
                 default => $statut,
             };
             return [

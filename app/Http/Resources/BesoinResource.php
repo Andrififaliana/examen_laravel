@@ -24,6 +24,7 @@ class BesoinResource extends JsonResource
             'id' => $this->id,
             'userId' => $this->user_id,
             'competenceId' => $this->skill_id,
+            'competenceNom' => $this->skill?->nom,
             'objectif' => $this->objectif,
             'niveauActuel' => null,
             'niveauSouhaite' => null,

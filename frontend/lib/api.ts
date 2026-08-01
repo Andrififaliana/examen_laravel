@@ -124,11 +124,22 @@ export async function getDemandes(): Promise<DemandeEchange[]> {
 }
 
 export async function envoyerDemande(
-  data: Omit<DemandeEchange, "id" | "creeLe" | "statut" | "demandeurId">
-): Promise<DemandeEchange> {
-  return apiRequest<DemandeEchange>("/demandes", {
+  data: {
+    expertId: number;
+    competenceId: number;
+    message?: string;
+    date?: string | null;
+  }
+): Promise<Echange> {
+  return apiRequest<Echange>("/echanges", {
     method: "POST",
-    body: JSON.stringify(data),
+    body: JSON.stringify({
+      expertId: data.expertId,
+      competenceId: data.competenceId,
+      message: data.message ?? null,
+      date: data.date ?? null,
+      statut: "en_attente",
+    }),
   });
 }
 

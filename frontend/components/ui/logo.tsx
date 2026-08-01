@@ -24,9 +24,10 @@ export function Logo({ size = "md", variant = "light", className }: LogoProps) {
         alt="Zarao"
         width={1774}
         height={887}
-        style={{ height: heights[size] }}
+        loading="eager"
+        style={{ height: `var(--logo-h, ${heights[size]}px)` }}
         className={cn(
-          "h-auto w-auto object-contain rounded-lg",
+          "w-auto object-contain rounded-lg",
           // Sur fond clair, on pose le logo (fond navy) dans une pastille
           // légèrement arrondie pour un rendu net et assumé.
           !dark && "ring-1 ring-border/50"

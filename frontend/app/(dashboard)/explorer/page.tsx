@@ -131,7 +131,7 @@ function ExplorerContent() {
       {/* Résultats */}
       {chargement ? (
         <div className="flex items-center justify-center py-32">
-          <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+          <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
         </div>
       ) : resultats.length === 0 ? (
         <Card>
@@ -168,7 +168,7 @@ export default function ExplorerPage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center py-32">
-          <span className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+          <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
         </div>
       }
     >

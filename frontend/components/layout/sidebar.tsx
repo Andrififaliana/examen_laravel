@@ -14,7 +14,6 @@ import {
   UserRound,
   type LucideIcon,
 } from "lucide-react";
-import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/auth-context";
 
@@ -88,17 +87,11 @@ export function Sidebar({ open, onClose }: SidebarProps) {
       <aside
         id="sidebar"
         className={cn(
-          "fixed lg:sticky top-0 z-40 h-screen w-64 bg-bg-light border-r border-border/60",
+          "fixed lg:sticky top-16 z-40 h-[calc(100vh-4rem)] w-64 bg-bg-light border-r border-border/60",
           "flex flex-col shrink-0 transition-transform duration-300 lg:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        <div className="px-5 py-5 border-b border-border/60">
-          <Link href="/" onClick={onClose}>
-            <Logo size="md" />
-          </Link>
-        </div>
-
         <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
           <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-widest text-muted">
             Navigation

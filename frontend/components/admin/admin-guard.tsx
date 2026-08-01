@@ -9,7 +9,10 @@ export function AdminGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading && user && user.role !== "admin") {
+    // Non connecté → connexion ; connecté mais pas admin → tableau de bord.
+    if (!loading && !user) {
+      router.replace("/connexion");
+    } else if (!loading && user && user.role !== "admin") {
       router.replace("/tableau-de-bord");
     }
   }, [user, loading, router]);

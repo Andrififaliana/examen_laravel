@@ -7,6 +7,7 @@ import { Eye, EyeOff, Hand, Lock, Mail } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
+import { useAuth } from "@/contexts/auth-context";
 import { connexion } from "@/lib/api-client";
 
 function setCookie(name: string, value: string, days: number) {
@@ -16,6 +17,7 @@ function setCookie(name: string, value: string, days: number) {
 
 function ConnexionForm() {
   const router = useRouter();
+  const { setUser } = useAuth();
   const searchParams = useSearchParams();
   const next = searchParams.get("next");
   const [email, setEmail] = useState("");
@@ -34,6 +36,9 @@ function ConnexionForm() {
       localStorage.setItem("user", JSON.stringify(resultat.user));
       setCookie("token", resultat.token, 7);
       setCookie("role", resultat.user.role, 7);
+      // Met à jour le contexte immédiatement : le layout racine persiste,
+      // donc sans setUser le header afficherait encore « Connexion ».
+      setUser(resultat.user);
       const redirection =
         next && /^\/(?!\/|\\)/.test(next) && next !== "/connexion"
           ? next

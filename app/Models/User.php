@@ -52,22 +52,86 @@ class User extends Authenticatable
         return $this->hasMany(Exchange::class, 'expert_id');
     }
 
+    /** Cache des avis reçus pour la requête en cours (évite le N+1). */
+    private ?\Illuminate\Database\Eloquent\Collection $avisRecusCache = null;
+
+    /** Agrégats pré-chargés en masse (requête en cours) : user id → données. */
+    private static ?array $agregatsPrecharges = null;
+
+    /**
+     * Pré-charge en 3 requêtes les agrégats (avis reçus, échanges) de tous les
+     * utilisateurs. Élimine le N+1 de GET /users (34 requêtes → 3).
+     */
+    public static function prechargeAgregats(\Illuminate\Database\Eloquent\Collection $users): void
+    {
+        if (self::$agregatsPrecharges !== null) {
+            return;
+        }
+
+        $ids = $users->pluck('id');
+
+        // 1) Tous les échanges impliquant ces utilisateurs.
+        $echanges = Exchange::whereIn('requester_id', $ids)
+            ->orWhereIn('expert_id', $ids)
+            ->get(['id', 'requester_id', 'expert_id']);
+
+        $echangesParUser = [];
+        $participantsParEchange = [];
+        foreach ($echanges as $e) {
+            $echangesParUser[$e->requester_id][] = $e->id;
+            $echangesParUser[$e->expert_id][] = $e->id;
+            $participantsParEchange[$e->id] = [$e->requester_id, $e->expert_id];
+        }
+
+        // 2) Tous les avis postés sur ces échanges.
+        $avis = Review::whereIn('exchange_id', $echanges->pluck('id'))
+            ->orderByDesc('created_at')
+            ->get();
+
+        // 3) Répartition des avis reçus par utilisateur (hors ses propres avis).
+        $avisParUser = [];
+        foreach ($avis as $r) {
+            foreach ($participantsParEchange[$r->exchange_id] ?? [] as $uid) {
+                if ((int) $uid !== (int) $r->auteur_id) {
+                    $avisParUser[$uid][] = $r;
+                }
+            }
+        }
+
+        self::$agregatsPrecharges = [
+            'avis' => $avisParUser,
+            'echanges' => $echangesParUser,
+        ];
+    }
+
     /** Avis reçus : avis postés sur des échanges auxquels l'utilisateur a participé. */
     public function avisRecus()
     {
-        $exchangeIds = Exchange::where('requester_id', $this->id)
-            ->orWhere('expert_id', $this->id)
-            ->pluck('id');
+        if (self::$agregatsPrecharges !== null) {
+            return collect(self::$agregatsPrecharges['avis'][$this->id] ?? []);
+        }
 
-        return Review::whereIn('exchange_id', $exchangeIds)
-            ->where('auteur_id', '!=', $this->id)
-            ->orderByDesc('created_at')
-            ->get();
+        if ($this->avisRecusCache === null) {
+            $exchangeIds = Exchange::where('requester_id', $this->id)
+                ->orWhere('expert_id', $this->id)
+                ->pluck('id');
+
+            $this->avisRecusCache = Review::whereIn('exchange_id', $exchangeIds)
+                ->where('auteur_id', '!=', $this->id)
+                ->orderByDesc('created_at')
+                ->get();
+        }
+
+        return $this->avisRecusCache;
     }
 
-    /** Nombre d'échanges terminés auxquels l'utilisateur a participé. */
+    /** Nombre d'échanges auxquels l'utilisateur a participé. */
     public function nbEchanges(): int
     {
+        if (self::$agregatsPrecharges !== null) {
+            return count(self::$agregatsPrecharges['echanges'][$this->id] ?? []);
+        }
+
         return Exchange::where('requester_id', $this->id)
             ->orWhere('expert_id', $this->id)
             ->count();

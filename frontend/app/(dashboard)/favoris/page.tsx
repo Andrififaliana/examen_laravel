@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Heart, MapPin, Star } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useAuth } from "@/contexts/auth-context";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -13,25 +15,39 @@ import type { Favori, User } from "@/lib/types";
 import { formatNote, nomComplet } from "@/lib/utils";
 
 export default function FavorisPage() {
+  const { user, loading: authLoading } = useAuth();
+  const router = useRouter();
   const [favoris, setFavoris] = useState<Favori[]>([]);
   const [users, setUsers] = useState<User[]>([]);
   const [chargement, setChargement] = useState(true);
 
   useEffect(() => {
+    if (!user) return;
     Promise.all([getFavoris(), getUtilisateurs()])
       .then(([f, u]) => {
         setFavoris(f);
         setUsers(u);
       })
       .finally(() => setChargement(false));
-  }, []);
+  }, [user]);
 
-  if (chargement) {
+  // Garde-fou : utilisateur non authentifié → redirection (pas de spinner infini).
+  useEffect(() => {
+    if (!authLoading && !user) {
+      router.replace("/connexion");
+    }
+  }, [authLoading, user, router]);
+
+  if (authLoading || chargement) {
     return (
       <div className="flex items-center justify-center py-32">
         <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
+  }
+
+  if (!user) {
+    return null;
   }
 
   const experts = favoris

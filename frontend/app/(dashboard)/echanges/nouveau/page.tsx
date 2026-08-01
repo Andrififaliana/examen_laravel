@@ -58,7 +58,7 @@ function NouveauEchangeContent() {
         expertId: expert.id,
         competenceId: Number(competenceId),
         message: message.trim(),
-        dateProposee: dateProposee ? new Date(dateProposee).toISOString() : null,
+        date: dateProposee ? new Date(dateProposee).toISOString() : null,
       });
       router.push("/echanges");
       router.refresh();

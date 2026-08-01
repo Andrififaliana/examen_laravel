@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowRight, Plus, Target } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
-import { getBesoins, getCompetences } from "@/lib/api";
+import { getBesoins } from "@/lib/api";
 import { STATUT_BESOIN_LABELS } from "@/lib/constants";
 import { useAuth } from "@/contexts/auth-context";
-import type { Besoin, Competence } from "@/lib/types";
+import type { Besoin } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 
 const toneStatut: Record<Besoin["statut"], "accent" | "primary" | "muted"> = {
@@ -21,22 +22,23 @@ const toneStatut: Record<Besoin["statut"], "accent" | "primary" | "muted"> = {
 
 export default function BesoinsPage() {
   const { user, loading: authLoading } = useAuth();
+  const router = useRouter();
   const [besoins, setBesoins] = useState<Besoin[]>([]);
-  const [competences, setCompetences] = useState<Competence[]>([]);
   const [chargement, setChargement] = useState(true);
 
   useEffect(() => {
     if (!user) return;
-    Promise.all([getBesoins(), getCompetences()])
-      .then(([b, c]) => {
-        setBesoins(b.filter((x) => x.userId === user.id));
-        setCompetences(c);
-      })
+    getBesoins()
+      .then((b) => setBesoins(b.filter((x) => x.userId === user.id)))
       .finally(() => setChargement(false));
   }, [user]);
 
-  const nomCompetence = (id: number) =>
-    competences.find((c) => c.id === id)?.nom ?? "Compétence";
+  // Garde-fou : utilisateur non authentifié → redirection (pas de spinner infini).
+  useEffect(() => {
+    if (!authLoading && !user) {
+      router.replace("/connexion");
+    }
+  }, [authLoading, user, router]);
 
   if (authLoading || chargement) {
     return (
@@ -44,6 +46,10 @@ export default function BesoinsPage() {
         <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
+  }
+
+  if (!user) {
+    return null;
   }
 
   return (
@@ -79,7 +85,7 @@ export default function BesoinsPage() {
           {besoins.map((b) => (
             <Card key={b.id} hover>
               <CardHeader
-                title={nomCompetence(b.competenceId)}
+                title={b.competenceNom}
                 subtitle={`Créé le ${formatDate(b.creeLe)}`}
                 action={<Badge tone={toneStatut[b.statut]}>{STATUT_BESOIN_LABELS[b.statut]}</Badge>}
               />

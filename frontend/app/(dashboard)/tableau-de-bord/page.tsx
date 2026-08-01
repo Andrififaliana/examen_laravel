@@ -10,6 +10,7 @@ import {
   Star,
   TrendingUp,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/auth-context";
 import { Avatar } from "@/components/ui/avatar";
@@ -31,6 +32,8 @@ export default function TableauDeBordPage() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [chargement, setChargement] = useState(true);
 
+  const router = useRouter();
+
   useEffect(() => {
     if (!user) return;
 
@@ -47,12 +50,23 @@ export default function TableauDeBordPage() {
       .finally(() => setChargement(false));
   }, [user]);
 
-  if (authLoading || chargement || !user) {
+  // Garde-fou : utilisateur non authentifié → redirection (pas de spinner infini).
+  useEffect(() => {
+    if (!authLoading && !user) {
+      router.replace("/connexion");
+    }
+  }, [authLoading, user, router]);
+
+  if (authLoading || chargement) {
     return (
       <div className="flex items-center justify-center py-32">
         <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
+  }
+
+  if (!user) {
+    return null;
   }
 
   const nbOffres = competences.filter((c) => c.type === "offre").length;

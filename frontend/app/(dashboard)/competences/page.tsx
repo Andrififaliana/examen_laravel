@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { CalendarClock, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/auth-context";
@@ -14,6 +15,7 @@ import { formatDate } from "@/lib/utils";
 
 export default function CompetencesPage() {
   const { user, loading: authLoading } = useAuth();
+  const router = useRouter();
   const [competences, setCompetences] = useState<Competence[]>([]);
   const [categories, setCategories] = useState<Categorie[]>([]);
   const [chargement, setChargement] = useState(true);
@@ -45,12 +47,23 @@ export default function CompetencesPage() {
   const nomCategorie = (id: number) =>
     categories.find((c) => c.id === id)?.nom ?? "—";
 
-  if (authLoading || chargement || !user) {
+  // Garde-fou : utilisateur non authentifié → redirection (pas de spinner infini).
+  useEffect(() => {
+    if (!authLoading && !user) {
+      router.replace("/connexion");
+    }
+  }, [authLoading, user, router]);
+
+  if (authLoading || chargement) {
     return (
       <div className="flex items-center justify-center py-32">
         <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
+  }
+
+  if (!user) {
+    return null;
   }
 
   return (

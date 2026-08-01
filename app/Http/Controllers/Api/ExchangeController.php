@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\EchangeResource;
 use App\Models\Exchange;
+use App\Models\Message;
 use Illuminate\Http\Request;
 
 class ExchangeController extends Controller
@@ -17,22 +18,31 @@ class ExchangeController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'demandeurId' => 'required|exists:users,id',
             'expertId' => 'required|exists:users,id',
             'competenceId' => 'required|exists:skills,id',
             'date' => 'nullable|date',
-            'statut' => 'required|in:en_attente,accepte,termine,annule,EN_ATTENTE,ACCEPTE,TERMINE,REFUSE',
+            'message' => 'nullable|string',
+            'statut' => 'sometimes|in:en_attente,accepte,planifie,en_cours,termine,annule,EN_ATTENTE,ACCEPTE,PLANIFIE,EN_COURS,TERMINE,REFUSE,ANNULE',
         ]);
 
-        $statut = EchangeResource::statutFrToBd($request->statut);
+        $statut = EchangeResource::statutFrToBd($request->statut ?? 'en_attente');
 
         $exchange = Exchange::create([
-            'requester_id' => $request->demandeurId,
+            'requester_id' => $request->user()->id,
             'expert_id' => $request->expertId,
             'skill_id' => $request->competenceId,
             'date_echange' => $request->date,
             'statut' => $statut,
         ]);
+
+        if ($request->filled('message')) {
+            Message::create([
+                'sender_id' => $exchange->requester_id,
+                'receiver_id' => $exchange->expert_id,
+                'contenu' => $request->message,
+                'lu' => false,
+            ]);
+        }
 
         return response()->json([
             'message' => 'Échange créé',
@@ -58,7 +68,7 @@ class ExchangeController extends Controller
         }
 
         $request->validate([
-            'statut' => 'required|in:en_attente,accepte,planifie,en_cours,termine,annule,EN_ATTENTE,ACCEPTE,TERMINE,REFUSE',
+            'statut' => 'required|in:en_attente,accepte,planifie,en_cours,termine,annule,EN_ATTENTE,ACCEPTE,PLANIFIE,EN_COURS,TERMINE,REFUSE,ANNULE',
         ]);
 
         $exchange->statut = EchangeResource::statutFrToBd($request->statut);

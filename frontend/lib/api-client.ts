@@ -9,6 +9,19 @@ import { API_URL } from "./config";
 import type { LoginPayload, RegisterPayload, User } from "./types";
 
 /**
+ * Efface toute trace de session côté client (localStorage + cookies token/role).
+ * Centralisé pour éviter les divergences entre le handler 401, la déconnexion
+ * et le catch du contexte d'authentification.
+ */
+export function effacerSession(): void {
+  if (typeof window === "undefined") return;
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+  document.cookie = "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+  document.cookie = "role=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+}
+
+/**
  * Réalise un appel HTTP vers le backend Laravel.
  * Le jeton d'authentification est envoyé via l'en-tête Authorization.
  */
@@ -32,12 +45,14 @@ export async function apiRequest<T>(
     cache: "no-store",
   });
 
-  if (res.status === 401) {
-    if (typeof window !== "undefined") {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-      window.location.href = "/connexion";
-    }
+  // 401 = session expirée uniquement sur une route protégée avec un token présent
+  // (ex. /me, /logout). Sur /login ou /register, un 401 signifie « identifiants
+  // invalides » : on laisse passer dans le bloc ci-dessous pour afficher le message
+  // du serveur — même si un ancien token traîne encore dans le localStorage.
+  const estRouteAuth = path === "/login" || path === "/register";
+  if (res.status === 401 && token && !estRouteAuth) {
+    effacerSession();
+    window.location.href = "/connexion";
     throw new Error("Session expirée");
   }
 
@@ -53,7 +68,26 @@ export async function apiRequest<T>(
   }
 
   if (res.status === 204) return undefined as T;
-  return (await res.json()) as T;
+
+  const body = await res.json();
+
+  // Filet de sécurité contre l'enveloppe Laravel {"data": [...]} : si le
+  // backend renvoie un objet {data: ...} (collection ou ressource simple),
+  // on dé-enveloppe pour que le frontend reçoive toujours le tableau/l'objet
+  // brut attendu — même si withoutWrapping() n'est pas actif côté serveur.
+  if (
+    body &&
+    typeof body === "object" &&
+    !Array.isArray(body) &&
+    "data" in body &&
+    Object.keys(body).every((k) =>
+      ["data", "meta", "links", "jsonapi"].includes(k)
+    )
+  ) {
+    return body.data as T;
+  }
+
+  return body as T;
 }
 
 /* ------------------------------------------------------------------ */
@@ -88,8 +122,5 @@ export async function deconnexion(): Promise<void> {
   } catch {
     /* best effort */
   }
-  localStorage.removeItem("token");
-  localStorage.removeItem("user");
-  document.cookie = "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-  document.cookie = "role=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+  effacerSession();
 }

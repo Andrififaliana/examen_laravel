@@ -2,7 +2,7 @@ import { Star, StarHalf } from "lucide-react";
 import { cn, formatNote } from "@/lib/utils";
 
 interface RatingProps {
-  note: number;
+  note: number | null | undefined;
   nbAvis?: number;
   size?: "sm" | "md" | "lg";
   showValue?: boolean;
@@ -12,10 +12,11 @@ interface RatingProps {
 const sizes = { sm: "size-3.5", md: "size-4", lg: "size-5" };
 
 /** Affichage d'une note avec étoiles */
-export function Rating({ note, nbAvis, size = "md", showValue = true, className }: RatingProps) {
-  const full = Math.floor(note);
-  const hasHalf = note - full >= 0.25 && note - full < 0.75;
-  const halfUp = note - full >= 0.75;
+export function Rating({ note = 0, nbAvis, size = "md", showValue = true, className }: RatingProps) {
+  const noteSafe = typeof note === "number" && Number.isFinite(note) ? note : 0;
+  const full = Math.floor(noteSafe);
+  const hasHalf = noteSafe - full >= 0.25 && noteSafe - full < 0.75;
+  const halfUp = noteSafe - full >= 0.75;
 
   return (
     <span className={cn("inline-flex items-center gap-1", className)}>
@@ -28,7 +29,7 @@ export function Rating({ note, nbAvis, size = "md", showValue = true, className 
         })}
       </span>
       {showValue && (
-        <span className="text-sm font-semibold text-text">{formatNote(note)}</span>
+        <span className="text-sm font-semibold text-text">{formatNote(noteSafe)}</span>
       )}
       {nbAvis !== undefined && (
         <span className="text-xs text-muted">({nbAvis} avis)</span>

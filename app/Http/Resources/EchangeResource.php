@@ -13,8 +13,10 @@ class EchangeResource extends JsonResource
         return match ($statut) {
             'EN_ATTENTE' => 'en_attente',
             'ACCEPTE' => 'accepte',
+            'PLANIFIE' => 'planifie',
+            'EN_COURS' => 'en_cours',
             'TERMINE' => 'termine',
-            'REFUSE' => 'annule',
+            'ANNULE', 'REFUSE' => 'annule',
             default => 'en_attente',
         };
     }
@@ -24,9 +26,12 @@ class EchangeResource extends JsonResource
     {
         return match ($statut) {
             'en_attente' => 'EN_ATTENTE',
-            'accepte', 'planifie', 'en_cours' => 'ACCEPTE',
+            'accepte' => 'ACCEPTE',
+            'planifie' => 'PLANIFIE',
+            'en_cours' => 'EN_COURS',
             'termine' => 'TERMINE',
-            'annule', 'refuse' => 'REFUSE',
+            'annule' => 'ANNULE',
+            'refuse' => 'REFUSE',
             default => $statut,
         };
     }

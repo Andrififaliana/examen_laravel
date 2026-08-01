@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Send, MessageSquare } from "lucide-react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
@@ -13,7 +13,8 @@ import type { Echange, Message } from "@/lib/types";
 import { cn, formatDate, formatDateHeure } from "@/lib/utils";
 
 function MessagesContent() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const echangeParam = searchParams.get("echange");
 
@@ -89,12 +90,23 @@ function MessagesContent() {
     }
   }
 
-  if (chargement) {
+  // Garde-fou : utilisateur non authentifié → redirection (pas de spinner infini).
+  useEffect(() => {
+    if (!authLoading && !user) {
+      router.replace("/connexion");
+    }
+  }, [authLoading, user, router]);
+
+  if (authLoading || chargement) {
     return (
       <div className="flex items-center justify-center py-32">
         <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
+  }
+
+  if (!user) {
+    return null;
   }
 
   return (

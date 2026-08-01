@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "@/components/ui/logo";
+import { Avatar } from "@/components/ui/avatar";
+import { useAuth } from "@/contexts/auth-context";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -14,6 +16,7 @@ const NAV_LINKS = [
 
 export function PublicHeader() {
   const [open, setOpen] = useState(false);
+  const { user, loading } = useAuth();
 
   return (
     <header className="sticky top-0 z-40 bg-bg-light/85 backdrop-blur-md border-b border-border/60">
@@ -35,12 +38,32 @@ export function PublicHeader() {
         </nav>
 
         <div className="hidden md:flex items-center gap-2">
-          <Link href="/connexion" className="btn-ghost">
-            Connexion
-          </Link>
-          <Link href="/inscription" className="btn-primary">
-            Créer un compte
-          </Link>
+          {loading ? (
+            <span className="size-9 rounded-full bg-soft animate-pulse" aria-hidden />
+          ) : user ? (
+            <Link
+              href="/tableau-de-bord"
+              className="btn-primary inline-flex items-center gap-2"
+            >
+              <Avatar
+                nom={user.nom}
+                prenom={user.prenom}
+                id={user.id}
+                photo={user.photo}
+                size="sm"
+              />
+              Mon espace
+            </Link>
+          ) : (
+            <>
+              <Link href="/connexion" className="btn-ghost">
+                Connexion
+              </Link>
+              <Link href="/inscription" className="btn-primary">
+                Créer un compte
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -74,12 +97,32 @@ export function PublicHeader() {
             </Link>
           ))}
           <div className="flex flex-col gap-2 mt-3">
-            <Link href="/connexion" className="btn-outline text-center">
-              Connexion
-            </Link>
-            <Link href="/inscription" className="btn-primary text-center">
-              Créer un compte
-            </Link>
+            {user ? (
+              <Link
+                href="/tableau-de-bord"
+                onClick={() => setOpen(false)}
+                className="btn-primary text-center"
+              >
+                Mon espace
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/connexion"
+                  onClick={() => setOpen(false)}
+                  className="btn-outline text-center"
+                >
+                  Connexion
+                </Link>
+                <Link
+                  href="/inscription"
+                  onClick={() => setOpen(false)}
+                  className="btn-primary text-center"
+                >
+                  Créer un compte
+                </Link>
+              </>
+            )}
           </div>
         </nav>
       </div>

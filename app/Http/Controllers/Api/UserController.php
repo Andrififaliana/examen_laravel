@@ -13,7 +13,12 @@ class UserController extends Controller
     /** Liste de tous les utilisateurs. */
     public function index()
     {
-        return UserResource::collection(User::all());
+        $users = User::all();
+        // Pré-charge en masse les agrégats (note moyenne, nb d'avis, nb
+        // d'échanges) : élimine le N+1 de cette route (34 requêtes → 3).
+        User::prechargeAgregats($users);
+
+        return UserResource::collection($users);
     }
 
     /** Profil public enrichi (compétences, besoins, avis reçus). */

@@ -34,4 +34,10 @@ class Skill extends Model
     {
         return $this->belongsTo(Category::class);
     }
+
+    /** Besoins d'apprentissage qui visent cette compétence. */
+    public function besoins()
+    {
+        return $this->hasMany(LearningNeed::class, 'skill_id');
+    }
 }

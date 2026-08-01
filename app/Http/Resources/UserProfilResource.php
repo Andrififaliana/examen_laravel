@@ -14,7 +14,8 @@ class UserProfilResource extends UserResource
         $data = parent::toArray($request);
 
         $data['competences'] = CompetenceResource::collection($this->competences()->get());
-        $data['besoins'] = BesoinResource::collection($this->besoins()->get());
+        // eager loading skill : chaque besoin embarque sa compétence (competenceNom).
+        $data['besoins'] = BesoinResource::collection($this->besoins()->with('skill')->get());
         $data['avisRecus'] = AvisResource::collection($this->avisRecus());
 
         return $data;

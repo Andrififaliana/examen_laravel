@@ -1,6 +1,4 @@
-import Link from "next/link";
 import {
-  ArrowRight,
   CalendarCheck,
   GraduationCap,
   MessageSquare,
@@ -13,6 +11,7 @@ import {
 import { PublicHeader } from "@/components/layout/public-header";
 import { Footer } from "@/components/layout/footer";
 import { Avatar } from "@/components/ui/avatar";
+import { CtaHero, CtaBas } from "@/components/home/ctas";
 
 const FONCTIONNALITES = [
   {
@@ -139,16 +138,7 @@ export default function Home() {
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 animate-fade-in animation-delay-300">
-            <Link
-              href="/recherche"
-              className="btn-accent text-base px-7 py-3 inline-flex items-center gap-2"
-            >
-              Explorer les compétences
-              <ArrowRight className="size-4" />
-            </Link>
-            <Link href="/inscription" className="btn-outline text-base px-7 py-3">
-              Rejoindre la communauté
-            </Link>
+            <CtaHero avecFleche />
           </div>
 
           {/* Barre de recherche */}
@@ -302,13 +292,8 @@ export default function Home() {
                 Rejoignez la communauté et commencez à enseigner ce que vous
                 maîtrisez, dès aujourd'hui.
               </p>
-              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <Link href="/inscription" className="btn-accent text-base px-7 py-3">
-                  Créer mon compte gratuitement
-                </Link>
-                <Link href="/recherche" className="btn-outline text-base px-7 py-3">
-                  Parcourir sans compte
-                </Link>
+              <div className="mt-8">
+                <CtaBas />
               </div>
             </div>
           </div>

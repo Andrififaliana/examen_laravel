@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { Camera, Check } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
@@ -10,7 +11,7 @@ import { getDisponibilites } from "@/lib/api";
 import { JOURS_SEMAINE } from "@/lib/constants";
 import { useAuth } from "@/contexts/auth-context";
 import type { Disponibilite } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { cn, formatNote } from "@/lib/utils";
 
 const INTERETS_SUGGERES = [
   "Laravel", "PHP", "JavaScript", "React", "Design", "Photoshop",
@@ -20,6 +21,7 @@ const INTERETS_SUGGERES = [
 
 export default function ProfilPage() {
   const { user: authUser, setUser: setAuthUser, loading: authLoading } = useAuth();
+  const router = useRouter();
   const [disponibilites, setDisponibilites] = useState<Disponibilite[]>([]);
   const [form, setForm] = useState({
     nom: "",
@@ -40,7 +42,7 @@ export default function ProfilPage() {
     setForm({
       nom: authUser.nom,
       prenom: authUser.prenom,
-      biographie: authUser.biographie,
+      biographie: authUser.biographie ?? "",
       localisation: authUser.localisation ?? "",
       email: authUser.email,
     });
@@ -79,12 +81,23 @@ export default function ProfilPage() {
     setSauvegarde(false);
   }
 
-  if (authLoading || chargement || !authUser) {
+  // Garde-fou : utilisateur non authentifié → redirection (pas de spinner infini).
+  useEffect(() => {
+    if (!authLoading && !authUser) {
+      router.replace("/connexion");
+    }
+  }, [authLoading, authUser, router]);
+
+  if (authLoading || chargement) {
     return (
       <div className="flex items-center justify-center py-32">
         <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
+  }
+
+  if (!authUser) {
+    return null;
   }
 
   return (
@@ -114,7 +127,7 @@ export default function ProfilPage() {
           </p>
           <p className="text-sm text-muted mt-1">
             {authUser.noteMoyenne > 0
-              ? `${authUser.noteMoyenne.toLocaleString("fr-FR", { minimumFractionDigits: 1 })}/5 · ${authUser.nbAvis} avis · ${authUser.nbEchanges} échanges`
+              ? `${formatNote(authUser.noteMoyenne)}/5 · ${authUser.nbAvis} avis · ${authUser.nbEchanges} échanges`
               : "Nouveau membre"}
           </p>
           <p className="text-xs text-muted mt-0.5">{authUser.email}</p>

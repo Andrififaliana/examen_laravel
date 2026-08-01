@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { CalendarCheck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
@@ -26,6 +27,7 @@ const ONGLETS: { valeur: Onglet; label: string }[] = [
 
 export default function EchangesPage() {
   const { user, loading: authLoading } = useAuth();
+  const router = useRouter();
   const [echanges, setEchanges] = useState<Echange[]>([]);
   const [onglet, setOnglet] = useState<Onglet>("tous");
   const [chargement, setChargement] = useState(true);
@@ -55,12 +57,23 @@ export default function EchangesPage() {
     photo: null,
   });
 
+  // Garde-fou : utilisateur non authentifié → redirection (pas de spinner infini).
+  useEffect(() => {
+    if (!authLoading && !user) {
+      router.replace("/connexion");
+    }
+  }, [authLoading, user, router]);
+
   if (authLoading || chargement) {
     return (
       <div className="flex items-center justify-center py-32">
         <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
+  }
+
+  if (!user) {
+    return null;
   }
 
   return (

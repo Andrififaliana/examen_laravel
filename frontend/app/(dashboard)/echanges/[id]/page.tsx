@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import {
   CalendarCheck,
   CalendarX2,
@@ -37,7 +37,8 @@ import type { Echange, PublicationGalerie } from "@/lib/types";
 import { cn, formatDate, tempsRelatif } from "@/lib/utils";
 
 export default function EchangeDetailPage() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
+  const router = useRouter();
   const params = useParams<{ id: string }>();
   const id = Number(params.id);
 
@@ -57,6 +58,7 @@ export default function EchangeDetailPage() {
     // NB : en mode démo le mock ne peut pas échouer ; si un des 4 appels
     // échouait sur le backend réel, l'échange serait considéré introuvable
     // (comportement acceptable pour la démo).
+    if (!user) return;
     Promise.all([
       getEchange(id),
       getMessages(id),
@@ -104,12 +106,23 @@ export default function EchangeDetailPage() {
     [id]
   );
 
-  if (chargement) {
+  // Garde-fou : utilisateur non authentifié → redirection (pas de spinner infini).
+  useEffect(() => {
+    if (!authLoading && !user) {
+      router.replace("/connexion");
+    }
+  }, [authLoading, user, router]);
+
+  if (authLoading || chargement) {
     return (
       <div className="flex items-center justify-center py-32">
         <span className="size-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
+  }
+
+  if (!user) {
+    return null;
   }
 
   // Garde-fou : échange inexistant (ex : lien direct vers un mauvais id)
@@ -395,6 +408,16 @@ export default function EchangeDetailPage() {
                   {nbMessages}
                 </span>
               </Link>
+              {echange.statut === "accepte" && (
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  disabled={action}
+                  onClick={() => changerStatut("planifie")}
+                >
+                  Planifier l'échange
+                </Button>
+              )}
               {echange.statut === "planifie" && (
                 <Button
                   variant="outline"

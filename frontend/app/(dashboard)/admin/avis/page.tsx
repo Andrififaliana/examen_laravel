@@ -124,6 +124,7 @@ export default function AdminAvisPage() {
           </div>
         )}
       </Modal>
+      </div>
     </AdminGuard>
   );
 }

@@ -82,6 +82,8 @@ export interface Besoin {
   id: number;
   userId: number;
   competenceId: number;
+  /** Nom de la compétence visée (jointure côté serveur via learning_needs.skill_id). */
+  competenceNom: string;
   objectif: string;
   niveauActuel: Niveau;
   niveauSouhaite: Niveau;

@@ -9,7 +9,7 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { Rating } from "@/components/ui/rating";
 import { getProfilPublic } from "@/lib/api";
 import { STATUT_BESOIN_LABELS } from "@/lib/constants";
-import { nomComplet, tempsRelatif } from "@/lib/utils";
+import { formatNote, nomComplet, tempsRelatif } from "@/lib/utils";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -50,7 +50,7 @@ export default async function ProfilPublicPage({ params }: PageProps) {
                 )}
                 <span className="inline-flex items-center gap-1">
                   <Star className="size-4 text-accent" />
-                  {profil.noteMoyenne.toLocaleString("fr-FR", { minimumFractionDigits: 1 })}/5
+                  {formatNote(profil.noteMoyenne)}/5
                 </span>
                 <span>· {profil.nbAvis} avis</span>
                 <span>· {profil.nbEchanges} échanges</span>
@@ -157,12 +157,12 @@ export default async function ProfilPublicPage({ params }: PageProps) {
               <div className="flex items-center justify-between">
                 <Rating note={profil.noteMoyenne} size="lg" />
                 <span className="font-display text-3xl font-bold">
-                  {profil.noteMoyenne.toLocaleString("fr-FR", { minimumFractionDigits: 1 })}
+                  {formatNote(profil.noteMoyenne)}
                 </span>
               </div>
               <div className="mt-5 space-y-3">
                 {[
-                  { icon: Star, label: "Note moyenne", valeur: `${profil.noteMoyenne.toLocaleString("fr-FR", { minimumFractionDigits: 1 })} / 5` },
+                  { icon: Star, label: "Note moyenne", valeur: `${formatNote(profil.noteMoyenne)} / 5` },
                   { icon: MessageSquare, label: "Avis reçus", valeur: String(profil.nbAvis) },
                   { icon: CalendarCheck, label: "Échanges terminés", valeur: String(profil.nbEchanges) },
                 ].map((s) => (
@@ -182,7 +182,7 @@ export default async function ProfilPublicPage({ params }: PageProps) {
                     <div key={b.id} className="p-3 rounded-xl bg-bg-light border border-border/60">
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-sm font-semibold text-text">
-                          {profil.competences.find((c) => c.id === b.competenceId)?.nom ?? "Compétence"}
+                          {b.competenceNom}
                         </p>
                         <Badge tone="accent">{STATUT_BESOIN_LABELS[b.statut]}</Badge>
                       </div>

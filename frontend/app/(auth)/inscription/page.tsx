@@ -6,6 +6,7 @@ import { Eye, EyeOff, Lock, Mail, User } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
+import { useAuth } from "@/contexts/auth-context";
 import { inscription } from "@/lib/api-client";
 
 function setCookie(name: string, value: string, days: number) {
@@ -15,6 +16,7 @@ function setCookie(name: string, value: string, days: number) {
 
 export default function InscriptionPage() {
   const router = useRouter();
+  const { setUser } = useAuth();
   const [form, setForm] = useState({
     nom: "",
     prenom: "",
@@ -54,6 +56,9 @@ export default function InscriptionPage() {
       localStorage.setItem("user", JSON.stringify(resultat.user));
       setCookie("token", resultat.token, 7);
       setCookie("role", resultat.user.role, 7);
+      // Hydrate le contexte immédiatement (le layout racine persiste entre
+      // les navigations : sans setUser, le header resterait déconnecté).
+      setUser(resultat.user);
       router.push("/tableau-de-bord");
       router.refresh();
     } catch (err) {
