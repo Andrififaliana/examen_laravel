@@ -6,7 +6,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Field, Input, Textarea } from "@/components/ui/input";
-import { getDisponibilites, getUtilisateurCourant } from "@/lib/api";
+import { getDisponibilites } from "@/lib/api";
 import { JOURS_SEMAINE } from "@/lib/constants";
 import { UTILISATEUR_DEMO_ID, usersMock } from "@/lib/mock-data";
 import type { Disponibilite, User } from "@/lib/types";
@@ -53,11 +53,8 @@ export default function ProfilPage() {
     });
     setInterets(utilisateur.centresInteret);
 
-    Promise.all([
-      getUtilisateurCourant(),
-      getDisponibilites(utilisateur.id),
-    ])
-      .then(([, d]) => setDisponibilites(d))
+    getDisponibilites(utilisateur.id)
+      .then(setDisponibilites)
       .finally(() => setChargement(false));
   }, []);
 
@@ -71,6 +68,8 @@ export default function ProfilPage() {
     setDisponibilites((prev) => {
       const existe = prev.find((d) => d.jour === jour);
       if (existe) return prev.filter((d) => d.jour !== jour);
+      // Créneau par défaut de la démo ; avec Laravel, l'utilisateur
+      // choisirait ses propres créneaux horaires.
       return [...prev, { id: Date.now(), userId: user?.id ?? 1, jour, creneaux: ["18:00 - 21:00"] }];
     });
   }
@@ -173,6 +172,7 @@ export default function ProfilPage() {
           />
           <Textarea
             rows={5}
+            maxLength={500}
             value={form.biographie}
             onChange={(e) => setForm({ ...form, biographie: e.target.value })}
             placeholder="Développeur passionné, j'aime transmettre mes connaissances…"
