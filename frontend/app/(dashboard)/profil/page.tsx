@@ -44,7 +44,6 @@ export default function ProfilPage() {
       localisation: authUser.localisation ?? "",
       email: authUser.email,
     });
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setInterets(authUser.centresInteret);
 
     getDisponibilites(authUser.id)

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('message')->nullable();
             $table->date('date_proposee')->nullable();
             $table->string('statut')->default('en_attente');
-            $table->timestamp('created_at')->default(DB::raw('CURRENT_TIMESTAMP'));
+            $table->timestamp('created_at')->useCurrent();
         });
     }
 
