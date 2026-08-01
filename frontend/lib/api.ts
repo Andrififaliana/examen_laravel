@@ -59,7 +59,7 @@ export async function creerCompetence(
     const { competencesMock } = await import("./mock-data");
     const nouvelle: Competence = {
       ...data,
-      id: 99,
+      id: Date.now(),
       creeLe: new Date().toISOString(),
     };
     competencesMock.unshift(nouvelle);

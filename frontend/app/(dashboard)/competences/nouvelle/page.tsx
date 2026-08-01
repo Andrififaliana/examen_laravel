@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Field, Input, Select, Textarea } from "@/components/ui/input";
 import { creerCompetence, getCategories } from "@/lib/api";
 import { NIVEAUX } from "@/lib/constants";
+import { UTILISATEUR_DEMO_ID } from "@/lib/mock-data";
 import type { Categorie, Niveau, TypeCompetence } from "@/lib/types";
 
 export default function NouvelleCompetencePage() {
@@ -44,9 +45,15 @@ export default function NouvelleCompetencePage() {
 
     setChargement(true);
     try {
-      const { UTILISATEUR_DEMO_ID } = await import("@/lib/mock-data");
       const raw = localStorage.getItem("user");
-      const utilisateur = raw ? (JSON.parse(raw) as { id: number }) : null;
+      let utilisateur: { id: number } | null = null;
+      if (raw) {
+        try {
+          utilisateur = JSON.parse(raw) as { id: number };
+        } catch {
+          /* données corrompues */
+        }
+      }
       await creerCompetence({
         userId: utilisateur?.id ?? UTILISATEUR_DEMO_ID,
         categorieId: Number(form.categorieId),
