@@ -44,9 +44,11 @@ export function PublicHeader() {
         </div>
 
         <button
-          className="md:hidden p-2 rounded-lg text-text hover:bg-soft transition-colors cursor-pointer"
+          className="md:hidden p-2 rounded-lg text-text hover:bg-soft transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
           onClick={() => setOpen(!open)}
-          aria-label="Ouvrir le menu"
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={open}
+          aria-controls="menu-mobile"
         >
           {open ? <X className="size-6" /> : <Menu className="size-6" />}
         </button>
@@ -54,6 +56,7 @@ export function PublicHeader() {
 
       {/* Menu mobile */}
       <div
+        id="menu-mobile"
         className={cn(
           "md:hidden overflow-hidden transition-all duration-300 bg-bg-light border-b border-border/60",
           open ? "max-h-[24rem]" : "max-h-0 border-b-0"

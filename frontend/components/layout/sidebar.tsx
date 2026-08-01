@@ -57,6 +57,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         key={href}
         href={href}
         onClick={onClose}
+        aria-current={actif ? "page" : undefined}
         className={cn(actif ? "sidebar-link-active" : "sidebar-link")}
       >
         <Icon className="size-5 shrink-0" />
@@ -82,6 +83,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
       )}
 
       <aside
+        id="sidebar"
         className={cn(
           "fixed lg:sticky top-0 z-40 h-screen w-64 bg-bg-light border-r border-border/60",
           "flex flex-col shrink-0 transition-transform duration-300 lg:translate-x-0",
@@ -106,22 +108,6 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           {LIENS_COMPTE.map((l) => renderLink(l.href, l.label, l.icon))}
         </nav>
 
-        <div className="p-4 border-t border-border/60">
-          <div className="card p-4 bg-primary text-white border-0">
-            <p className="font-display text-sm font-bold">Profil complet ?</p>
-            <p className="text-xs text-slate-300 mt-1">
-              Ajoutez une biographie et vos compétences pour être trouvé plus
-              facilement.
-            </p>
-            <Link
-              href="/profil"
-              onClick={onClose}
-              className="mt-3 inline-block text-xs font-bold text-accent hover:underline"
-            >
-              Compléter mon profil →
-            </Link>
-          </div>
-        </div>
       </aside>
     </>
   );

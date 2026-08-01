@@ -9,9 +9,10 @@ import type { User } from "@/lib/types";
 
 interface TopbarProps {
   onMenuClick: () => void;
+  menuOuvert?: boolean;
 }
 
-export function Topbar({ onMenuClick }: TopbarProps) {
+export function Topbar({ onMenuClick, menuOuvert = false }: TopbarProps) {
   const [user, setUser] = useState<User | null>(null);
   const [nonLues, setNonLues] = useState(0);
 
@@ -38,8 +39,10 @@ export function Topbar({ onMenuClick }: TopbarProps) {
       <div className="flex items-center gap-3 px-4 sm:px-6 h-16">
         <button
           onClick={onMenuClick}
-          className="lg:hidden p-2 rounded-lg text-muted hover:bg-soft hover:text-text transition-colors cursor-pointer"
-          aria-label="Ouvrir le menu"
+          className="lg:hidden p-2 rounded-lg text-muted hover:bg-soft hover:text-text transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+          aria-label={menuOuvert ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={menuOuvert}
+          aria-controls="sidebar"
         >
           <Menu className="size-5" />
         </button>
