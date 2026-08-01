@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -31,7 +32,7 @@ class AuthController extends Controller
         return response()->json([
             'message' => 'Utilisateur créé',
             'token' => $token,
-            'user' => $user,
+            'user' => new UserResource($user),
         ], 201);
     }
 
@@ -55,13 +56,13 @@ class AuthController extends Controller
         return response()->json([
             'message' => 'Connexion réussie',
             'token' => $token,
-            'user' => $user,
+            'user' => new UserResource($user),
         ]);
     }
 
     public function me(Request $request)
     {
-        return $request->user();
+        return new UserResource($request->user());
     }
 
     public function logout(Request $request)

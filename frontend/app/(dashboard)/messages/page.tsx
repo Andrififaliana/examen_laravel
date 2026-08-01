@@ -136,7 +136,7 @@ function MessagesContent() {
                     />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-semibold text-text truncate">
-                        {nomComplet(autreParticipant)}
+                        {autreParticipant.nom} {autreParticipant.prenom}
                       </p>
                       <p className="text-xs text-muted truncate">
                         Échange #{e.id} · {formatDate(e.date)}
@@ -170,7 +170,7 @@ function MessagesContent() {
                 />
                 <div className="min-w-0">
                   <p className="text-sm font-bold text-text">
-                    {nomComplet(autre(echangeCourant))}
+                    {autre(echangeCourant).nom} {autre(echangeCourant).prenom}
                   </p>
                   <p className="text-xs text-muted">
                     Échange #{echangeCourant.id}

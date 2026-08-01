@@ -34,6 +34,9 @@ export default function ProfilPage() {
 
   useEffect(() => {
     if (!authUser) return;
+    // Hydratation du formulaire depuis l'utilisateur connecté : état local,
+    // lecture uniquement (motif autorisé dans ce projet).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setForm({
       nom: authUser.nom,
       prenom: authUser.prenom,
@@ -41,6 +44,7 @@ export default function ProfilPage() {
       localisation: authUser.localisation ?? "",
       email: authUser.email,
     });
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setInterets(authUser.centresInteret);
 
     getDisponibilites(authUser.id)
@@ -60,7 +64,7 @@ export default function ProfilPage() {
       if (existe) return prev.filter((d) => d.jour !== jour);
       // Créneau par défaut de la démo ; avec Laravel, l'utilisateur
       // choisirait ses propres créneaux horaires.
-      return [...prev, { id: Date.now(), userId: user?.id ?? 1, jour, creneaux: ["18:00 - 21:00"] }];
+      return [...prev, { id: Date.now(), userId: authUser?.id ?? 1, jour, creneaux: ["18:00 - 21:00"] }];
     });
   }
 

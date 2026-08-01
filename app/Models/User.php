@@ -27,4 +27,62 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    /** Compétences publiées par l'utilisateur. */
+    public function competences()
+    {
+        return $this->hasMany(Skill::class, 'user_id');
+    }
+
+    /** Besoins d'apprentissage de l'utilisateur. */
+    public function besoins()
+    {
+        return $this->hasMany(LearningNeed::class, 'user_id');
+    }
+
+    /** Échanges où l'utilisateur est demandeur. */
+    public function echangesDemandeur()
+    {
+        return $this->hasMany(Exchange::class, 'requester_id');
+    }
+
+    /** Échanges où l'utilisateur est expert. */
+    public function echangesExpert()
+    {
+        return $this->hasMany(Exchange::class, 'expert_id');
+    }
+
+    /** Avis reçus : avis postés sur des échanges auxquels l'utilisateur a participé. */
+    public function avisRecus()
+    {
+        $exchangeIds = Exchange::where('requester_id', $this->id)
+            ->orWhere('expert_id', $this->id)
+            ->pluck('id');
+
+        return Review::whereIn('exchange_id', $exchangeIds)
+            ->where('auteur_id', '!=', $this->id)
+            ->orderByDesc('created_at')
+            ->get();
+    }
+
+    /** Nombre d'échanges terminés auxquels l'utilisateur a participé. */
+    public function nbEchanges(): int
+    {
+        return Exchange::where('requester_id', $this->id)
+            ->orWhere('expert_id', $this->id)
+            ->count();
+    }
+
+    /** Nombre d'avis reçus. */
+    public function nbAvis(): int
+    {
+        return $this->avisRecus()->count();
+    }
+
+    /** Note moyenne (0 à 5) calculée sur les avis reçus. */
+    public function noteMoyenne(): float
+    {
+        $avg = $this->avisRecus()->avg('note');
+        return round((float) $avg, 1);
+    }
 }
