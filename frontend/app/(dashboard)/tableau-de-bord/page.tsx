@@ -5,16 +5,14 @@ import {
   ArrowRight,
   CalendarCheck,
   FolderKanban,
-  Hand,
   MessageSquare,
   Plus,
   Star,
-  Target,
   TrendingUp,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import { BadgeNiveau, BadgeStatut } from "@/components/ui/badge";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Rating } from "@/components/ui/rating";
 import { StatCard } from "@/components/ui/stat-card";
@@ -80,28 +78,22 @@ export default function TableauDeBordPage() {
   const echangesAVenir = echanges.filter((e) =>
     ["en_attente", "accepte", "planifie"].includes(e.statut)
   );
-  const nomUtilisateur = `${user.prenom} ${user.nom}`;
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-10 animate-fade-in">
       {/* En-tête */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="page-title">
-            Bonjour {user.prenom} <Hand className="size-7 inline" />
-          </h1>
-          <p className="text-muted mt-1">
-            Voici un aperçu de votre activité sur Zarao.
-          </p>
+          <h1 className="page-title">Tableau de bord</h1>
         </div>
         <Link href="/competences/nouvelle" className="btn-accent inline-flex items-center gap-2">
           <Plus className="size-4" />
-          Publier une compétence
+          Nouvelle compétence
         </Link>
       </div>
 
       {/* Statistiques */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-8">
         <StatCard
           icon={FolderKanban}
           label="Compétences"
@@ -113,41 +105,38 @@ export default function TableauDeBordPage() {
           label="Échanges"
           value={echanges.length}
           sub={`${echangesAVenir.length} à venir`}
-          tone="accent"
         />
         <StatCard
           icon={Star}
           label="Note moyenne"
           value={formatNote(user.noteMoyenne)}
           sub={`${user.nbAvis} avis reçus`}
-          tone="success"
         />
         <StatCard
           icon={TrendingUp}
-          label="Échanges terminés"
+          label="Terminés"
           value={user.nbEchanges}
           sub={`Membre depuis ${new Date(user.creeLe).getFullYear()}`}
         />
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">
-        {/* Colonne principale : prochains échanges + compétences */}
+        {/* Colonne principale */}
         <div className="lg:col-span-2 space-y-6">
           {/* Prochains échanges */}
           <Card>
             <CardHeader
-              title="Prochains échanges"
-              subtitle="Vos sessions à venir et en cours"
+              title="Échanges à venir"
               action={
-                <Link href="/echanges" className="text-sm font-semibold text-primary hover:text-accent inline-flex items-center gap-1">
+                <Link href="/echanges" className="text-sm font-semibold text-muted hover:text-text inline-flex items-center gap-1 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent/60 rounded-lg">
                   Tout voir <ArrowRight className="size-4" />
                 </Link>
               }
             />
-            <div className="space-y-3">
+            <div className="space-y-1">
               {echangesAVenir.length === 0 ? (
-                <p className="text-sm text-muted py-4 text-center">
-                  Aucun échange planifié pour le moment.
+                <p className="text-sm text-muted py-6 text-center">
+                  Aucun échange planifié.
                 </p>
               ) : (
                 echangesAVenir.map((e) => {
@@ -156,7 +145,7 @@ export default function TableauDeBordPage() {
                     <Link
                       key={e.id}
                       href={`/echanges/${e.id}`}
-                      className="flex items-center gap-3 p-3 rounded-xl hover:bg-soft transition-colors"
+                      className="flex items-center gap-3 p-3 rounded-xl hover:bg-soft transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                     >
                       <Avatar nom={expert.nom} prenom={expert.prenom} id={expert.id} size="md" />
                       <div className="flex-1 min-w-0">
@@ -167,7 +156,7 @@ export default function TableauDeBordPage() {
                           {formatDate(e.date)} · {e.heure}
                         </p>
                       </div>
-                      <Badge tone="primary">{STATUT_ECHANGE_LABELS[e.statut]}</Badge>
+                      <BadgeStatut statut={e.statut} label={STATUT_ECHANGE_LABELS[e.statut]} />
                     </Link>
                   );
                 })
@@ -175,36 +164,35 @@ export default function TableauDeBordPage() {
             </div>
           </Card>
 
-          {/* Mes compétences */}
+          {/* Compétences */}
           <Card>
             <CardHeader
               title="Mes compétences"
-              subtitle="Ce que vous enseignez et apprenez"
               action={
-                <Link href="/competences" className="text-sm font-semibold text-primary hover:text-accent inline-flex items-center gap-1">
+                <Link href="/competences" className="text-sm font-semibold text-muted hover:text-text inline-flex items-center gap-1 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent/60 rounded-lg">
                   Gérer <ArrowRight className="size-4" />
                 </Link>
               }
             />
-            <div className="grid sm:grid-cols-2 gap-3">
+            <div className="space-y-1">
               {competences.slice(0, 4).map((c) => (
-                <div key={c.id} className="flex items-center gap-3 p-3 rounded-xl border border-border/60 bg-bg-light">
+                <div key={c.id} className="flex items-center justify-between gap-3 p-3 rounded-xl hover:bg-soft transition-colors">
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-text truncate">{c.nom}</p>
                     <p className="text-xs text-muted">{TYPE_COMPETENCE_LABELS[c.type]}</p>
                   </div>
-                  <Badge tone={c.type === "offre" ? "primary" : "accent"}>{c.niveau}</Badge>
+                  <BadgeNiveau niveau={c.niveau} />
                 </div>
               ))}
             </div>
           </Card>
         </div>
 
-        {/* Colonne latérale : notifications + profil */}
+        {/* Colonne latérale */}
         <div className="space-y-6">
-          {/* Carte profil */}
-          <Card className="bg-primary text-white border-0">
-            <div className="flex items-center gap-4">
+          {/* Profil */}
+          <Card>
+            <div className="flex items-center gap-3">
               <Avatar
                 nom={user.nom}
                 prenom={user.prenom}
@@ -212,40 +200,37 @@ export default function TableauDeBordPage() {
                 photo={user.photo}
                 size="lg"
               />
-              <div>
-                <p className="font-display text-lg font-bold">{nomUtilisateur}</p>
-                <p className="text-sm text-slate-300">{user.localisation ?? "Localisation non renseignée"}</p>
+              <div className="min-w-0">
+                <p className="font-display text-sm font-bold text-text truncate">{nomComplet(user)}</p>
+                <p className="text-xs text-muted truncate">{user.localisation ?? "Localisation non renseignée"}</p>
               </div>
             </div>
-            <div className="mt-4 flex items-center justify-between">
+            <div className="mt-3 pt-3 border-t border-border/60">
               <Rating note={user.noteMoyenne} nbAvis={user.nbAvis} />
-              <Link
-                href="/profil"
-                className="text-xs font-bold text-accent hover:underline"
-              >
-                Modifier
-              </Link>
             </div>
-            <div className="mt-4 pt-4 border-t border-white/10">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                Centres d'intérêt
-              </p>
+            <div className="mt-3 pt-3 border-t border-border/60">
               <div className="flex flex-wrap gap-1.5">
                 {user.centresInteret.map((c) => (
-                  <span key={c} className="px-2.5 py-1 rounded-full bg-white/10 text-xs font-medium">
+                  <span key={c} className="px-2 py-0.5 rounded-full bg-soft text-xs text-muted font-medium">
                     {c}
                   </span>
                 ))}
               </div>
             </div>
+            <Link
+              href="/profil"
+              className="mt-3 block text-center text-xs font-semibold text-muted hover:text-text transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent/60 rounded-lg py-1"
+            >
+              Modifier le profil
+            </Link>
           </Card>
 
-          {/* Notifications récentes */}
+          {/* Notifications */}
           <Card>
             <CardHeader
               title="Notifications"
               action={
-                <Link href="/notifications" className="text-sm font-semibold text-primary hover:text-accent inline-flex items-center gap-1">
+                <Link href="/notifications" className="text-sm font-semibold text-muted hover:text-text inline-flex items-center gap-1 transition-colors">
                   Tout voir <ArrowRight className="size-4" />
                 </Link>
               }
@@ -253,9 +238,7 @@ export default function TableauDeBordPage() {
             <div className="space-y-3">
               {notifications.slice(0, 3).map((n) => (
                 <div key={n.id} className="flex gap-3">
-                  <div className="size-8 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0 mt-0.5">
-                    <MessageSquare className="size-4" />
-                  </div>
+                  <MessageSquare className="size-4 text-muted shrink-0 mt-0.5" />
                   <div className="min-w-0">
                     <p className="text-sm text-text leading-snug">{n.message}</p>
                     <p className="text-xs text-muted mt-0.5">{tempsRelatif(n.creeLe)}</p>
@@ -265,27 +248,20 @@ export default function TableauDeBordPage() {
             </div>
           </Card>
 
-          {/* CTA besoin */}
-          <Card className="border-dashed border-2 border-primary/20 bg-primary/5">
-            <div className="flex items-start gap-3">
-              <div className="size-10 rounded-xl bg-accent/15 text-accent flex items-center justify-center shrink-0">
-                <Target className="size-5" />
-              </div>
-              <div>
-                <p className="font-display text-sm font-bold text-text">
-                  Un objectif d'apprentissage ?
-                </p>
-                <p className="text-xs text-muted mt-1 leading-relaxed">
-                  Créez un besoin et trouvez l'expert qui vous fera progresser.
-                </p>
-                <Link
-                  href="/besoins"
-                  className="btn-outline mt-3 inline-flex items-center gap-2 px-3.5 py-2 text-sm rounded-lg font-semibold"
-                >
-                  Créer un besoin
-                </Link>
-              </div>
-            </div>
+          {/* CTA */}
+          <Card className="border-dashed">
+            <p className="text-sm font-semibold text-text">
+              Un objectif d&apos;apprentissage ?
+            </p>
+            <p className="text-xs text-muted mt-1 leading-relaxed">
+              Créez un besoin et trouvez l&apos;expert qui vous fera progresser.
+            </p>
+            <Link
+              href="/besoins"
+              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-text transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent/60 rounded-lg"
+            >
+              Créer un besoin <ArrowRight className="size-4" />
+            </Link>
           </Card>
         </div>
       </div>

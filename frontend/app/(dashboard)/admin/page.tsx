@@ -22,9 +22,9 @@ const toneBar: Record<StatutEchange, string> = {
   en_attente: "bg-accent",
   accepte: "bg-primary/60",
   planifie: "bg-primary",
-  en_cours: "bg-amber-500",
+  en_cours: "bg-primary/40",
   termine: "bg-success",
-  annule: "bg-slate-400",
+  annule: "bg-danger",
 };
 
 export default function AdminPage() {
@@ -65,8 +65,8 @@ export default function AdminPage() {
       {/* Statistiques principales */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <StatCard icon={Users} label="Utilisateurs" value={stats.nbUtilisateurs} sub="membres inscrits" />
-        <StatCard icon={FolderKanban} label="Compétences" value={stats.nbCompetences} sub="publiées sur la plateforme" tone="accent" />
-        <StatCard icon={CalendarCheck} label="Échanges" value={stats.nbEchanges} sub={`${stats.nbEchangesTermines} terminés`} tone="success" />
+        <StatCard icon={FolderKanban} label="Compétences" value={stats.nbCompetences} sub="publiées sur la plateforme" />
+        <StatCard icon={CalendarCheck} label="Échanges" value={stats.nbEchanges} sub={`${stats.nbEchangesTermines} terminés`} />
         <StatCard icon={Star} label="Note moyenne" value={formatNote(stats.noteMoyenne)} sub="sur l'ensemble des avis" />
       </div>
 
