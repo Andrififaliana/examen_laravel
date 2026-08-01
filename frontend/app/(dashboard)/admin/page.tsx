@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { AdminNav } from "@/components/admin/admin-nav";
 import {
   Award,
   BookOpen,
@@ -53,17 +53,14 @@ export default function AdminPage() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="page-title">Tableau de bord admin</h1>
-          <p className="text-muted mt-1">
-            Vue d'ensemble de l'activité de la plateforme.
-          </p>
-        </div>
-        <Link href="/admin/utilisateurs" className="btn-outline">
-          Gérer les utilisateurs
-        </Link>
+      <div>
+        <h1 className="page-title">Tableau de bord admin</h1>
+        <p className="text-muted mt-1">
+          Vue d'ensemble de l'activité de la plateforme.
+        </p>
       </div>
+
+      <AdminNav />
 
       {/* Statistiques principales */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">

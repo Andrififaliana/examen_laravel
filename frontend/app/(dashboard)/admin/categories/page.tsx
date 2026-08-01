@@ -2,6 +2,7 @@
 
 import { FolderKanban, Pencil, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { AdminNav } from "@/components/admin/admin-nav";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -79,6 +80,8 @@ export default function AdminCategoriesPage() {
           Ajouter une catégorie
         </Button>
       </div>
+
+      <AdminNav />
 
       {categories.length === 0 ? (
         <Card>

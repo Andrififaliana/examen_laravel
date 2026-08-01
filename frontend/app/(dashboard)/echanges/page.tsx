@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarCheck, Phone, Users, Video } from "lucide-react";
+import { CalendarCheck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getEchanges } from "@/lib/api";
-import { MODES_ECHANGE, STATUT_ECHANGE_LABELS } from "@/lib/constants";
+import { MODES_ECHANGE, MODES_ICONES, STATUT_ECHANGE_LABELS } from "@/lib/constants";
 import { UTILISATEUR_DEMO_ID, usersMock } from "@/lib/mock-data";
 import type { Echange, StatutEchange } from "@/lib/types";
 import { cn, formatDate, nomComplet } from "@/lib/utils";
@@ -23,8 +23,6 @@ const ONGLETS: { valeur: Onglet; label: string }[] = [
   { valeur: "termine", label: "Terminés" },
   { valeur: "annule", label: "Annulés" },
 ];
-
-const modeIcone = { presentiel: Users, visioconference: Video, telephone: Phone };
 
 export default function EchangesPage() {
   const [echanges, setEchanges] = useState<Echange[]>([]);
@@ -113,7 +111,7 @@ export default function EchangesPage() {
         <div className="space-y-3">
           {filtres.map((e) => {
             const autre = autreParticipant(e);
-            const ModeIcone = modeIcone[e.mode];
+            const ModeIcone = MODES_ICONES[e.mode];
             return (
               <Link
                 key={e.id}

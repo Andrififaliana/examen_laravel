@@ -9,9 +9,6 @@ import {
   CheckCircle2,
   Clock,
   MessageSquare,
-  Phone,
-  Users,
-  Video,
 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
@@ -29,13 +26,12 @@ import {
 import {
   CYCLE_ECHANGE,
   MODES_ECHANGE,
+  MODES_ICONES,
   STATUT_ECHANGE_LABELS,
 } from "@/lib/constants";
 import { UTILISATEUR_DEMO_ID, usersMock } from "@/lib/mock-data";
 import type { Echange, PublicationGalerie } from "@/lib/types";
 import { cn, formatDate, nomComplet, tempsRelatif } from "@/lib/utils";
-
-const modeIcone = { presentiel: Users, visioconference: Video, telephone: Phone };
 
 export default function EchangeDetailPage() {
   const params = useParams<{ id: string }>();
@@ -85,7 +81,7 @@ export default function EchangeDetailPage() {
         (u.id === echange.expertId || u.id === echange.demandeurId)
     ) ?? usersMock[0];
 
-  const ModeIcone = modeIcone[echange.mode];
+  const ModeIcone = MODES_ICONES[echange.mode];
   const indexStatut = CYCLE_ECHANGE.indexOf(echange.statut);
   const termine = echange.statut === "termine";
 

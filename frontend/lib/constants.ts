@@ -1,3 +1,4 @@
+import { Phone, Users, Video, type LucideIcon } from "lucide-react";
 import type {
   ModeEchange,
   Niveau,
@@ -69,3 +70,10 @@ export const JOURS_SEMAINE = [
   "Samedi",
   "Dimanche",
 ] as const;
+
+/** Icônes des modes d'échange (partagées entre toutes les pages échanges) */
+export const MODES_ICONES = {
+  presentiel: Users,
+  visioconference: Video,
+  telephone: Phone,
+} as const satisfies Record<ModeEchange, LucideIcon>;
