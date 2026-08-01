@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
 import { connexion } from "@/lib/api-client";
 
-export default function ConnexionPage() {
+function ConnexionForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const next = searchParams.get("next");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -24,7 +27,7 @@ export default function ConnexionPage() {
       const resultat = await connexion({ email, password });
       localStorage.setItem("token", resultat.token);
       localStorage.setItem("user", JSON.stringify(resultat.user));
-      router.push("/tableau-de-bord");
+      router.push(next && next.startsWith("/") ? next : "/tableau-de-bord");
       router.refresh();
     } catch (err) {
       setErreur(err instanceof Error ? err.message : "Connexion impossible");
@@ -112,5 +115,13 @@ export default function ConnexionPage() {
         Démo : connectez-vous avec n'importe quel email / mot de passe.
       </p>
     </>
+  );
+}
+
+export default function ConnexionPage() {
+  return (
+    <Suspense fallback={null}>
+      <ConnexionForm />
+    </Suspense>
   );
 }

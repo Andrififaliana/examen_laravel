@@ -4,12 +4,12 @@ import { CalendarCheck, MapPin, MessageSquare, ShieldCheck, Star } from "lucide-
 import { PublicHeader } from "@/components/layout/public-header";
 import { Footer } from "@/components/layout/footer";
 import { Avatar } from "@/components/ui/avatar";
-import { Badge, BadgeNiveau, BadgeType } from "@/components/ui/badge";
+import { Badge, BadgeNiveau } from "@/components/ui/badge";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Rating } from "@/components/ui/rating";
 import { getProfilPublic } from "@/lib/api";
 import { STATUT_BESOIN_LABELS } from "@/lib/constants";
-import { formatDate, nomComplet, tempsRelatif } from "@/lib/utils";
+import { nomComplet, tempsRelatif } from "@/lib/utils";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -57,7 +57,7 @@ export default async function ProfilPublicPage({ params }: PageProps) {
                 <span>· Membre depuis {new Date(profil.creeLe).getFullYear()}</span>
               </div>
             </div>
-            <Link href={`/connexion?next=/echanges`} className="btn-accent inline-flex items-center gap-2 shrink-0">
+            <Link href={`/echanges/nouveau?expert=${profil.id}`} className="btn-accent inline-flex items-center gap-2 shrink-0">
               <MessageSquare className="size-4" />
               Demander un échange
             </Link>
