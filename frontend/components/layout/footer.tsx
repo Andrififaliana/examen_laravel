@@ -34,7 +34,7 @@ export function Footer() {
     <footer className="bg-primary text-white mt-auto">
       <div className="container-custom py-12 grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
-          <Logo size="md" className="text-white" />
+          <Logo size="md" variant="dark" />
           <p className="mt-3 text-sm text-slate-400 max-w-xs">
             La plateforme collaborative qui permet d'enseigner, d'apprendre et
             d'échanger des compétences dans tous les domaines.

@@ -56,7 +56,7 @@ export function PublicHeader() {
       <div
         className={cn(
           "md:hidden overflow-hidden transition-all duration-300 bg-bg-light border-b border-border/60",
-          open ? "max-h-80" : "max-h-0 border-b-0"
+          open ? "max-h-[24rem]" : "max-h-0 border-b-0"
         )}
       >
         <nav className="container-custom flex flex-col gap-1 py-4">

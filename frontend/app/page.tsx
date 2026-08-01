@@ -161,6 +161,7 @@ export default function Home() {
               <input
                 name="q"
                 type="text"
+                aria-label="Rechercher une compétence"
                 placeholder="Que souhaitez-vous apprendre ? (ex : Laravel, Photoshop, anglais…)"
                 className="flex-1 bg-transparent outline-none text-sm py-2.5 placeholder-muted/70 min-w-0"
               />
