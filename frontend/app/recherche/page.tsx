@@ -46,17 +46,15 @@ function RechercheContent() {
   const resultats = useMemo(() => {
     const terme = motCle.trim().toLowerCase();
     return competences
-      .filter((c) => c.type === "offre") // on cherche des experts
       .filter((c) => !terme || c.nom.toLowerCase().includes(terme))
       .filter((c) => !categorie || c.categorieId === Number(categorie))
       .filter((c) => !niveau || c.niveau === niveau)
       .filter((c) => !type || c.type === type)
       .sort((a, b) => {
-        const noteA = expertDe(a.userId)?.noteMoyenne ?? 0;
-        const noteB = expertDe(b.userId)?.noteMoyenne ?? 0;
+        const noteA = users.find((u) => u.id === a.userId)?.noteMoyenne ?? 0;
+        const noteB = users.find((u) => u.id === b.userId)?.noteMoyenne ?? 0;
         return noteB - noteA;
       });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [competences, users, motCle, categorie, niveau, type]);
 
   const filtresActifs = (motCle || categorie || niveau || type) ? true : false;
