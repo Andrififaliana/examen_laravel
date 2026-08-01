@@ -28,7 +28,7 @@ function ConnexionForm() {
       localStorage.setItem("token", resultat.token);
       localStorage.setItem("user", JSON.stringify(resultat.user));
       const redirection =
-        next && next.startsWith("/") && !next.startsWith("//") && next !== "/connexion"
+        next && /^\/(?!\/|\\)/.test(next) && next !== "/connexion"
           ? next
           : "/tableau-de-bord";
       router.push(redirection);
