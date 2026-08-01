@@ -27,7 +27,11 @@ function ConnexionForm() {
       const resultat = await connexion({ email, password });
       localStorage.setItem("token", resultat.token);
       localStorage.setItem("user", JSON.stringify(resultat.user));
-      router.push(next && next.startsWith("/") ? next : "/tableau-de-bord");
+      const redirection =
+        next && next.startsWith("/") && !next.startsWith("//") && next !== "/connexion"
+          ? next
+          : "/tableau-de-bord";
+      router.push(redirection);
       router.refresh();
     } catch (err) {
       setErreur(err instanceof Error ? err.message : "Connexion impossible");
