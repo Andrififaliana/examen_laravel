@@ -5,7 +5,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { BadgeNiveau, BadgeType } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getCategories, getCompetencesUtilisateur, supprimerCompetence } from "@/lib/api";
 import { UTILISATEUR_DEMO_ID } from "@/lib/mock-data";
@@ -39,6 +39,8 @@ export default function CompetencesPage() {
       }
     }
     const id = utilisateur?.id ?? UTILISATEUR_DEMO_ID;
+    // Chargement asynchrone : les setState ont lieu après les appels API.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     charger(id);
   }, [charger]);
 

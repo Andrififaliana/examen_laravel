@@ -19,6 +19,8 @@ export function Topbar({ onMenuClick }: TopbarProps) {
     const raw = localStorage.getItem("user");
     if (raw) {
       try {
+        // Hydratation depuis le stockage local : lecture uniquement côté client.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setUser(JSON.parse(raw));
       } catch {
         /* données corrompues */

@@ -47,6 +47,8 @@ export default function TableauDeBordPage() {
       }
     }
     utilisateur ??= usersMock.find((u) => u.id === UTILISATEUR_DEMO_ID)!;
+    // Hydratation depuis le stockage local : lecture uniquement côté client.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setUser(utilisateur);
 
     Promise.all([

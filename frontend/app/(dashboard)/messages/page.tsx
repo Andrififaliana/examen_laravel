@@ -49,6 +49,8 @@ function MessagesContent() {
   useEffect(() => {
     if (!echangeParam) return;
     const id = Number(echangeParam);
+    // Validation par rapport aux conversations déjà chargées.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setEchangeActif((actuel) =>
       echanges.some((m) => m.id === id) ? id : actuel
     );

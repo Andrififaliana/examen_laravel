@@ -26,9 +26,13 @@ function RechercheContent() {
   const [niveau, setNiveau] = useState("");
   const [type, setType] = useState<"" | TypeCompetence>("");
 
-  useEffect(() => {
+  // Synchronise le champ de recherche avec le paramètre d'URL via le motif
+  // « ajuster l'état pendant le rendu » recommandé par React.
+  const [qPrecedent, setQPrecedent] = useState(q);
+  if (q !== qPrecedent) {
+    setQPrecedent(q);
     setMotCle(q);
-  }, [q]);
+  }
 
   useEffect(() => {
     Promise.all([getCompetences(), getUtilisateurs(), getCategories()])

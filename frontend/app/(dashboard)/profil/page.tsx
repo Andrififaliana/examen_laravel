@@ -43,6 +43,8 @@ export default function ProfilPage() {
       }
     }
     utilisateur ??= usersMock.find((u) => u.id === UTILISATEUR_DEMO_ID)!;
+    // Hydratation du formulaire depuis le stockage local (côté client uniquement).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setUser(utilisateur);
     setForm({
       nom: utilisateur.nom,
