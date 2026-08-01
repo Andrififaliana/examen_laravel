@@ -39,7 +39,7 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
       />
       <div
         className={cn(
-          "relative w-full max-w-lg bg-bg-light rounded-2xl shadow-primary border border-border/60 p-6 animate-slide-up max-h-[90vh] overflow-y-auto",
+          "relative w-full max-w-lg bg-card rounded-dialog shadow-primary border border-border/60 p-6 animate-slide-up max-h-[90vh] overflow-y-auto",
           className
         )}
       >

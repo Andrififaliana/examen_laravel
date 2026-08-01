@@ -38,7 +38,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
               { valeur: "4,8/5", label: "Note moyenne" },
             ].map((s) => (
               <div key={s.label}>
-                <p className="font-display text-2xl font-extrabold">{s.valeur}</p>
+                <p className="font-display text-2xl font-bold">{s.valeur}</p>
                 <p className="text-xs text-slate-400 mt-1">{s.label}</p>
               </div>
             ))}

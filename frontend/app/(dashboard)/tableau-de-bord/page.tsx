@@ -5,6 +5,7 @@ import {
   ArrowRight,
   CalendarCheck,
   FolderKanban,
+  Hand,
   MessageSquare,
   Plus,
   Star,
@@ -87,7 +88,7 @@ export default function TableauDeBordPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="page-title">
-            Bonjour {user.prenom} 👋
+            Bonjour {user.prenom} <Hand className="size-7 inline" />
           </h1>
           <p className="text-muted mt-1">
             Voici un aperçu de votre activité sur Zarao.

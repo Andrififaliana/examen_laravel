@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarCheck, MapPin, MessageSquare, ShieldCheck, Star } from "lucide-react";
+import { CalendarCheck, CalendarClock, MapPin, MessageSquare, ShieldCheck, Star } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { Footer } from "@/components/layout/footer";
 import { Avatar } from "@/components/ui/avatar";
@@ -32,7 +32,7 @@ export default async function ProfilPublicPage({ params }: PageProps) {
           <div className="flex flex-col sm:flex-row sm:items-center gap-6">
             <Avatar nom={profil.nom} prenom={profil.prenom} id={profil.id} photo={profil.photo} size="xl" />
             <div className="flex-1">
-              <h1 className="text-2xl sm:text-3xl font-extrabold flex items-center gap-3 flex-wrap">
+              <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-3 flex-wrap">
                 {nomComplet(profil)}
                 {profil.disponible && (
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-400/10 rounded-full px-3 py-1">
@@ -97,7 +97,7 @@ export default async function ProfilPublicPage({ params }: PageProps) {
                           {c.description}
                         </p>
                         {c.disponibilite && (
-                          <p className="text-xs text-primary/70 mt-2">🗓️ {c.disponibilite}</p>
+                          <p className="text-xs text-primary/70 mt-2 inline-flex items-center gap-1"><CalendarClock className="size-3.5" /> {c.disponibilite}</p>
                         )}
                       </div>
                     ))}
@@ -156,7 +156,7 @@ export default async function ProfilPublicPage({ params }: PageProps) {
               <CardHeader title="Réputation" />
               <div className="flex items-center justify-between">
                 <Rating note={profil.noteMoyenne} size="lg" />
-                <span className="font-display text-3xl font-extrabold">
+                <span className="font-display text-3xl font-bold">
                   {profil.noteMoyenne.toLocaleString("fr-FR", { minimumFractionDigits: 1 })}
                 </span>
               </div>

@@ -13,7 +13,7 @@ interface StatCardProps {
 const tones = {
   primary: "bg-primary/5 text-primary",
   accent: "bg-accent/10 text-accent",
-  success: "bg-emerald-500/10 text-emerald-600",
+  success: "bg-success/10 text-success",
 };
 
 export function StatCard({ icon: Icon, label, value, sub, tone = "primary", className }: StatCardProps) {
@@ -24,7 +24,7 @@ export function StatCard({ icon: Icon, label, value, sub, tone = "primary", clas
       </div>
       <div className="min-w-0">
         <p className="text-xs font-medium text-muted uppercase tracking-wide">{label}</p>
-        <p className="font-display text-2xl font-extrabold text-text leading-tight">{value}</p>
+        <p className="font-display text-2xl font-bold text-text leading-tight">{value}</p>
         {sub && <p className="text-xs text-muted truncate">{sub}</p>}
       </div>
     </div>

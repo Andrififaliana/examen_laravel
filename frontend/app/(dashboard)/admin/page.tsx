@@ -23,7 +23,7 @@ const toneBar: Record<StatutEchange, string> = {
   accepte: "bg-primary/60",
   planifie: "bg-primary",
   en_cours: "bg-amber-500",
-  termine: "bg-emerald-500",
+  termine: "bg-success",
   annule: "bg-slate-400",
 };
 
@@ -127,7 +127,7 @@ export default function AdminPage() {
             <TrendingUp className="size-6" />
           </div>
           <div>
-            <p className="font-display text-2xl font-extrabold text-text">{tauxTermines}%</p>
+            <p className="font-display text-2xl font-bold text-text">{tauxTermines}%</p>
             <p className="text-xs text-muted">Taux d'échanges terminés</p>
           </div>
         </Card>
@@ -136,16 +136,16 @@ export default function AdminPage() {
             <BookOpen className="size-6" />
           </div>
           <div>
-            <p className="font-display text-2xl font-extrabold text-text">{stats.nbCategories}</p>
+            <p className="font-display text-2xl font-bold text-text">{stats.nbCategories}</p>
             <p className="text-xs text-muted">Catégories actives</p>
           </div>
         </Card>
         <Card className="flex items-center gap-4">
-          <div className="size-12 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+          <div className="size-12 rounded-xl bg-success/10 text-success flex items-center justify-center shrink-0">
             <Award className="size-6" />
           </div>
           <div>
-            <p className="font-display text-2xl font-extrabold text-text">{formatNote(stats.noteMoyenne)}/5</p>
+            <p className="font-display text-2xl font-bold text-text">{formatNote(stats.noteMoyenne)}/5</p>
             <p className="text-xs text-muted">Satisfaction moyenne</p>
           </div>
         </Card>

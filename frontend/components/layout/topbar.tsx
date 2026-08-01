@@ -53,7 +53,7 @@ export function Topbar({ onMenuClick }: TopbarProps) {
               type="text"
               aria-label="Rechercher une compétence"
               placeholder="Rechercher une compétence, un expert…"
-              className="w-full bg-soft border border-transparent rounded-xl pl-10 pr-4 py-2.5 text-sm text-text placeholder-muted/60 outline-none focus:border-primary/40 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all"
+              className="w-full bg-soft border border-transparent rounded-input pl-10 pr-4 py-2.5 text-sm text-text placeholder-muted/60 outline-none focus:border-primary/40 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all"
             />
           </div>
         </form>
@@ -63,7 +63,7 @@ export function Topbar({ onMenuClick }: TopbarProps) {
         <div className="flex items-center gap-1.5 ml-auto">
           <Link
             href="/notifications"
-            className="relative p-2.5 rounded-xl text-muted hover:bg-soft hover:text-text transition-colors"
+            className="relative p-2.5 rounded-btn text-muted hover:bg-soft hover:text-text transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
             aria-label="Notifications"
           >
             <Bell className="size-5" />
@@ -77,7 +77,7 @@ export function Topbar({ onMenuClick }: TopbarProps) {
           {user ? (
             <Link
               href="/profil"
-              className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl hover:bg-soft transition-colors"
+              className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-btn hover:bg-soft transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
             >
               <Avatar nom={user.nom} prenom={user.prenom} id={user.id} photo={user.photo} size="sm" />
               <span className="hidden md:block text-sm font-semibold text-text">

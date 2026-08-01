@@ -26,10 +26,10 @@ export default function MotDePasseOubliePage() {
   if (envoye) {
     return (
       <div className="text-center animate-fade-in">
-        <div className="mx-auto size-16 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-5">
-          <CheckCircle2 className="size-8 text-emerald-600" />
+        <div className="mx-auto size-16 rounded-2xl bg-success/10 flex items-center justify-center mb-5">
+          <CheckCircle2 className="size-8 text-success" />
         </div>
-        <h1 className="font-display text-2xl font-extrabold text-text">Email envoyé !</h1>
+        <h1 className="font-display text-2xl font-bold text-text">Email envoyé !</h1>
         <p className="mt-3 text-sm text-muted leading-relaxed">
           Si un compte existe pour <span className="font-semibold text-text">{email}</span>,
           vous recevrez un lien pour réinitialiser votre mot de passe.
@@ -47,7 +47,7 @@ export default function MotDePasseOubliePage() {
 
   return (
     <>
-      <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-text">
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-text">
         Mot de passe oublié ?
       </h1>
       <p className="mt-2 text-muted text-sm leading-relaxed">

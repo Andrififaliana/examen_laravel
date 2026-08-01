@@ -78,14 +78,14 @@ function RechercheContent() {
 
       <section className="bg-primary text-white py-10">
         <div className="container-custom">
-          <h1 className="text-2xl sm:text-3xl font-extrabold">Explorer les compétences</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold">Explorer les compétences</h1>
           <p className="mt-2 text-slate-300 text-sm sm:text-base">
             Trouvez l'expert idéal pour apprendre ce qui vous passionne.
           </p>
 
           <form
             action="/recherche"
-            className="mt-6 flex items-center gap-2 bg-white rounded-2xl p-2 max-w-2xl"
+            className="mt-6 flex items-center gap-2 bg-white rounded-input p-2 max-w-2xl"
           >
             <Search className="size-5 text-muted ml-3 shrink-0" />
             <input

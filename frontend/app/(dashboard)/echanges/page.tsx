@@ -74,7 +74,7 @@ export default function EchangesPage() {
             key={o.valeur}
             onClick={() => setOnglet(o.valeur)}
             className={cn(
-              "px-4 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap cursor-pointer",
+              "px-4 py-2 rounded-btn text-sm font-semibold transition-all whitespace-nowrap cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
               onglet === o.valeur
                 ? "bg-primary text-white shadow-primary"
                 : "text-muted bg-soft hover:bg-surface hover:text-text"

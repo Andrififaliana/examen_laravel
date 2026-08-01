@@ -126,7 +126,7 @@ export default function Home() {
             La communauté du partage de compétences
           </span>
 
-          <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] text-balance animate-fade-in animation-delay-100">
+          <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] text-balance animate-fade-in animation-delay-100">
             Enseigne ce que tu maîtrises,
             <br />
             <span className="text-accent">apprends ce qui te passionne</span>
@@ -155,7 +155,7 @@ export default function Home() {
           <div className="mt-12 max-w-2xl mx-auto">
             <form
               action="/recherche"
-              className="flex items-center gap-2 bg-white rounded-2xl shadow-card border border-border/70 p-2 animate-slide-up animation-delay-400"
+              className="flex items-center gap-2 bg-white rounded-input shadow-card border border-border/70 p-2 animate-slide-up animation-delay-400"
             >
               <Search className="size-5 text-muted ml-3 shrink-0" />
               <input
@@ -179,7 +179,7 @@ export default function Home() {
               { valeur: "15 200", label: "Échanges réalisés" },
             ].map((s) => (
               <div key={s.label} className="text-center">
-                <p className="font-display text-2xl sm:text-3xl font-extrabold text-primary">
+                <p className="font-display text-2xl sm:text-3xl font-bold text-primary">
                   {s.valeur}
                 </p>
                 <p className="text-xs sm:text-sm text-muted mt-1">{s.label}</p>
@@ -196,7 +196,7 @@ export default function Home() {
             <span className="text-accent font-semibold text-sm uppercase tracking-widest">
               Fonctionnalités
             </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold">
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold">
               Tout ce qu'il faut pour échanger vos savoirs
             </h2>
             <p className="mt-4 text-muted">
@@ -226,7 +226,7 @@ export default function Home() {
             <span className="text-accent font-semibold text-sm uppercase tracking-widest">
               Comment ça marche
             </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold">
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold">
               Quatre étapes vers le savoir
             </h2>
           </div>
@@ -234,7 +234,7 @@ export default function Home() {
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {ETAPES.map((etape) => (
               <div key={etape.numero} className="relative card p-6">
-                <span className="font-display text-4xl font-extrabold text-accent/20">
+                <span className="font-display text-4xl font-bold text-accent/20">
                   {etape.numero}
                 </span>
                 <h3 className="mt-3 font-display text-lg font-bold">{etape.titre}</h3>
@@ -252,14 +252,14 @@ export default function Home() {
             <span className="text-accent font-semibold text-sm uppercase tracking-widest">
               Témoignages
             </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold">
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold">
               Ils partagent déjà leurs compétences
             </h2>
           </div>
 
           <div className="mt-12 grid md:grid-cols-3 gap-5">
             {TEMOIGNAGES.map((t) => (
-              <figure key={t.prenom} className="rounded-2xl bg-white/5 border border-white/10 p-6">
+              <figure key={t.prenom} className="rounded-card bg-white/5 border border-white/10 p-6">
                 <div className="flex gap-1 text-amber-400 mb-4">
                   {Array.from({ length: t.note }).map((_, i) => (
                     <Star key={i} className="size-4 fill-current" />
@@ -286,7 +286,7 @@ export default function Home() {
       {/* -------------------------------- CTA -------------------------------- */}
       <section className="py-20">
         <div className="container-custom">
-          <div className="relative overflow-hidden rounded-3xl bg-surface border border-border/60 px-8 py-14 text-center">
+          <div className="relative overflow-hidden rounded-card bg-surface border border-border/60 px-8 py-14 text-center">
             <div
               className="absolute inset-0"
               style={{
@@ -295,7 +295,7 @@ export default function Home() {
               }}
             />
             <div className="relative">
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-balance">
+              <h2 className="text-3xl sm:text-4xl font-bold text-balance">
                 Prêt à partager vos compétences ?
               </h2>
               <p className="mt-4 text-muted max-w-xl mx-auto">

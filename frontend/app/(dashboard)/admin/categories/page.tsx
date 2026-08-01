@@ -6,9 +6,10 @@ import { AdminNav } from "@/components/admin/admin-nav";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Field, Input } from "@/components/ui/input";
+import { Field, Input, Select } from "@/components/ui/input";
 import { Modal } from "@/components/ui/modal";
 import { creerCategorie, getCategories, modifierCategorie, supprimerCategorie } from "@/lib/api";
+import { CATEGORIE_ICON_OPTIONS, CategorieIcone } from "@/lib/icon-map";
 import type { Categorie } from "@/lib/types";
 
 export default function AdminCategoriesPage() {
@@ -17,7 +18,7 @@ export default function AdminCategoriesPage() {
   const [modalOuverte, setModalOuverte] = useState(false);
   const [edition, setEdition] = useState<Categorie | null>(null);
   const [aSupprimer, setASupprimer] = useState<Categorie | null>(null);
-  const [form, setForm] = useState({ nom: "", description: "", icone: "📁" });
+  const [form, setForm] = useState({ nom: "", description: "", icone: "Folder" });
   const [envoi, setEnvoi] = useState(false);
 
   useEffect(() => {
@@ -28,7 +29,7 @@ export default function AdminCategoriesPage() {
 
   function ouvrirNouvelle() {
     setEdition(null);
-    setForm({ nom: "", description: "", icone: "📁" });
+    setForm({ nom: "", description: "", icone: "Folder" });
     setModalOuverte(true);
   }
 
@@ -96,7 +97,7 @@ export default function AdminCategoriesPage() {
           {categories.map((c) => (
             <Card key={c.id} hover className="flex flex-col">
               <div className="flex items-start justify-between gap-2">
-                <span className="text-3xl">{c.icone}</span>
+                <CategorieIcone nom={c.icone} className="size-8 text-primary" />
                 <div className="flex gap-1">
                   <button
                     onClick={() => ouvrirEdition(c)}
@@ -130,12 +131,17 @@ export default function AdminCategoriesPage() {
         <form onSubmit={enregistrer} className="space-y-4">
           <div className="grid grid-cols-[72px_1fr] gap-4">
             <Field label="Icône">
-              <Input
-                value={form.icone}
-                onChange={(e) => setForm({ ...form, icone: e.target.value })}
-                className="text-center text-xl"
-                maxLength={4}
-              />
+              <div className="flex items-center gap-2">
+                <CategorieIcone nom={form.icone} className="size-6 text-primary shrink-0" />
+                <Select
+                  value={form.icone}
+                  onChange={(e) => setForm({ ...form, icone: e.target.value })}
+                >
+                  {CATEGORIE_ICON_OPTIONS.map((name) => (
+                    <option key={name} value={name}>{name}</option>
+                  ))}
+                </Select>
+              </div>
             </Field>
             <Field label="Nom">
               <Input

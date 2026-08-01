@@ -16,14 +16,14 @@ const variants: Record<Variant, string> = {
   outline: "btn-outline",
   ghost: "btn-ghost",
   danger:
-    "bg-accent/10 text-accent font-semibold px-5 py-2.5 rounded-xl hover:bg-accent/20 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed",
+    "bg-danger/10 text-danger font-semibold px-5 py-2.5 rounded-btn hover:bg-danger/15 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "px-3.5 py-2 text-sm rounded-lg",
-  md: "px-5 py-2.5 text-sm rounded-xl",
-  lg: "px-6 py-3 text-base rounded-xl",
-  icon: "p-2.5 rounded-xl",
+  sm: "px-3.5 py-2 text-sm",
+  md: "px-5 py-2.5 text-sm",
+  lg: "px-6 py-3 text-base",
+  icon: "p-2.5",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -38,6 +38,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(
           "inline-flex items-center justify-center gap-2 font-semibold cursor-pointer select-none",
           "transition-all duration-200 active:scale-[0.98]",
+          "outline-none focus-visible:ring-2 focus-visible:ring-accent/60",
           variants[variant],
           sizes[size],
           className

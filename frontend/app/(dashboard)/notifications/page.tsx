@@ -32,8 +32,8 @@ const iconeType: Record<TypeNotification, LucideIcon> = {
 
 const toneType: Record<TypeNotification, string> = {
   nouvelle_demande: "bg-accent/10 text-accent",
-  demande_acceptee: "bg-emerald-500/10 text-emerald-600",
-  demande_refusee: "bg-accent/10 text-accent",
+  demande_acceptee: "bg-success/10 text-success",
+  demande_refusee: "bg-danger/10 text-danger",
   nouveau_message: "bg-primary/10 text-primary",
   rappel_echange: "bg-amber-500/10 text-amber-600",
   nouvel_avis: "bg-amber-500/10 text-amber-600",

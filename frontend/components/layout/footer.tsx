@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Heart } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 
 const COLONNES = [
@@ -63,7 +64,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-custom py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} Zarao — Tous droits réservés.</p>
-          <p>Fait avec ❤️ pour le partage de compétences.</p>
+          <p>Fait avec <Heart className="size-3.5 inline text-accent fill-accent" /> pour le partage de compétences.</p>
         </div>
       </div>
     </footer>

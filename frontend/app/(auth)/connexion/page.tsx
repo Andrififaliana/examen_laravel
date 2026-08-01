@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { Eye, EyeOff, Lock, Mail } from "lucide-react";
+import { Eye, EyeOff, Hand, Lock, Mail } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
@@ -42,8 +42,8 @@ function ConnexionForm() {
 
   return (
     <>
-      <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-text">
-        Content de vous revoir 👋
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-text">
+        Content de vous revoir <Hand className="size-7 inline" />
       </h1>
       <p className="mt-2 text-muted text-sm">
         Connectez-vous pour retrouver vos échanges et compétences.

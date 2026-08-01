@@ -7,8 +7,8 @@ const tones: Record<BadgeTone, string> = {
   neutral: "bg-primary/10 text-primary",
   accent: "bg-accent/15 text-accent",
   primary: "bg-primary/15 text-primary",
-  success: "bg-emerald-500/15 text-emerald-600",
-  danger: "bg-accent/15 text-accent",
+  success: "bg-success/15 text-success",
+  danger: "bg-danger/10 text-danger",
   muted: "bg-surface text-muted",
 };
 
