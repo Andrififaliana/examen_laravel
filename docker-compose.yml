@@ -27,5 +27,52 @@ services:
       timeout: 5s
       retries: 10
 
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+    container_name: zarao_backend
+    restart: unless-stopped
+    environment:
+      # Valeurs Laravel (source unique de vérité : le .env racine)
+      APP_NAME: ${APP_NAME:-Zarao}
+      APP_ENV: ${APP_ENV:-local}
+      APP_KEY: "${APP_KEY:-}"
+      APP_DEBUG: ${APP_DEBUG:-true}
+      APP_URL: http://localhost:8000
+      APP_TIMEZONE: Indian/Antananarivo
+      # Connexion PostgreSQL : le backend rejoint le service db via le réseau Docker
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-zarao}
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-zarao}
+      SESSION_DRIVER: database
+      SESSION_LIFETIME: ${SESSION_LIFETIME:-120}
+      QUEUE_CONNECTION: database
+      CACHE_STORE: database
+      # Origines autorisées pour CORS (frontend Next.js)
+      CORS_ALLOWED_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    ports:
+      # Port hôte 8000 → Apache (port interne 80)
+      - "8000:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # URL de l'API appelée par le navigateur (port hôte du backend)
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    container_name: zarao_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
 volumes:
   zarao_pgdata:
