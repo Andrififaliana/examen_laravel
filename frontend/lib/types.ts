@@ -163,6 +163,8 @@ export interface Favori {
   id: number;
   userId: number;
   expertId: number;
+  /** Expert favori embarqué par l'API (relation favoris.expert_id → users.id). */
+  expert: User | null;
   creeLe: string;
 }
 
@@ -206,4 +208,48 @@ export interface UserProfil extends User {
   competences: Competence[];
   besoins: Besoin[];
   avisRecus: Avis[];
+}
+
+/** Réaction possible sur une publication — table `publication_reactions` */
+export type TypeReaction = "encourager" | "adorer";
+
+/** Auteur embarqué dans une publication / un commentaire (extrait du profil). */
+export interface AuteurPublication {
+  id: number;
+  nom: string;
+  prenom: string;
+  photo: string | null;
+}
+
+/** Publication du fil d'actualité — table `publications` */
+export interface Publication {
+  id: number;
+  auteur: AuteurPublication;
+  contenu: string;
+  reactionEncourage: number;
+  reactionAdore: number;
+  maReaction: TypeReaction | null;
+  nbCommentaires: number;
+  creeLe: string;
+}
+
+/** Commentaire d'une publication — table `publication_comments` */
+export interface CommentairePublication {
+  id: number;
+  publicationId: number;
+  auteur: AuteurPublication;
+  contenu: string;
+  creeLe: string;
+}
+
+/** Compétence du fil « compétences à rechercher » (auteur embarqué). */
+export interface FluxCompetence {
+  id: number;
+  auteur: AuteurPublication;
+  categorieId: number;
+  categorie: string;
+  nom: string;
+  niveau: Niveau;
+  type: TypeCompetence;
+  creeLe: string;
 }

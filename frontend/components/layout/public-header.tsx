@@ -9,6 +9,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
+  { href: "/fil", label: "Fil d'actualité" },
   { href: "/#fonctionnalites", label: "Fonctionnalités" },
   { href: "/#comment-ca-marche", label: "Comment ça marche" },
   { href: "/#temoignages", label: "Témoignages" },

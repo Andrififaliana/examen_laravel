@@ -10,6 +10,7 @@ import {
   Heart,
   LayoutDashboard,
   MessageSquare,
+  Newspaper,
   Target,
   UserRound,
   type LucideIcon,
@@ -19,6 +20,7 @@ import { useAuth } from "@/contexts/auth-context";
 
 const LIENS_PRINCIPAUX = [
   { href: "/tableau-de-bord", label: "Tableau de bord", icon: LayoutDashboard },
+  { href: "/fil", label: "Fil d'actualité", icon: Newspaper },
   { href: "/explorer", label: "Explorer", icon: Compass },
   { href: "/competences", label: "Mes compétences", icon: FolderKanban },
   { href: "/besoins", label: "Mes besoins", icon: Target },

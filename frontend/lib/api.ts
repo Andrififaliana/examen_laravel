@@ -10,15 +10,19 @@ import type {
   Avis,
   Besoin,
   Categorie,
+  CommentairePublication,
   Competence,
   DemandeEchange,
   Disponibilite,
   Echange,
   Favori,
+  FluxCompetence,
   Message,
   Notification,
+  Publication,
   PublicationGalerie,
   StatsPlateforme,
+  TypeReaction,
   User,
   UserProfil,
 } from "./types";
@@ -40,10 +44,12 @@ export async function getCompetencesUtilisateur(
 export async function creerCompetence(
   data: Omit<Competence, "id" | "creeLe">
 ): Promise<Competence> {
-  return apiRequest<Competence>("/competences", {
+  // Le backend enveloppe la réponse sous la clé `skill` : on dé-enveloppe ici.
+  const res = await apiRequest<{ skill: Competence }>("/competences", {
     method: "POST",
     body: JSON.stringify(data),
   });
+  return res.skill;
 }
 
 export async function supprimerCompetence(id: number): Promise<void> {
@@ -230,6 +236,19 @@ export async function getFavoris(): Promise<Favori[]> {
   return apiRequest<Favori[]>("/favoris");
 }
 
+export async function ajouterFavori(expertId: number): Promise<Favori> {
+  // Le backend enveloppe la réponse sous la clé `favori` : on dé-enveloppe ici.
+  const res = await apiRequest<{ favori: Favori }>("/favoris", {
+    method: "POST",
+    body: JSON.stringify({ expertId }),
+  });
+  return res.favori;
+}
+
+export async function supprimerFavori(id: number): Promise<void> {
+  return apiRequest(`/favoris/${id}`, { method: "DELETE" });
+}
+
 /* ------------------------------------------------------------------ */
 /* Disponibilités                                                      */
 /* ------------------------------------------------------------------ */
@@ -246,4 +265,71 @@ export async function getDisponibilites(
 
 export async function getStatsPlateforme(): Promise<StatsPlateforme> {
   return apiRequest<StatsPlateforme>("/admin/stats");
+}
+
+/* ------------------------------------------------------------------ */
+/* Fil d'actualité (publications, réactions, commentaires)             */
+/* ------------------------------------------------------------------ */
+
+export async function getFilActualite(): Promise<Publication[]> {
+  return apiRequest<Publication[]>("/publications");
+}
+
+export async function publierPublication(contenu: string): Promise<Publication> {
+  return apiRequest<Publication>("/publications", {
+    method: "POST",
+    body: JSON.stringify({ contenu }),
+  });
+}
+
+export async function supprimerPublication(id: number): Promise<void> {
+  return apiRequest(`/publications/${id}`, { method: "DELETE" });
+}
+
+/** Résultat renvoyé par le basculement d'une réaction. */
+export interface ResultatReaction {
+  publicationId: number;
+  reactionEncourage: number;
+  reactionAdore: number;
+  maReaction: TypeReaction | null;
+}
+
+export async function reagirPublication(
+  id: number,
+  type: TypeReaction
+): Promise<ResultatReaction> {
+  return apiRequest<ResultatReaction>(`/publications/${id}/reactions`, {
+    method: "POST",
+    body: JSON.stringify({ type }),
+  });
+}
+
+export async function getCommentairesPublication(
+  publicationId: number
+): Promise<CommentairePublication[]> {
+  return apiRequest<CommentairePublication[]>(
+    `/publications/${publicationId}/commentaires`
+  );
+}
+
+export async function commenterPublication(
+  publicationId: number,
+  contenu: string
+): Promise<CommentairePublication> {
+  return apiRequest<CommentairePublication>(
+    `/publications/${publicationId}/commentaires`,
+    { method: "POST", body: JSON.stringify({ contenu }) }
+  );
+}
+
+export async function supprimerCommentaire(id: number): Promise<void> {
+  return apiRequest(`/commentaires/${id}`, { method: "DELETE" });
+}
+
+/* ------------------------------------------------------------------ */
+/* Fil des compétences à rechercher                                    */
+/* ------------------------------------------------------------------ */
+
+export async function getFluxCompetences(): Promise<FluxCompetence[]> {
+  return apiRequest<FluxCompetence[]>("/competences/flux");
 }
