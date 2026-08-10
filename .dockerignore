@@ -1,0 +1,30 @@
+# VCS
+.git
+.gitignore
+
+# Dépendances (recompilées dans l'image)
+vendor
+node_modules
+
+# Frontend (contexte de build séparé)
+frontend
+
+# Fichiers sensibles : ne pas embarquer .env dans l'image (variables passées via docker-compose)
+.env
+.env.*
+!.env.example
+
+# Logs / caches
+*.log
+storage/*.key
+storage/logs
+public/hot
+public/build
+
+# Config / services mis en cache (régénérés dans le conteneur depuis les variables d'env)
+bootstrap/cache/*.php
+
+# Éditeurs
+.idea
+.vscode
+.fleet
