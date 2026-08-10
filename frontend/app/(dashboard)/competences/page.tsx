@@ -100,7 +100,12 @@ export default function CompetencesPage() {
             <Card key={c.id} hover className="flex flex-col gap-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h3 className="font-display text-lg font-bold text-text">{c.nom}</h3>
+                  <Link
+                    href={`/competences/${c.id}`}
+                    className="font-display text-lg font-bold text-text hover:text-accent transition-colors"
+                  >
+                    {c.nom}
+                  </Link>
                   <p className="text-xs text-muted mt-0.5">
                     {nomCategorie(c.categorieId)} · {formatDate(c.creeLe)}
                   </p>

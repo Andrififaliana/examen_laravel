@@ -41,6 +41,10 @@ export async function getCompetencesUtilisateur(
   return apiRequest<Competence[]>(`/users/${userId}/competences`);
 }
 
+export async function getCompetence(id: number): Promise<Competence> {
+  return apiRequest<Competence>(`/competences/${id}`);
+}
+
 export async function creerCompetence(
   data: Omit<Competence, "id" | "creeLe">
 ): Promise<Competence> {

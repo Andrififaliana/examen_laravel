@@ -16,7 +16,7 @@ export function CompetenceCard({ competence }: CompetenceCardProps) {
 
   return (
     <article className="card p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-      <Link href={`/profil/${competence.auteur.id}`} className="shrink-0">
+      <Link href={`/competences/${competence.id}`} className="shrink-0">
         <Avatar
           nom={competence.auteur.nom}
           prenom={competence.auteur.prenom}
@@ -29,7 +29,7 @@ export function CompetenceCard({ competence }: CompetenceCardProps) {
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
           <Link
-            href={`/profil/${competence.auteur.id}`}
+            href={`/competences/${competence.id}`}
             className="font-semibold text-text hover:text-accent transition-colors"
           >
             {competence.auteur.prenom} {competence.auteur.nom}
@@ -39,7 +39,11 @@ export function CompetenceCard({ competence }: CompetenceCardProps) {
           </Badge>
           <Badge tone="muted">{competence.niveau}</Badge>
         </div>
-        <h3 className="text-base font-bold text-text mt-1">{competence.nom}</h3>
+        <h3 className="text-base font-bold text-text mt-1">
+          <Link href={`/competences/${competence.id}`} className="hover:text-accent transition-colors">
+            {competence.nom}
+          </Link>
+        </h3>
         <p className="text-xs text-muted mt-0.5">Catégorie : {competence.categorie}</p>
       </div>
 
