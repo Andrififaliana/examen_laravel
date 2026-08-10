@@ -40,6 +40,40 @@ docker compose down
 docker compose down -v && docker compose up -d --build
 ```
 
+## Captures d'écran
+
+### Page d'accueil
+
+![Page d'accueil](frontend/public/screenshots/accueil.png)
+*La page d'accueil publique : présentation du service et recherche rapide de compétences.*
+
+### Parcours public
+
+| | |
+|---|---|
+| ![Recherche de compétences](frontend/public/screenshots/recherche.png) | ![Profil public](frontend/public/screenshots/profil-public.png) |
+| *Recherche publique de compétences et d'experts.* | *Profil public d'un membre : compétences, avis et réputation.* |
+| ![Connexion](frontend/public/screenshots/connexion.png) | ![Inscription](frontend/public/screenshots/inscription.png) |
+| *Page de connexion (auth via Sanctum).* | *Création de compte.* |
+
+### Espace membre (authentifié)
+
+| | |
+|---|---|
+| ![Explorer](frontend/public/screenshots/explorer.png) | ![Tableau de bord](frontend/public/screenshots/tableau-de-bord.png) |
+| *Explorer les experts et leurs compétences.* | *Tableau de bord personnel.* |
+| ![Mes échanges](frontend/public/screenshots/echanges.png) | ![Messagerie](frontend/public/screenshots/messages.png) |
+| *Suivi des échanges (en attente, planifié, terminé…).* | *Messagerie entre participants d'un échange.* |
+| ![Mes compétences](frontend/public/screenshots/competences.png) | ![Mes favoris](frontend/public/screenshots/favoris.png) |
+| *Compétences proposées et recherchées.* | *Experts enregistrés en favoris.* |
+| ![Mes besoins](frontend/public/screenshots/besoins.png) | ![Notifications](frontend/public/screenshots/notifications.png) |
+| *Besoins d'apprentissage et objectifs.* | *Centre de notifications.* |
+
+### Administration
+
+![Tableau de bord admin](frontend/public/screenshots/admin.png)
+*Vue d'ensemble de l'activité de la plateforme (statistiques réservées aux administrateurs).*
+
 ## Base de données (Docker)
 
 - Configuration : voir les variables `DB_*` dans `.env` (port 5433, base `zarao`,
