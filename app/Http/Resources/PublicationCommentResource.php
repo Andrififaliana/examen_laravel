@@ -21,7 +21,8 @@ class PublicationCommentResource extends JsonResource
                 'photo' => $auteur?->photo_url,
             ],
             'contenu' => $this->contenu,
-            'creeLe' => $this->created_at,
+            // Voir PublicationResource : date au format ISO 8601 avec offset.
+            'creeLe' => \Illuminate\Support\Carbon::parse($this->created_at)->toIso8601String(),
         ];
     }
 }
