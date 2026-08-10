@@ -94,17 +94,18 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           open ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-          <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-widest text-muted">
-            Navigation
-          </p>
-          {LIENS_PRINCIPAUX.map((l) => renderLink(l.href, l.label, l.icon, l.badge))}
+        <nav className="flex flex-col flex-1 min-h-0 overflow-y-auto px-3 py-4">
+          {/* Liens principaux — pas de titre « Navigation » : l'icône est parlante. */}
+          <div className="space-y-1">
+            {LIENS_PRINCIPAUX.map((l) => renderLink(l.href, l.label, l.icon, l.badge))}
+          </div>
 
-          <p className="px-3 pt-5 pb-2 text-[11px] font-bold uppercase tracking-widest text-muted">
-            Compte
-          </p>
-          {LIENS_COMPTE.map((l) => renderLink(l.href, l.label, l.icon))}
-          {user?.role === "admin" && renderLink(LIENS_ADMIN.href, LIENS_ADMIN.label, LIENS_ADMIN.icon)}
+          {/* Profil / administration, séparés par un trait discret. */}
+          <div className="mt-auto pt-3 border-t border-border/60 space-y-1">
+            {LIENS_COMPTE.map((l) => renderLink(l.href, l.label, l.icon))}
+            {user?.role === "admin" &&
+              renderLink(LIENS_ADMIN.href, LIENS_ADMIN.label, LIENS_ADMIN.icon)}
+          </div>
         </nav>
 
       </aside>
