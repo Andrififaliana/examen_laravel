@@ -1,76 +1,47 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Zarao
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Zarao** est un monorepo composé d'un **backend Laravel** (API REST), d'un
+**frontend Next.js** et d'une base de données **PostgreSQL**. Toute la pile
+(base de données, backend, frontend) est conteneurisée avec Docker.
 
-## About Laravel
+## Démarrage
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## Base de données (Docker)
-
-La base PostgreSQL est containerisée dans Docker :
+### Tout en Docker (recommandé)
 
 ```bash
-# Démarre le conteneur PostgreSQL (port hôte 5433 → 5432 interne)
-docker compose up -d
+docker compose up -d --build
+```
 
-# Arrête le conteneur (les données sont conservées dans le volume zarao_pgdata)
+Le schéma complet (enums, tables métier, tables système Laravel) et les données
+de démo sont créés automatiquement au **premier** démarrage via
+`docker/init/01-schema.sql`.
+
+| Programme            | Service `docker compose` | URL / port                          |
+|----------------------|--------------------------|-------------------------------------|
+| Base de données      | `db`                     | `localhost:5433` (PostgreSQL)       |
+| Backend Laravel      | `backend`                | `http://localhost:8000/api`         |
+| Frontend Next.js     | `frontend`               | `http://localhost:3000`             |
+
+### Commandes de démarrage par programme
+
+| Programme            | Démarrage Docker                    | Démarrage natif                                        |
+|----------------------|-------------------------------------|--------------------------------------------------------|
+| Base de données      | `docker compose up -d db`           | `docker compose up -d db`                              |
+| Backend Laravel      | `docker compose up -d backend`      | `composer install && php artisan serve --port=8000`    |
+| Frontend Next.js     | `docker compose up -d frontend`     | `cd frontend && npm install && npm run dev`            |
+
+### Arrêt / réinitialisation
+
+```bash
+# Arrête tous les conteneurs (les données sont conservées dans le volume zarao_pgdata)
 docker compose down
 
 # Arrête et supprime les données du volume (réinitialisation complète)
-docker compose down -v && docker compose up -d
+docker compose down -v && docker compose up -d --build
 ```
 
-- Le schéma complet (enums, tables métier, tables système Laravel) et les données de démo
-  sont créés automatiquement au **premier** démarrage via `docker/init/01-schema.sql`.
+## Base de données (Docker)
+
 - Configuration : voir les variables `DB_*` dans `.env` (port 5433, base `zarao`,
   utilisateur `postgres`, mot de passe `zarao`). Le conteneur relit ces valeurs
   depuis `.env` au premier démarrage.
@@ -141,7 +112,9 @@ examen_laravel/
 │   │                           #   exchanges, exchange_images, messages, reviews,
 │   │                           #   notifications + tables système (Sanctum, etc.)
 │   └── seeders/                # DatabaseSeeder (utilisateur de test)
-├── docker/init/                # 01-schema.sql (schéma + données de démo, 1er boot)
+├── docker/
+│   ├── backend/                # Dockerfile du backend Laravel (PHP 8.2 + Apache)
+│   └── init/                   # 01-schema.sql (schéma + données de démo, 1er boot)
 ├── routes/                     # api.php, web.php, auth.php, console.php
 ├── frontend/                   # Frontend Next.js (App Router, Tailwind)
 │   ├── app/
@@ -160,7 +133,7 @@ examen_laravel/
 │   │   └── home/               # ctas
 │   └── lib/                    # api.ts, api-client.ts, types.ts, config.ts,
 │                               #   constants.ts, icon-map.ts, utils.ts
-└── docker-compose.yml          # Conteneur PostgreSQL (port hôte 5433)
+└── docker-compose.yml          # Conteneurs db (PostgreSQL), backend et frontend
 ```
 
 ### API (résumé des routes)
@@ -173,6 +146,90 @@ examen_laravel/
   galerie), `/avis`, `/favoris`, `/disponibilites`, `/notifications`.
 - **Admin** : `GET /api/admin/stats`.
 
-## License
+## Messagerie
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+La messagerie permet aux participants d'un échange de discuter entre eux.
+
+### Schéma de données (backend)
+
+Table `messages` (aucun lien direct avec `exchanges` dans la base) :
+
+```text
+messages
+├── id           BIGSERIAL PK
+├── sender_id    BIGINT  FK → users.id
+├── receiver_id  BIGINT  FK → users.id
+├── contenu      TEXT    (non null)
+├── lu           BOOLEAN DEFAULT FALSE
+└── created_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+```
+
+- Modèle `App\Models\Message` : `$timestamps = false` (le timestamp est posé par
+  le défaut SQL `CURRENT_TIMESTAMP`, pas par Eloquent) et `$dates = ['created_at']`
+  pour que la date soit exposée en ISO 8601.
+- L'association à un échange est **implicite** : la table n'a pas de colonne
+  `exchange_id`. Elle est déduite de la paire `(requester_id, expert_id)` de
+  l'échange. La ressource renvoie néanmoins un champ `echangeId` (attribut
+  non persistant posé côté contrôleur).
+
+### Routes API
+
+```
+GET  /api/echanges/{id}/messages   → MessageController@byExchange
+POST /api/echanges/{id}/messages   → MessageController@store
+```
+
+Les deux routes sont protégées par `auth:sanctum`.
+
+### MessageController (logique métier)
+
+- **`byExchange($exchangeId)`** — renvoie les messages d'un échange :
+  1. Charge l'échange (`findOrFail`).
+  2. Récupère les messages dont l'expéditeur/destinataire correspondent à la
+     paire `requester_id` ↔ `expert_id` de l'échange (dans les deux sens).
+  3. Pose `echange_id` sur chaque message (attribut non persistant).
+  4. Retourne la collection `MessageResource`.
+- **`store(Request, $exchangeId)`** — envoie un message :
+  1. Valide `contenu` (requis, string).
+  2. Charge l'échange ; le destinataire est déduit : si l'utilisateur connecté
+     est le demandeur (`requester_id`), il écrit à l'expert (`expert_id`),
+     sinon l'inverse.
+  3. Crée le message (`sender_id`, `receiver_id`, `contenu`, `lu = false`).
+  4. `refresh()` pour recharger `created_at` (défaut SQL) puis `echange_id`
+     posé pour la ressource.
+  5. Retourne la ressource directement (statut 201) — et non une enveloppe
+     `{message, message_data}`.
+
+### MessageResource
+
+```php
+return [
+    'id'           => $this->id,
+    'echangeId'    => $this->echange_id,     // attribut non persistant
+    'expediteurId' => $this->sender_id,
+    'contenu'      => $this->contenu,
+    'lu'           => (bool) $this->lu,
+    'creeLe'       => $this->created_at,     // ISO 8601
+];
+```
+
+### Premier message d'un échange
+
+À la **création d'un échange** (`ExchangeController@store`), si un champ
+`message` est fourni dans la requête, un premier message est inséré :
+expéditeur = demandeur (`requester_id`), destinataire = expert (`expert_id`).
+Ainsi la demande initiale du formulaire *« Demander un échange »* devient la
+première ligne de la conversation.
+
+### Côté frontend
+
+- `frontend/lib/api.ts` : `getMessages(echangeId)` (GET) et
+  `envoyerMessage(echangeId, contenu)` (POST) ; `apiRequest` dé-enveloppe la
+  ressource `{"data": {...}}` pour renvoyer l'objet `Message` brut.
+- `frontend/app/(dashboard)/messages/page.tsx` : liste des conversations
+  (échanges de l'utilisateur), fenêtre de discussion, envoi optimiste
+  (le message renvoyé par le POST est ajouté à la liste locale).
+
+## Licence
+
+Zarao est un logiciel open source distribué sous la licence [MIT](https://opensource.org/licenses/MIT).
