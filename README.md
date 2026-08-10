@@ -173,12 +173,65 @@ examen_laravel/
 ### API (résumé des routes)
 
 - **Publiques** : `GET /api/users`, `GET /api/users/{id}`,
-  `GET /api/categories`, `GET /api/competences`, `POST /api/register`,
-  `POST /api/login`.
+  `GET /api/categories`, `GET /api/competences`, `GET /api/competences/flux`,
+  `GET /api/publications` (fil d'actualité), `GET /api/publications/{id}/commentaires`,
+  `POST /api/register`, `POST /api/login`.
 - **Protégées (Sanctum)** : `/me`, `/logout`, mutations users/catégories/
   compétences, `/besoins`, `/demandes`, `/echanges` (CRUD + messages +
-  galerie), `/avis`, `/favoris`, `/disponibilites`, `/notifications`.
+  galerie), `/avis`, `/favoris`, `/disponibilites`, `/notifications`, et le
+  fil d'actualité : `POST /api/publications`, `DELETE /api/publications/{id}`,
+  `POST /api/publications/{id}/reactions`, `POST /api/publications/{id}/commentaires`,
+  `DELETE /api/commentaires/{id}`.
 - **Admin** : `GET /api/admin/stats`.
+
+## Fil d'actualité
+
+Le fil d'actualité (page `/fil`) transforme la plateforme en communauté :
+les membres publient, réagissent (« Encourager » / « Adorer ») et commentent.
+
+- **Onglet Actualité** : fil des publications, triées de la plus récente à la
+  plus ancienne (lecture publique, publication/réaction/commentaire réservés
+  aux membres connectés).
+- **Onglet Compétences** : dernières compétences ajoutées par la communauté
+  (offre/demande) avec leur auteur — un bouton « Demander un échange » mène à
+  la demande pré-remplie.
+
+### Schéma de données (backend)
+
+```text
+publications
+├── id           BIGSERIAL PK
+├── user_id      BIGINT  FK → users.id (auteur)
+├── contenu      TEXT
+└── created_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+publication_reactions        -- une ligne par (publication, utilisateur)
+├── id                 BIGSERIAL PK
+├── publication_id     BIGINT  FK → publications.id
+├── user_id            BIGINT  FK → users.id
+├── type_reaction      VARCHAR(20)  → ENCOURAGER | ADORER
+└── created_at         TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+       UNIQUE (publication_id, user_id)
+
+publication_comments
+├── id               BIGSERIAL PK
+├── publication_id   BIGINT  FK → publications.id
+├── user_id          BIGINT  FK → users.id
+├── contenu          TEXT
+└── created_at       TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+```
+
+- Modèles `Publication`, `PublicationReaction`, `PublicationComment` :
+  `$timestamps = false` (horodatage posé par `CURRENT_TIMESTAMP`) et
+  `$dates = ['created_at']` (dates exposées en ISO 8601).
+- **Réaction : une seule par utilisateur et par publication** (contrainte
+  `UNIQUE`). Le basculement `POST /publications/{id}/reactions` crée, change
+  ou supprime la réaction selon le type envoyé.
+- **Compteurs anti N+1** : le fil charge en une requête le nombre
+  d'« encourager », d'« adorer » et de commentaires (avecCount), puis les
+  réactions de l'utilisateur connecté (une seule requête `pluck`).
+- **Suppression cascade** : détruire une publication supprime ses réactions
+  et commentaires (FK `ON DELETE CASCADE`).
 
 ## Messagerie
 
