@@ -55,11 +55,11 @@ class MessageController extends Controller
             'lu' => false,
         ]);
 
+        // Relit la ligne depuis la base pour récupérer created_at (défaut SQL),
+        // puis attache l'échange (attribut non persistant) pour la ressource.
+        $message->refresh();
         $message->echange_id = (int) $exchangeId;
 
-        return response()->json([
-            'message' => 'Message créé',
-            'message_data' => new MessageResource($message),
-        ], 201);
+        return (new MessageResource($message))->response()->setStatusCode(201);
     }
 }
