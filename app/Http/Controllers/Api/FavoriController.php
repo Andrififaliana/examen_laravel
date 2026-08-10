@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\FavoriResource;
 use App\Models\Favori;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class FavoriController extends Controller
@@ -16,6 +17,11 @@ class FavoriController extends Controller
             ->where('user_id', $request->user()->id)
             ->orderByDesc('created_at')
             ->get();
+
+        // Pré-charge en masse les agrégats des experts (note moyenne, nb d'avis,
+        // nb d'échanges) : évite le N+1 dans l'UserResource embarqué.
+        $experts = $favoris->map(fn ($f) => $f->expert)->filter()->values();
+        User::prechargeAgregats($experts);
 
         return FavoriResource::collection($favoris);
     }
@@ -34,7 +40,7 @@ class FavoriController extends Controller
 
         return response()->json([
             'message' => 'Favori ajouté',
-            'favori' => new FavoriResource($favori),
+            'favori' => new FavoriResource($favori->load('expert')),
         ], 201);
     }
 
