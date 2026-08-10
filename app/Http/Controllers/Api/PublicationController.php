@@ -5,8 +5,11 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\PublicationResource;
 use App\Models\Publication;
+use App\Models\PublicationImage;
 use App\Models\PublicationReaction;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class PublicationController extends Controller
 {
@@ -28,7 +31,7 @@ class PublicationController extends Controller
     public function index(Request $request)
     {
         $publications = $this->avecCompteurs(
-            Publication::with('user')->latest('created_at')
+            Publication::with(['user', 'images'])->latest('created_at')
         )->paginate(20);
 
         // Réaction de l'utilisateur connecté sur chaque publication (évite le N+1).
@@ -47,11 +50,13 @@ class PublicationController extends Controller
         return PublicationResource::collection($publications);
     }
 
-    /** Publier un message sur le fil (authentifié). */
+    /** Publier un message (avec photos éventuelles) sur le fil (authentifié). */
     public function store(Request $request)
     {
         $request->validate([
             'contenu' => 'required|string|max:2000',
+            'images' => 'array|max:6',
+            'images.*' => 'image|mimes:jpeg,png,webp,gif|max:5120',
         ]);
 
         $publication = Publication::create([
@@ -59,8 +64,23 @@ class PublicationController extends Controller
             'contenu' => $request->contenu,
         ]);
 
+        // Enregistre les photos jointes sur le disque « public », dans l'ordre.
+        foreach ($request->file('images', []) as $position => $image) {
+            $nom = 'img-' . Str::random(16) . '.' . $image->getClientOriginalExtension();
+
+            PublicationImage::create([
+                'publication_id' => $publication->id,
+                'chemin' => $image->storeAs(
+                    "publications/{$publication->id}",
+                    $nom,
+                    'public'
+                ),
+                'position' => $position,
+            ]);
+        }
+
         $publication = $this->avecCompteurs(
-            Publication::with('user')->whereKey($publication->id)
+            Publication::with('images')->whereKey($publication->id)
         )->first();
         $publication->ma_reaction = null;
 
@@ -76,6 +96,11 @@ class PublicationController extends Controller
 
         if ($publication->user_id !== $request->user()->id && $request->user()->role !== 'ADMIN') {
             abort(403, 'Action non autorisée.');
+        }
+
+        // Nettoie les fichiers physiques avant suppression (cascade en base).
+        if ($publication->images->isNotEmpty()) {
+            Storage::disk('public')->deleteDirectory("publications/{$publication->id}");
         }
 
         $publication->delete();

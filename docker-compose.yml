@@ -14,7 +14,7 @@ services:
       TZ: Indian/Antananarivo
       PGTZ: Indian/Antananarivo
     ports:
-      # Port hôte 5433 → port interne 5432 (5432 est occupé par un autre projet)
+      # Port hôte 5433 -> port interne 5432 (5432 est occupé par un autre projet)
       - "5433:5432"
     volumes:
       # Postgres 18+ exige le montage sur /var/lib/postgresql (sous-dossier data)
@@ -55,8 +55,11 @@ services:
       # Origines autorisées pour CORS (frontend Next.js)
       CORS_ALLOWED_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
     ports:
-      # Port hôte 8000 → Apache (port interne 80)
+      # Port hôte 8000 -> Apache (port interne 80)
       - "8000:80"
+    volumes:
+      # Persistance des fichiers uploadés (photos des publications).
+      - zarao_uploads:/app/storage/app/public
     depends_on:
       db:
         condition: service_healthy
@@ -80,3 +83,4 @@ services:
 
 volumes:
   zarao_pgdata:
+  zarao_uploads:

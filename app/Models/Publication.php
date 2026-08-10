@@ -38,4 +38,11 @@ class Publication extends Model
     {
         return $this->hasMany(PublicationComment::class, 'publication_id');
     }
+
+    /** Images (photos) jointes à la publication, dans l'ordre d'affichage. */
+    public function images()
+    {
+        return $this->hasMany(PublicationImage::class, 'publication_id')
+            ->orderBy('position');
+    }
 }
