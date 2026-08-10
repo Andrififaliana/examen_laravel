@@ -39,7 +39,7 @@ class LearningNeedController extends Controller
 
         return response()->json([
             'message' => "Besoin d'apprentissage créé",
-            'learning_need' => new BesoinResource($need),
+            'learning_need' => new BesoinResource($need->load('skill')),
         ], 201);
     }
 }

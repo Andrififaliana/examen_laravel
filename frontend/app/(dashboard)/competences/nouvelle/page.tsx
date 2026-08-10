@@ -116,6 +116,11 @@ export default function NouvelleCompetencePage() {
                 <option value="offre">Je peux enseigner (offre)</option>
                 <option value="demande">Je souhaite apprendre (demande)</option>
               </Select>
+              {form.type === "demande" && (
+                <p className="mt-2 text-xs text-accent/80 bg-accent/10 rounded-xl px-3 py-2">
+                  Un besoin d'apprentissage sera créé automatiquement et apparaîtra dans « Mes besoins ».
+                </p>
+              )}
             </Field>
             <Field label="Niveau">
               <Select
