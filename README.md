@@ -188,6 +188,8 @@ examen_laravel/
 
 Le fil d'actualité (page `/fil`) transforme la plateforme en communauté :
 les membres publient, réagissent (« Encourager » / « Adorer ») et commentent.
+Il est **intégré à l'espace connecté** (sidebar) : l'utilisateur reste dans son
+espace au lieu d'être renvoyé vers les pages publiques.
 
 - **Onglet Actualité** : fil des publications, triées de la plus récente à la
   plus ancienne (lecture publique, publication/réaction/commentaire réservés
@@ -195,6 +197,13 @@ les membres publient, réagissent (« Encourager » / « Adorer ») et commenten
 - **Onglet Compétences** : dernières compétences ajoutées par la communauté
   (offre/demande) avec leur auteur — un bouton « Demander un échange » mène à
   la demande pré-remplie.
+
+### Détail d'une compétence
+
+La page `/competences/{id}` (espace connecté) présente une compétence avec sa
+propre **section « À propos de l'auteur »** : avatar, bio, note moyenne et
+compétences du membre, avec un bouton pour demander un échange directement. La
+liste « Mes compétences » pointe vers ce détail, ainsi que les cartes du fil.
 
 ### Schéma de données (backend)
 
