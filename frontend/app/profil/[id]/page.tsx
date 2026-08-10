@@ -7,6 +7,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Badge, BadgeNiveau } from "@/components/ui/badge";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Rating } from "@/components/ui/rating";
+import { FavoriteButton } from "@/components/favoris/favorite-button";
 import { getProfilPublic } from "@/lib/api";
 import { STATUT_BESOIN_LABELS } from "@/lib/constants";
 import { formatNote, nomComplet, tempsRelatif } from "@/lib/utils";
@@ -57,10 +58,13 @@ export default async function ProfilPublicPage({ params }: PageProps) {
                 <span>· Membre depuis {new Date(profil.creeLe).getFullYear()}</span>
               </div>
             </div>
-            <Link href={`/echanges/nouveau?expert=${profil.id}`} className="btn-accent inline-flex items-center gap-2 shrink-0">
-              <MessageSquare className="size-4" />
-              Demander un échange
-            </Link>
+            <div className="flex items-center gap-2 shrink-0">
+              <FavoriteButton expertId={profil.id} />
+              <Link href={`/echanges/nouveau?expert=${profil.id}`} className="btn-accent inline-flex items-center gap-2">
+                <MessageSquare className="size-4" />
+                Demander un échange
+              </Link>
+            </div>
           </div>
         </div>
       </section>

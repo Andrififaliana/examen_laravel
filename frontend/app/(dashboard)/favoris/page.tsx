@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Heart, MapPin, Star } from "lucide-react";
+import { Heart, MapPin, Star, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/auth-context";
 import { Avatar } from "@/components/ui/avatar";
@@ -10,26 +10,35 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Rating } from "@/components/ui/rating";
-import { getFavoris, getUtilisateurs } from "@/lib/api";
-import type { Favori, User } from "@/lib/types";
+import { getFavoris, supprimerFavori } from "@/lib/api";
+import type { Favori } from "@/lib/types";
 import { formatNote, nomComplet } from "@/lib/utils";
 
 export default function FavorisPage() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [favoris, setFavoris] = useState<Favori[]>([]);
-  const [users, setUsers] = useState<User[]>([]);
   const [chargement, setChargement] = useState(true);
+  const [retraitEnCours, setRetraitEnCours] = useState<number | null>(null);
 
   useEffect(() => {
     if (!user) return;
-    Promise.all([getFavoris(), getUtilisateurs()])
-      .then(([f, u]) => {
-        setFavoris(f);
-        setUsers(u);
-      })
+    getFavoris()
+      .then((f) => setFavoris(f))
       .finally(() => setChargement(false));
   }, [user]);
+
+  async function retirer(favoriId: number) {
+    setRetraitEnCours(favoriId);
+    try {
+      await supprimerFavori(favoriId);
+      setFavoris((prev) => prev.filter((f) => f.id !== favoriId));
+    } catch {
+      /* erreur silencieuse : la carte reste affichée */
+    } finally {
+      setRetraitEnCours(null);
+    }
+  }
 
   // Garde-fou : utilisateur non authentifié → redirection (pas de spinner infini).
   useEffect(() => {
@@ -50,9 +59,7 @@ export default function FavorisPage() {
     return null;
   }
 
-  const experts = favoris
-    .map((f) => users.find((u) => u.id === f.expertId))
-    .filter((u): u is User => Boolean(u));
+  const favorisValides = favoris.filter((f) => f.expert !== null);
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -63,7 +70,7 @@ export default function FavorisPage() {
         </p>
       </div>
 
-      {experts.length === 0 ? (
+      {favorisValides.length === 0 ? (
         <Card>
           <EmptyState
             icon={Heart}
@@ -78,50 +85,62 @@ export default function FavorisPage() {
         </Card>
       ) : (
         <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
-          {experts.map((expert) => (
-            <Card key={expert.id} hover className="flex flex-col gap-3">
-              <div className="flex items-center gap-3">
-                <Avatar nom={expert.nom} prenom={expert.prenom} id={expert.id} photo={expert.photo} size="lg" />
-                <div className="min-w-0 flex-1">
-                  <p className="font-display font-bold text-text truncate">
-                    {nomComplet(expert)}
-                  </p>
-                  <div className="flex items-center gap-1 text-xs text-muted mt-0.5">
-                    {expert.localisation ? (
-                      <>
-                        <MapPin className="size-3" />
-                        {expert.localisation}
-                      </>
-                    ) : (
-                      <span>Localisation inconnue</span>
-                    )}
+          {favorisValides.map((f) => {
+            const expert = f.expert!;
+            return (
+              <Card key={f.id} hover className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <Avatar nom={expert.nom} prenom={expert.prenom} id={expert.id} photo={expert.photo} size="lg" />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display font-bold text-text truncate">
+                      {nomComplet(expert)}
+                    </p>
+                    <div className="flex items-center gap-1 text-xs text-muted mt-0.5">
+                      {expert.localisation ? (
+                        <>
+                          <MapPin className="size-3" />
+                          {expert.localisation}
+                        </>
+                      ) : (
+                        <span>Localisation inconnue</span>
+                      )}
+                    </div>
                   </div>
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-text">
+                    <Star className="size-4 text-accent fill-current" />
+                    {formatNote(expert.noteMoyenne)}
+                  </span>
                 </div>
-                <span className="inline-flex items-center gap-1 text-sm font-semibold text-text">
-                  <Star className="size-4 text-accent fill-current" />
-                  {formatNote(expert.noteMoyenne)}
-                </span>
-              </div>
-              <p className="text-sm text-muted leading-relaxed line-clamp-2">
-                {expert.biographie || "Aucune biographie renseignée."}
-              </p>
-              <Rating note={expert.noteMoyenne} nbAvis={expert.nbAvis} size="sm" />
-              <div className="flex gap-2 mt-auto">
-                <Link
-                  href={`/profil/${expert.id}`}
-                  className="btn-outline flex-1 justify-center inline-flex items-center text-sm"
-                >
-                  Voir le profil
-                </Link>
-                <Link
-                  href={`/echanges/nouveau?expert=${expert.id}`}
-                  className="btn-primary flex-1 justify-center inline-flex items-center text-sm"
-                >
-                  Demander un échange
-                </Link>
-              </div>
-            </Card>
-          ))}
+                <p className="text-sm text-muted leading-relaxed line-clamp-2">
+                  {expert.biographie || "Aucune biographie renseignée."}
+                </p>
+                <Rating note={expert.noteMoyenne} nbAvis={expert.nbAvis} size="sm" />
+                <div className="flex gap-2 mt-auto">
+                  <Link
+                    href={`/profil/${expert.id}`}
+                    className="btn-outline flex-1 justify-center inline-flex items-center text-sm"
+                  >
+                    Voir le profil
+                  </Link>
+                  <Link
+                    href={`/echanges/nouveau?expert=${expert.id}`}
+                    className="btn-primary flex-1 justify-center inline-flex items-center text-sm"
+                  >
+                    Demander un échange
+                  </Link>
+                  <Button
+                    variant="danger"
+                    size="icon"
+                    loading={retraitEnCours === f.id}
+                    onClick={() => retirer(f.id)}
+                    aria-label={`Retirer ${nomComplet(expert)} des favoris`}
+                  >
+                    <Trash2 className="size-4" />
+                  </Button>
+                </div>
+              </Card>
+            );
+          })}
         </div>
       )}
     </div>
