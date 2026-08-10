@@ -191,6 +191,12 @@ les membres publient, réagissent (« Encourager » / « Adorer ») et commenten
 Il est **intégré à l'espace connecté** (sidebar) : l'utilisateur reste dans son
 espace au lieu d'être renvoyé vers les pages publiques.
 
+Les publications acceptent des **photos** (jusqu'à 6, 5 Mo chacune, formats
+jpeg/png/webp/gif) : sélection dans le composant de rédaction, aperçu avant
+publication, affichage en grille et plein écran au clic. Les fichiers sont
+stockés dans `storage/app/public` (volume Docker `zarao_uploads` pour la
+persistance) et servis via `/storage/**`.
+
 - **Onglet Actualité** : fil des publications, triées de la plus récente à la
   plus ancienne (lecture publique, publication/réaction/commentaire réservés
   aux membres connectés).
