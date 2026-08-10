@@ -15,6 +15,9 @@ use App\Http\Controllers\Api\DemandeController;
 use App\Http\Controllers\Api\FavoriController;
 use App\Http\Controllers\Api\DisponibiliteController;
 use App\Http\Controllers\Api\StatsController;
+use App\Http\Controllers\Api\PublicationController;
+use App\Http\Controllers\Api\PublicationReactionController;
+use App\Http\Controllers\Api\PublicationCommentController;
 
 // ---------------------------------------------------------------------------
 // Routes publiques (lecture) — pages publiques du frontend (/recherche,
@@ -25,7 +28,12 @@ Route::get('/users/{id}', [UserController::class, 'show']);
 Route::get('/users/{id}/competences', [SkillController::class, 'byUser']);
 Route::get('/categories', [CategoryController::class, 'index']);
 Route::get('/competences', [SkillController::class, 'index']);
+Route::get('/competences/flux', [SkillController::class, 'flux']);
 Route::get('/competences/{id}', [SkillController::class, 'show']);
+
+// ---- Fil d'actualité (lecture publique) ----
+Route::get('/publications', [PublicationController::class, 'index']);
+Route::get('/publications/{id}/commentaires', [PublicationCommentController::class, 'index']);
 
 // Authentification (publique)
 Route::post('/register', [AuthController::class, 'register']);
@@ -52,6 +60,13 @@ Route::middleware('auth:sanctum')->group(function () {
     // ---- Compétences : mutations ----
     Route::post('/competences', [SkillController::class, 'store']);
     Route::delete('/competences/{id}', [SkillController::class, 'destroy']);
+
+    // ---- Fil d'actualité : publications, réactions, commentaires ----
+    Route::post('/publications', [PublicationController::class, 'store']);
+    Route::delete('/publications/{id}', [PublicationController::class, 'destroy']);
+    Route::post('/publications/{id}/reactions', [PublicationReactionController::class, 'toggle']);
+    Route::post('/publications/{id}/commentaires', [PublicationCommentController::class, 'store']);
+    Route::delete('/commentaires/{id}', [PublicationCommentController::class, 'destroy']);
 
     // ---- Besoins d'apprentissage ----
     Route::get('/besoins', [LearningNeedController::class, 'index']);

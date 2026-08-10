@@ -4,14 +4,28 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\CompetenceResource;
+use App\Http\Resources\FluxCompetenceResource;
+use App\Models\LearningNeed;
 use App\Models\Skill;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class SkillController extends Controller
 {
     public function index()
     {
         return CompetenceResource::collection(Skill::with(['user', 'category'])->get());
+    }
+
+    /** Fil des compétences (page /fil) : moins récentes avec l'auteur embarqué. */
+    public function flux()
+    {
+        $skills = Skill::with(['user', 'category'])
+            ->latest('created_at')
+            ->limit(100)
+            ->get();
+
+        return FluxCompetenceResource::collection($skills);
     }
 
     /** Compétences d'un utilisateur donné (GET /users/{id}/competences). */
@@ -42,13 +56,30 @@ class SkillController extends Controller
         });
         $type = strtoupper($request->type);
 
-        $skill = Skill::create([
-            'nom' => $request->nom,
-            'niveau' => $niveau,
-            'type' => $type,
-            'user_id' => $request->user()->id,
-            'category_id' => $request->categorieId,
-        ]);
+        // Transaction : la compétence et son besoin (si DEMANDE) doivent être
+        // créés atomiquement — pas de compétence DEMANDE orpheline sans besoin.
+        $skill = DB::transaction(function () use ($request, $niveau, $type) {
+            $skill = Skill::create([
+                'nom' => $request->nom,
+                'niveau' => $niveau,
+                'type' => $type,
+                'user_id' => $request->user()->id,
+                'category_id' => $request->categorieId,
+            ]);
+
+            // Une compétence de type DEMANDE EST un besoin d'apprentissage : on
+            // crée automatiquement le besoin lié pour que « Mes besoins » reste cohérent.
+            if ($type === 'DEMANDE') {
+                LearningNeed::create([
+                    'user_id' => $skill->user_id,
+                    'skill_id' => $skill->id,
+                    'objectif' => $request->description ?: 'Je souhaite apprendre cette compétence.',
+                    'statut' => 'EN_ATTENTE',
+                ]);
+            }
+
+            return $skill;
+        });
 
         return response()->json([
             'message' => 'Compétence créée',
@@ -66,7 +97,13 @@ class SkillController extends Controller
     public function destroy($id)
     {
         $skill = Skill::findOrFail($id);
-        $skill->delete();
+
+        // Suppression atomique : les besoins liés (FK learning_needs.skill_id
+        // sans cascade) puis la compétence — jamais de DEMANDE orpheline.
+        DB::transaction(function () use ($skill) {
+            LearningNeed::where('skill_id', $skill->id)->delete();
+            $skill->delete();
+        });
 
         return response()->json([
             'message' => 'Compétence supprimée',

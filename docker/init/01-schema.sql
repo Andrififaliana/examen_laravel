@@ -289,6 +289,40 @@ CREATE TABLE password_reset_tokens (
 );
 
 -- ==========================
+-- FIL D'ACTUALITÉ (réseau)
+-- ==========================
+CREATE TABLE publications (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    contenu TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+-- Réactions « encourager » / « adorer » :
+-- une seule réaction par utilisateur et par publication.
+CREATE TABLE publication_reactions (
+    id BIGSERIAL PRIMARY KEY,
+    publication_id BIGINT NOT NULL,
+    user_id BIGINT NOT NULL,
+    type_reaction VARCHAR(20) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (publication_id) REFERENCES publications (id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    UNIQUE (publication_id, user_id)
+);
+
+CREATE TABLE publication_comments (
+    id BIGSERIAL PRIMARY KEY,
+    publication_id BIGINT NOT NULL,
+    user_id BIGINT NOT NULL,
+    contenu TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (publication_id) REFERENCES publications (id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+-- ==========================
 -- TABLE DES MIGRATIONS LARAVEL
 -- Pré-remplie pour que `php artisan migrate` soit un no-op
 -- (le schéma est géré par ce script)
@@ -304,7 +338,8 @@ INSERT INTO migrations (migration, batch) VALUES
 ('2019_12_14_000001_create_personal_access_tokens_table', 1),
 ('2026_08_01_000001_create_demandes_echange_table', 2),
 ('2026_08_01_000002_create_favoris_table', 2),
-('2026_08_01_000003_create_disponibilites_table', 2);
+('2026_08_01_000003_create_disponibilites_table', 2),
+('2026_08_10_000001_create_publications_tables', 2);
 
 -- ==========================
 -- INDEX POUR RECHERCHE RAPIDE
@@ -481,6 +516,36 @@ INSERT INTO exchange_images (id, exchange_id, user_id, image_url, description, c
 (3, 8, 4, 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=80', 'Exercice Photoshop terminé.', CURRENT_TIMESTAMP),
 (4, 10, 6, 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80', 'Cours d''anglais en groupe.', CURRENT_TIMESTAMP);
 
+-- ---- Publications du fil d'actualité (6) ----
+INSERT INTO publications (id, user_id, contenu, created_at) VALUES
+(1, 9, 'Je viens de déployer mon dernier projet Laravel avec Docker. Si quelqu''un veut des conseils pour conteneuriser son app, je suis dispo !', CURRENT_TIMESTAMP - INTERVAL '26 hours'),
+(2, 2, 'J''apprends le design UI ce mois-ci et je cherche des échanges sur Figma. Qui peut m''aider à faire mes premières maquettes ?', CURRENT_TIMESTAMP - INTERVAL '22 hours'),
+(3, 7, 'Nouvelle série de photos de mon studio ! Je partagerai bientôt mes astuces de montage ici même.', CURRENT_TIMESTAMP - INTERVAL '18 hours'),
+(4, 6, 'Petite info pratique : je propose désormais des sessions d''anglais en petits groupes le samedi matin. Contactez-moi !', CURRENT_TIMESTAMP - INTERVAL '12 hours'),
+(5, 1, 'Bienvenue aux nouveaux membres de la communauté Zarao ! Pensez à compléter vos compétences.', CURRENT_TIMESTAMP - INTERVAL '6 hours'),
+(6, 8, 'Je viens de créer un guide SEO pour les débutants. Faites-moi signe si ça vous intéresse !', CURRENT_TIMESTAMP - INTERVAL '2 hours');
+
+-- ---- Réactions (11) : mix encourager / adorer ----
+INSERT INTO publication_reactions (publication_id, user_id, type_reaction, created_at) VALUES
+(1, 2, 'ENCOURAGER', CURRENT_TIMESTAMP),
+(1, 4, 'ADORER', CURRENT_TIMESTAMP),
+(1, 10, 'ENCOURAGER', CURRENT_TIMESTAMP),
+(2, 3, 'ADORER', CURRENT_TIMESTAMP),
+(2, 9, 'ENCOURAGER', CURRENT_TIMESTAMP),
+(3, 6, 'ENCOURAGER', CURRENT_TIMESTAMP),
+(3, 7, 'ADORER', CURRENT_TIMESTAMP),
+(4, 2, 'ENCOURAGER', CURRENT_TIMESTAMP),
+(4, 4, 'ENCOURAGER', CURRENT_TIMESTAMP),
+(5, 8, 'ADORER', CURRENT_TIMESTAMP),
+(6, 7, 'ENCOURAGER', CURRENT_TIMESTAMP);
+
+-- ---- Commentaires (4) ----
+INSERT INTO publication_comments (id, publication_id, user_id, contenu, created_at) VALUES
+(1, 1, 4, 'Bravo, le déploiement Docker, c''est la classe !', CURRENT_TIMESTAMP - INTERVAL '24 hours'),
+(2, 1, 9, 'Merci Lala, n''hésite pas si tu as des questions !', CURRENT_TIMESTAMP - INTERVAL '23 hours'),
+(3, 2, 3, 'Ça m''intéresse ! Compte sur moi pour t''aider sur les maquettes.', CURRENT_TIMESTAMP - INTERVAL '20 hours'),
+(4, 5, 1, 'Merci à vous, la communauté grandit chaque jour !', CURRENT_TIMESTAMP - INTERVAL '5 hours');
+
 -- Réinitialise les séquences après insertion avec des IDs explicites
 SELECT setval(pg_get_serial_sequence('users', 'id'), (SELECT MAX(id) FROM users));
 SELECT setval(pg_get_serial_sequence('categories', 'id'), (SELECT MAX(id) FROM categories));
@@ -494,3 +559,6 @@ SELECT setval(pg_get_serial_sequence('favoris', 'id'), (SELECT MAX(id) FROM favo
 SELECT setval(pg_get_serial_sequence('demandes_echange', 'id'), (SELECT MAX(id) FROM demandes_echange));
 SELECT setval(pg_get_serial_sequence('disponibilites', 'id'), (SELECT MAX(id) FROM disponibilites));
 SELECT setval(pg_get_serial_sequence('exchange_images', 'id'), (SELECT MAX(id) FROM exchange_images));
+SELECT setval(pg_get_serial_sequence('publications', 'id'), (SELECT MAX(id) FROM publications));
+SELECT setval(pg_get_serial_sequence('publication_reactions', 'id'), (SELECT MAX(id) FROM publication_reactions));
+SELECT setval(pg_get_serial_sequence('publication_comments', 'id'), (SELECT MAX(id) FROM publication_comments));
