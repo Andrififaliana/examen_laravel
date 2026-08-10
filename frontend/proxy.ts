@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 const AUTH_PAGES = ["/connexion", "/inscription", "/mot-de-passe-oublie"];
 const PUBLIC_PAGES = ["/", "/recherche", "/explorer"];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get("token")?.value;
   const role = request.cookies.get("role")?.value;
