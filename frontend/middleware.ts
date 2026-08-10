@@ -43,6 +43,7 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     "/tableau-de-bord/:path*",
+    "/fil",
     "/competences/:path*",
     "/besoins/:path*",
     "/echanges/:path*",
