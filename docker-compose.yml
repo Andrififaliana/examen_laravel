@@ -69,6 +69,10 @@ services:
         NEXT_PUBLIC_API_URL: http://localhost:8000/api
     container_name: zarao_frontend
     restart: unless-stopped
+    environment:
+      # URL interne du backend pour les appels côté serveur (server components).
+      # Apache écoute sur le port 80 dans le conteneur (le 8000 n'est que le port hôte).
+      API_URL_INTERNE: http://backend:80/api
     ports:
       - "3000:3000"
     depends_on:

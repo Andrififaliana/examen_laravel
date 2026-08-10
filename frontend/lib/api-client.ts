@@ -5,7 +5,7 @@
  * le jeton d'authentification est envoyé via l'en-tête Authorization.
  */
 
-import { API_URL } from "./config";
+import { API_URL, API_URL_INTERNE } from "./config";
 import type { LoginPayload, RegisterPayload, User } from "./types";
 
 /**
@@ -39,7 +39,10 @@ export async function apiRequest<T>(
   };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const res = await fetch(`${API_URL}${path}`, {
+  // Côté serveur (server components) on joint le backend via le réseau Docker ;
+  // côté navigateur on garde l'URL publique.
+  const baseUrl = typeof window === "undefined" ? API_URL_INTERNE : API_URL;
+  const res = await fetch(`${baseUrl}${path}`, {
     ...options,
     headers,
     cache: "no-store",
