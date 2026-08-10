@@ -155,7 +155,7 @@ examen_laravel/
 │   │   ├── (auth)/             # connexion, inscription, mot-de-passe-oublie
 │   │   ├── (dashboard)/        # tableau-de-bord, explorer, profil, echanges,
 │   │   │                       #   notifications, messages, competences, favoris,
-│   │   │                       #   besoins, admin (utilisateurs, echanges,
+│   │   │                       #   besoins, fil, admin (utilisateurs, echanges,
 │   │   │                       #   categories, avis)
 │   │   ├── recherche/          # Recherche publique d'utilisateurs
 │   │   └── profil/[id]/        # Profil public d'un utilisateur
@@ -164,6 +164,7 @@ examen_laravel/
 │   │   ├── ui/                 # button, card, input, badge, avatar, modal, etc.
 │   │   ├── admin/              # admin-nav, admin-guard
 │   │   ├── skills/             # skill-card
+│   │   ├── favoris/            # favorite-button (bouton cœur ajouter/retirer)
 │   │   └── home/               # ctas
 │   └── lib/                    # api.ts, api-client.ts, types.ts, config.ts,
 │                               #   constants.ts, icon-map.ts, utils.ts
@@ -211,6 +212,17 @@ propre **section « À propos de l'auteur »** : avatar, bio, note moyenne et
 compétences du membre, avec un bouton pour demander un échange directement. La
 liste « Mes compétences » pointe vers ce détail, ainsi que les cartes du fil.
 
+#### Compétences DEMANDE ↔ besoins d'apprentissage
+
+Une compétence de type `DEMANDE` **est** un besoin d'apprentissage : à sa
+création (`POST /api/competences`), la plateforme crée automatiquement dans la
+même transaction une ligne `learning_needs` liée (statut `EN_ATTENTE`,
+objectif = description fournie ou message par défaut). La suppression d'une
+compétence (`DELETE /api/competences/{id}`) supprime elle aussi, en
+transaction, ses besoins liés : il n'existe jamais de compétence DEMANDE ni de
+besoin orphelin. Le formulaire « Nouvelle compétence » l'annonce à
+l'utilisateur quand il choisit *« Je souhaite apprendre (demande) »*.
+
 ### Schéma de données (backend)
 
 ```text
@@ -247,6 +259,54 @@ publication_comments
   réactions de l'utilisateur connecté (une seule requête `pluck`).
 - **Suppression cascade** : détruire une publication supprime ses réactions
   et commentaires (FK `ON DELETE CASCADE`).
+
+## Favoris
+
+Chaque membre (espace connecté) peut enregistrer des experts pour les retrouver
+facilement. L'ajout/le retrait se font directement depuis le **profil public**
+d'un expert (bouton cœur). Si un visiteur non connecté clique sur le cœur, il
+est redirigé vers la page de connexion.
+
+### Schéma de données (backend)
+
+Table `favoris` : une ligne par paire (membre, expert).
+
+```text
+favoris
+├── id          BIGSERIAL PK
+├── user_id     BIGINT  FK → users.id     (membre qui enregistre)
+├── expert_id   BIGINT  FK → users.id     (expert enregistré)
+└── created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+       UNIQUE (user_id, expert_id)          -- pas de doublon
+```
+
+- Modèle `App\Models\Favori` ; contrainte `UNIQUE (user_id, expert_id)` garantie
+  par la base : `store` utilise `firstOrCreate` (ajouter un favori déjà présent
+  est sans effet).
+- `FavoriResource` **embarque l'expert complet** (relation `expert`) : note
+  moyenne, nombre d'avis et d'échanges sont fournis via le `UserResource`
+  embarqué. Le frontend n'a donc plus à joindre `/users` pour afficher la carte.
+- **Pré-charge en masse** (`User::prechargeAgregats`) des agrégats des experts
+  dans `FavoriController@index` : même technique anti N+1 que `GET /users`
+  (3 requêtes au lieu de 1 par expert).
+
+### Routes API
+
+```
+GET    /api/favoris          → favoris de l'utilisateur connecté
+POST   /api/favoris          → ajouter un favori (body : { expertId })
+DELETE /api/favoris/{id}     → retirer un favori (propriétaire uniquement)
+```
+
+### Côté frontend
+
+- `frontend/components/favoris/favorite-button.tsx` : bouton cœur réutilisable
+  (`FavoriteButton`), état courant (favori ou non) chargé depuis `/favoris`,
+  bascule add/remove, redirection `/connexion?next=/profil/{id}` si non connecté.
+- `frontend/app/(dashboard)/favoris/page.tsx` : « Mes favoris » — cartes des
+  experts (avatar, bio, note, nombre d'avis) avec les boutons « Voir le profil »,
+  « Demander un échange » et un bouton de retrait direct (suppression optimiste
+  locale).
 
 ## Messagerie
 
