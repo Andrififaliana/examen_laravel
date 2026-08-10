@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Heart, MessageCircle, Sparkles, Trash2 } from "lucide-react";
+import { Heart, MessageCircle, Sparkles, Trash2, X } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth-context";
@@ -47,6 +47,7 @@ export function PublicationCard({
   const [commentaires, setCommentaires] = useState<CommentairePublication[]>([]);
   const [commentaire, setCommentaire] = useState("");
   const [chargement, setChargement] = useState(false);
+  const [imageOuverte, setImageOuverte] = useState<string | null>(null);
 
   async function reaction(type: TypeReaction) {
     if (!user) {
@@ -149,6 +150,65 @@ export function PublicationCard({
       <p className="mt-3 text-sm leading-relaxed text-text whitespace-pre-wrap">
         {publication.contenu}
       </p>
+
+      {publication.images.length > 0 && (
+        <div
+          className={
+            publication.images.length === 1
+              ? "mt-3"
+              : publication.images.length === 2
+                ? "mt-3 grid grid-cols-2 gap-1.5"
+                : "mt-3 grid grid-cols-3 gap-1.5"
+          }
+        >
+          {publication.images.map((image) => (
+            <button
+              key={image.id}
+              type="button"
+              onClick={() => setImageOuverte(image.url)}
+              className="overflow-hidden rounded-xl bg-soft cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-accent/60"
+              aria-label="Agrandir l'image"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={image.url}
+                alt=""
+                className={
+                  publication.images.length === 1
+                    ? "w-full max-h-96 object-cover"
+                    : "aspect-square w-full object-cover"
+                }
+              />
+            </button>
+          ))}
+        </div>
+      )}
+
+      {imageOuverte && (
+        <div
+          onClick={() => setImageOuverte(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 cursor-zoom-out"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Aperçu de l'image"
+        >
+          <button
+            type="button"
+            onClick={() => setImageOuverte(null)}
+            aria-label="Fermer l'aperçu"
+            className="absolute top-4 right-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 cursor-pointer"
+          >
+            <X className="size-5" />
+          </button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={imageOuverte}
+            alt=""
+            className="max-h-[85vh] max-w-full rounded-lg object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
 
       <footer className="mt-4 flex flex-wrap items-center gap-2 border-t border-border/60 pt-3">
         <button

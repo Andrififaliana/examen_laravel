@@ -24,9 +24,11 @@ export function formatDateHeure(iso: string): string {
 
 /** Durée relative en français, ex : « il y a 5 min », « il y a 3 j » */
 export function tempsRelatif(iso: string): string {
-  const diff = Date.now() - new Date(iso).getTime();
+  const temps = new Date(iso).getTime();
+  if (!Number.isFinite(temps)) return "";
+  const diff = Date.now() - temps;
+  if (diff < 60_000) return "à l'instant";
   const minutes = Math.floor(diff / 60_000);
-  if (minutes < 1) return "à l'instant";
   if (minutes < 60) return `il y a ${minutes} min`;
   const heures = Math.floor(minutes / 60);
   if (heures < 24) return `il y a ${heures} h`;

@@ -221,6 +221,13 @@ export interface AuteurPublication {
   photo: string | null;
 }
 
+/** Image jointe à une publication du fil. */
+export interface PublicationImage {
+  id: number;
+  url: string;
+  position: number;
+}
+
 /** Publication du fil d'actualité — table `publications` */
 export interface Publication {
   id: number;
@@ -231,6 +238,7 @@ export interface Publication {
   maReaction: TypeReaction | null;
   nbCommentaires: number;
   creeLe: string;
+  images: PublicationImage[];
 }
 
 /** Commentaire d'une publication — table `publication_comments` */

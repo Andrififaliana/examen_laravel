@@ -279,10 +279,22 @@ export async function getFilActualite(): Promise<Publication[]> {
   return apiRequest<Publication[]>("/publications");
 }
 
-export async function publierPublication(contenu: string): Promise<Publication> {
+export async function publierPublication(
+  contenu: string,
+  images: File[] = []
+): Promise<Publication> {
+  if (images.length === 0) {
+    return apiRequest<Publication>("/publications", {
+      method: "POST",
+      body: JSON.stringify({ contenu }),
+    });
+  }
+  const form = new FormData();
+  form.append("contenu", contenu);
+  images.forEach((fichier) => form.append("images[]", fichier, fichier.name));
   return apiRequest<Publication>("/publications", {
     method: "POST",
-    body: JSON.stringify({ contenu }),
+    body: form,
   });
 }
 

@@ -32,9 +32,14 @@ export async function apiRequest<T>(
   const token =
     typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
+  // Pour FormData (upload de fichiers), on laisse le navigateur poser le
+  // Content-Type avec sa « boundary » : l'imposer casserait l'envoi multipart.
+  const isFormData =
+    typeof FormData !== "undefined" && options.body instanceof FormData;
+
   const headers: Record<string, string> = {
     Accept: "application/json",
-    "Content-Type": "application/json",
+    ...(isFormData ? {} : { "Content-Type": "application/json" }),
     ...(options.headers as Record<string, string>),
   };
   if (token) headers.Authorization = `Bearer ${token}`;
